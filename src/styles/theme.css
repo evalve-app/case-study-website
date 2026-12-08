@@ -1,0 +1,130 @@
+/* Maps Starlight's variables onto the Evalve design tokens in tokens.css.
+   tokens.css is copied from evalve-ui (npm run sync:tokens). Do not edit it here. */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-color-accent: var(--brand-primary);
+  --sl-color-accent-high: var(--text-primary-text);
+  --sl-color-accent-low: var(--surface-accent);
+  --sl-color-bg: var(--surface-background);
+  --sl-color-bg-nav: var(--surface-card);
+  --sl-color-bg-sidebar: var(--surface-sidebar);
+  --sl-color-hairline: var(--border-border);
+  --sl-color-text: var(--text-foreground);
+  --sl-color-text-accent: var(--text-primary-text);
+  --sl-color-white: var(--text-foreground);
+  --sl-color-gray-1: var(--text-secondary-foreground);
+  --sl-color-gray-2: var(--text-secondary-foreground);
+  --sl-color-gray-3: var(--text-muted-foreground);
+  --sl-color-gray-4: var(--text-muted-foreground);
+  --sl-color-gray-5: var(--border-border);
+  --sl-color-gray-6: var(--surface-card);
+  --sl-color-gray-7: var(--surface-secondary);
+  --sl-color-black: var(--surface-background);
+}
+
+/* Mono, uppercase labels like Mantis's "01 // UNIFIED_API" and "// Capabilities". */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted-foreground);
+}
+.label b { color: var(--brand-accent); font-weight: 500; }
+
+/* Landing page */
+.landing { text-align: center; max-width: 64rem; margin-inline: auto; display: grid; gap: 4.5rem; padding-block: 2rem 4rem; }
+.landing h2 { font-size: var(--sl-text-2xl); margin: 0.25rem 0 0.5rem; }
+.landing p { color: var(--text-secondary-foreground); }
+.lede { font-size: var(--sl-text-xl); max-width: 40rem; }
+.hero-rise { animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-rise.d2 { animation-delay: 0.12s; }
+.hero-rise.d3 { animation-delay: 0.24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+.status { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.tag {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.2rem 0.55rem; border: 1px solid var(--border-border); border-radius: var(--radius-sm);
+  background: var(--surface-card); color: var(--text-secondary-foreground);
+}
+.tag b { color: var(--brand-primary); font-weight: 500; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn {
+  font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 0.65rem 1.1rem; border-radius: var(--radius-md); text-decoration: none; border: 1px solid var(--border-border);
+  color: var(--text-foreground); background: var(--surface-card);
+}
+.btn.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--text-primary-foreground); }
+.btn:hover { box-shadow: var(--shadow-accent); }
+
+.rows { display: grid; gap: 0; border-top: 1px solid var(--border-border); }
+.row { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--border-border); }
+.row .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.card { background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); padding: 1.25rem; box-shadow: var(--shadow-xs); }
+.card svg { width: 100%; height: auto; display: block; margin-bottom: 1rem; }
+.card h3 { margin: 0.25rem 0; font-size: var(--sl-text-lg); }
+.card p { margin: 0; font-size: var(--sl-text-sm); }
+
+.member { text-align: left; }
+.avatar { width: 4rem; height: 4rem; border-radius: var(--radius-full); background: var(--surface-accent); color: var(--text-primary-text);
+  display: grid; place-items: center; font-weight: 600; margin-bottom: 0.75rem; }
+
+/* Diagram animation: stroke-draw, then a packet travels the path. Off for reduced motion. */
+.dia .line { stroke: var(--brand-primary); stroke-width: 2; fill: none; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.dia .node { fill: var(--surface-accent); stroke: var(--brand-primary); stroke-width: 2; }
+.dia .core { fill: var(--brand-accent); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+.dia .packet { fill: var(--brand-accent); animation: travel 3.2s linear infinite; offset-rotate: 0deg; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pulse { 50% { transform: scale(1.35); opacity: 0.7; } }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .dia .line, .dia .core, .dia .packet { animation: none; stroke-dashoffset: 0; }
+}
+@media (max-width: 40rem) { .row { grid-template-columns: 1fr; } }
+
+/* Oversized wordmark that spans the page, like Mantis (22vw, nowrap, full-height hero). */
+.landing { grid-template-columns: minmax(0, 1fr); }
+.hero { min-width: 0; min-height: calc(100svh - var(--sl-nav-height) - 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.landing .wordmark {
+  width: 100vw; margin: 0 0 0 calc(50% - 50vw); align-self: flex-start; text-align: center;
+  font-size: min(31vw, 52vh); line-height: 0.9; font-weight: 700; letter-spacing: -0.04em;
+  white-space: nowrap; color: var(--brand-primary);
+  padding-right: 0.04em; /* cancels the trailing negative letter-spacing that pushed the word right */
+  animation: wipe 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(-14% 0 -14% 0); } }
+:root:has(.landing) { overflow-x: clip; }
+.landing .lede, .landing .row p { margin-inline: auto; }
+.status, .cta, .row .tags { justify-content: center; }
+.row { grid-template-columns: 1fr; justify-items: center; }
+.card .avatar { margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { .landing .wordmark { animation: none; } }
+
+/* Starlight's own page title duplicates the wordmark: keep it for screen readers only. */
+:root:has(.landing) .content-panel:has(#_top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
+
+/* Sidebar: narrower than Starlight's 18.75rem default, and can be hidden (see public/sidebar-toggle.js). */
+:root { --sl-sidebar-width: 14rem; }
+.sidebar-toggle { display: none; }
+@media (min-width: 50rem) {
+  .sidebar-toggle {
+    display: grid; place-items: center; position: fixed; z-index: 20;
+    top: calc(var(--sl-nav-height) + 1rem); left: calc(var(--sl-sidebar-width) - 0.5rem);
+    width: 1.75rem; height: 1.75rem; padding: 0; cursor: pointer;
+    color: var(--text-muted-foreground); background: var(--surface-card);
+    border: 1px solid var(--border-border); border-radius: var(--radius-md);
+  }
+  .sidebar-toggle:hover { color: var(--text-foreground); border-color: var(--brand-primary); }
+  .sidebar-toggle svg { transition: rotate 0.2s; }
+  :root[data-sidebar-collapsed] .sidebar-toggle { left: 0.75rem; }
+  :root[data-sidebar-collapsed] .sidebar-toggle svg { rotate: 180deg; }
+  :root[data-sidebar-collapsed][data-has-sidebar] { --sl-content-inline-start: 0rem; }
+  :root[data-sidebar-collapsed] .sidebar-pane { display: none; }
+}

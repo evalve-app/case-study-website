@@ -1,0 +1,19 @@
+---
+// Small animated diagram: a path with a node at each end, a pulsing core, and one packet
+// travelling along it. `variant` changes the shape so the four cards do not look identical.
+const { variant = 0 } = Astro.props;
+const shapes = [
+  { d: 'M20 70 H100 V30 H180', from: [20, 70], to: [180, 30] },
+  { d: 'M20 30 H60 V70 H120 V30 H180', from: [20, 30], to: [180, 30] },
+  { d: 'M20 50 C70 10, 130 90, 180 50', from: [20, 50], to: [180, 50] },
+  { d: 'M20 70 L100 30 L180 70', from: [20, 70], to: [180, 70] },
+];
+const { d, from, to } = shapes[variant % shapes.length];
+---
+<svg class="dia" viewBox="0 0 200 100" aria-hidden="true">
+  <path class="line" d={d} />
+  <circle class="node" cx={from[0]} cy={from[1]} r="7" />
+  <circle class="node" cx={to[0]} cy={to[1]} r="7" />
+  <circle class="core" cx="100" cy="50" r="5" />
+  <circle class="packet" r="4" style={`offset-path: path('${d}')`} />
+</svg>

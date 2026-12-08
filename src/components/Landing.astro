@@ -1,0 +1,86 @@
+---
+import Diagram from './Diagram.astro';
+
+// TODO: replace placeholder copy, team members and links with the real ones.
+const features = [
+  { n: '01', k: 'RECORDED_SESSIONS', t: 'Start from real agent use', d: 'Evalve reads the sessions your agent already produced on a Kitaru server, so tests start from what actually happened.', tags: ['KITARU', 'SESSIONS'] },
+  { n: '02', k: 'EXPERIMENTS', t: 'Change one thing, replay everything', d: 'Replay a cohort of recorded sessions against a changed agent and compare the result with the original.', tags: ['COHORTS', 'REPLAYS', 'RUNS'] },
+  { n: '03', k: 'EVALUATORS', t: 'A verdict for every case', d: 'Versioned evaluators give each replay a pass or a fail, so a change is judged by evidence and not by feel.', tags: ['EVALUATORS', 'VERDICTS'] },
+];
+const caps = [
+  { t: 'Investigations', d: 'Review sessions one at a time and mark each acceptable, problematic or uncertain.', tag: 'human review' },
+  { t: 'Cohorts', d: 'Keep numbered versions of a set of recorded sessions to test against.', tag: 'versioned' },
+  { t: 'Experiments', d: 'One change to the agent, tested by one or more Runs.', tag: 'replay' },
+  { t: 'Loops', d: 'Let an agent skill iterate on a fix while the dashboard tracks each Run.', tag: 'automated' },
+];
+const team = [
+  { name: 'Member One', role: 'Role' },
+  { name: 'Member Two', role: 'Role' },
+  { name: 'Member Three', role: 'Role' },
+  { name: 'Member Four', role: 'Role' },
+];
+---
+<div class="landing not-content">
+  <section class="hero">
+    <div class="wordmark" aria-hidden="true">evalve</div>
+    <p class="lede hero-rise d3">A dashboard for testing and improving AI agents: review their sessions, replay them with a change, and see whether it helped.</p>
+    <div class="status hero-rise d3">
+      <span class="tag">BUILT_ON: <b>KITARU</b></span>
+      <span class="tag">SELF_HOSTED: <b>TRUE</b></span>
+      <span class="tag">CLOUD_PROVIDER: <b>AWS</b></span>
+    </div>
+    <div class="cta hero-rise d3">
+      <a class="btn primary" href="/case-study/terms-to-know/">Case Study →</a>
+      <a class="btn" href="/guides/quick-start/">Get Started</a>
+    </div>
+  </section>
+
+  <section class="rows">
+    {features.map((f) => (
+      <div class="row">
+        <div><p class="label"><b>{f.n}</b> // {f.k}</p></div>
+        <div>
+          <h2>{f.t}</h2>
+          <p>{f.d}</p>
+          <div class="tags">{f.tags.map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <p class="label">// Capabilities</p>
+    <div class="grid">
+      {caps.map((c, i) => (
+        <div class="card">
+          <Diagram variant={i} />
+          <p class="label"><b>{String(i + 1).padStart(2, '0')}</b> · {c.tag}</p>
+          <h3>{c.t}</h3>
+          <p>{c.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <p class="label">// Team</p>
+    <div class="grid">
+      {team.map((m) => (
+        <div class="card member">
+          <div class="avatar">{m.name.split(' ').map((w) => w[0]).join('')}</div>
+          <h3>{m.name}</h3>
+          <p>{m.role}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <p class="label">// Next Steps</p>
+    <h2>Read how we built it</h2>
+    <div class="cta">
+      <a class="btn primary" href="/case-study/terms-to-know/">Read Case Study</a>
+      <a class="btn" href="https://github.com/evalve-app">View on GitHub</a>
+    </div>
+  </section>
+</div>
