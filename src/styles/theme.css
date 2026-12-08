@@ -112,7 +112,7 @@
 
 /* Sidebar: narrower than Starlight's 18.75rem default, and can be hidden (see public/sidebar-toggle.js). */
 :root { --sl-sidebar-width: 14rem; }
-.sidebar-toggle { display: none; }
+.sidebar-toggle, .sidebar-hint { display: none; }
 @media (min-width: 50rem) {
   .sidebar-toggle {
     display: grid; place-items: center; position: fixed; z-index: 20;
@@ -123,6 +123,15 @@
   }
   .sidebar-toggle:hover { color: var(--text-foreground); border-color: var(--brand-primary); }
   .sidebar-toggle svg { transition: rotate 0.2s; }
+  .sidebar-hint {
+    display: flex; align-items: center; gap: 0.4rem; position: fixed; z-index: 20;
+    bottom: 1rem; left: 1rem; font-size: var(--sl-text-xs); color: var(--text-muted-foreground); opacity: 0.7;
+  }
+  .sidebar-hint kbd {
+    font: inherit; font-family: var(--sl-font-mono); padding: 0.05rem 0.35rem;
+    border: 1px solid var(--border-border); border-radius: var(--radius-sm, 0.25rem); background: var(--surface-card);
+  }
+  :root[data-sidebar-collapsed] .sidebar-hint { display: none; }
   :root[data-sidebar-collapsed] .sidebar-toggle { left: 0.75rem; }
   :root[data-sidebar-collapsed] .sidebar-toggle svg { rotate: 180deg; }
   :root[data-sidebar-collapsed][data-has-sidebar] { --sl-content-inline-start: 0rem; }
