@@ -113,12 +113,14 @@
 /* Sidebar: narrower than Starlight's 18.75rem default, and can be hidden (see public/sidebar-toggle.js). */
 :root { --sl-sidebar-width: 14rem; }
 .sidebar-toggle, kbd.hotkey.sidebar-hint { display: none; }
-/* Shortcut badges, matching the pill in Starlight's search box. */
+/* Shortcut badges: the search box's pill, but smaller and dimmer so they stay in the background. */
 kbd.hotkey {
-  display: inline-flex; align-items: center; gap: 0.25em; padding-inline: 0.375rem;
-  font-size: var(--sl-text-2xs); font-family: var(--__sl-font); line-height: 1.6;
+  display: inline-flex; align-items: center; gap: 0.2em; padding-inline: 0.3rem;
+  font-size: 0.625rem; font-family: var(--__sl-font); line-height: 1.5; opacity: 0.6;
   color: var(--sl-color-gray-2); background-color: var(--sl-color-gray-6); border-radius: 0.25rem;
+  transition: opacity 0.15s;
 }
+kbd.hotkey:hover { opacity: 1; }
 kbd.hotkey kbd { font: inherit; }
 starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
 @media (min-width: 50rem) {
