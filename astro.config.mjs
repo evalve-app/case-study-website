@@ -35,10 +35,10 @@ export default defineConfig({
           items: [
             { label: 'Intro', slug: 'case-study/terms-to-know' },
             { label: 'What is Evalve?', slug: 'case-study/what-is-evalve' },
-            { label: 'The Problem', slug: 'case-study/problem-abstract' },
+            { label: 'The Problem Evalve Solves', slug: 'case-study/problem-abstract' },
+            { label: 'Philosophy', slug: 'case-study/philosophy' },
             { label: 'Use Case & Trade Offs', slug: 'case-study/use-case' },
             { label: 'Who Evalve is NOT for', slug: 'case-study/not-for' },
-            { label: 'Philosophy', slug: 'case-study/philosophy' },
             { label: 'Architecture', slug: 'case-study/architecture' },
             { label: 'Design Decisions', slug: 'case-study/design-decisions' },
             { label: 'Existing Solutions', slug: 'case-study/existing-solutions' },
