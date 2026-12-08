@@ -112,7 +112,17 @@
 
 /* Sidebar: narrower than Starlight's 18.75rem default, and can be hidden (see public/sidebar-toggle.js). */
 :root { --sl-sidebar-width: 14rem; }
-.sidebar-toggle { display: none; }
+.sidebar-toggle, kbd.hotkey.sidebar-hint { display: none; }
+/* Shortcut badges: the search box's pill, but smaller and dimmer so they stay in the background. */
+kbd.hotkey {
+  display: inline-flex; align-items: center; gap: 0.2em; padding-inline: 0.3rem;
+  font-size: 0.625rem; font-family: var(--__sl-font); line-height: 1.5; opacity: 0.6;
+  color: var(--sl-color-gray-2); background-color: var(--sl-color-gray-6); border-radius: 0.25rem;
+  transition: opacity 0.15s;
+}
+kbd.hotkey:hover { opacity: 1; }
+kbd.hotkey kbd { font: inherit; }
+starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
 @media (min-width: 50rem) {
   .sidebar-toggle {
     display: grid; place-items: center; position: fixed; z-index: 20;
@@ -123,6 +133,12 @@
   }
   .sidebar-toggle:hover { color: var(--text-foreground); border-color: var(--brand-primary); }
   .sidebar-toggle svg { transition: rotate 0.2s; }
+  /* Sits under the toggle button and follows it when the sidebar collapses. */
+  kbd.hotkey.sidebar-hint {
+    display: inline-flex; position: fixed; z-index: 20;
+    top: calc(var(--sl-nav-height) + 2.9rem); left: calc(var(--sl-sidebar-width) - 0.5rem);
+  }
+  :root[data-sidebar-collapsed] kbd.hotkey.sidebar-hint { left: 0.75rem; }
   :root[data-sidebar-collapsed] .sidebar-toggle { left: 0.75rem; }
   :root[data-sidebar-collapsed] .sidebar-toggle svg { rotate: 180deg; }
   :root[data-sidebar-collapsed][data-has-sidebar] { --sl-content-inline-start: 0rem; }
