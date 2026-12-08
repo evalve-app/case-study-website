@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // Served by GitHub Pages as a project site, so every URL lives under `base`.
+// Pushes to main redeploy automatically (.github/workflows/deploy.yml).
 export default defineConfig({
   site: 'https://evalve-app.github.io',
   base: '/case-study-website',
