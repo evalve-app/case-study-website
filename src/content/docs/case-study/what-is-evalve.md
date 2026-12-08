@@ -13,4 +13,4 @@ If Evalve finds a change that reaches the success criteria, it can open a draft 
 
 *"Sounds great, but where does this live?"*
 
-In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine (Kitaru), a dashboard and Evalve's Loop backend server (see [Architecture](/case-study/architecture/) for more).
+In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine (Kitaru), a dashboard and Evalve's Loop backend server (see [Architecture](../architecture/) for more).

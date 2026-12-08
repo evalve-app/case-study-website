@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// No `site` or `base` is set: the build is plain static files that work from any
-// host or path. Set `site` here once the final domain is known (needed for the sitemap).
+// Served by GitHub Pages as a project site, so every URL lives under `base`.
 export default defineConfig({
+  site: 'https://evalve-app.github.io',
+  base: '/case-study-website',
   integrations: [
     starlight({
       title: 'evalve',
@@ -23,7 +24,7 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       tableOfContents: false,
-      head: [{ tag: 'script', attrs: { src: '/sidebar-toggle.js' } }],
+      head: [{ tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } }],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],

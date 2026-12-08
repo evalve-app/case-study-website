@@ -1,6 +1,8 @@
 ---
 import Diagram from './Diagram.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 // TODO: replace placeholder copy, team members and links with the real ones.
 const features = [
   { n: '01', k: 'RECORDED_SESSIONS', t: 'Start from real agent use', d: 'Evalve reads the sessions your agent already produced on a Kitaru server, so tests start from what actually happened.', tags: ['KITARU', 'SESSIONS'] },
@@ -30,8 +32,8 @@ const team = [
       <span class="tag">CLOUD_PROVIDER: <b>AWS</b></span>
     </div>
     <div class="cta hero-rise d3">
-      <a class="btn primary" href="/case-study/terms-to-know/">Case Study →</a>
-      <a class="btn" href="/guides/quick-start/">Get Started</a>
+      <a class="btn primary" href={`${base}/case-study/terms-to-know/`}>Case Study →</a>
+      <a class="btn" href={`${base}/guides/quick-start/`}>Get Started</a>
     </div>
   </section>
 
@@ -79,7 +81,7 @@ const team = [
     <p class="label">// Next Steps</p>
     <h2>Read how we built it</h2>
     <div class="cta">
-      <a class="btn primary" href="/case-study/terms-to-know/">Read Case Study</a>
+      <a class="btn primary" href={`${base}/case-study/terms-to-know/`}>Read Case Study</a>
       <a class="btn" href="https://github.com/evalve-app">View on GitHub</a>
     </div>
   </section>
