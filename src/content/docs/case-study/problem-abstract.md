@@ -26,7 +26,7 @@ Agents also give different answers to the same question, so one good result prov
 
 That makes every attempt even more expensive.
 
-The results:
+***The results:***
 
 * Teams get fewer attempts at improving an agent
 * Many give up early or ship a *"looks good enough"* agent
