@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import { team } from '../data/team';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
+const photoFor = (name: string) =>
+  Object.entries(photos).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === name)?.[1].default;
+---
+<div class="grid">
+  {team.map((m) => {
+    const photo = photoFor(m.photo);
+    return (
+      <div class="card member">
+        {photo
+          ? <Image class="avatar" src={photo} alt={m.name} width={128} height={128} />
+          : <div class="avatar" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).join('')}</div>}
+        <h3>{m.name}</h3>
+        <p>{m.role}</p>
+        <div class="links">
+          <a class="tag" href={m.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="tag" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    );
+  })}
+</div>
