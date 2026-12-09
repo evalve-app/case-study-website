@@ -6,6 +6,19 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://evalve-app.github.io',
   base: '/case-study-website',
+  // The case study used to be 10 separate pages. Old links go to the matching section of the one page.
+  redirects: {
+    '/case-study/terms-to-know': '/case-study-website/case-study/#terms',
+    '/case-study/what-is-evalve': '/case-study-website/case-study/#letting-evalve-run-the-loop',
+    '/case-study/problem-abstract': '/case-study-website/case-study/#fixing-it-by-hand',
+    '/case-study/philosophy': '/case-study-website/case-study/#our-principles',
+    '/case-study/use-case': '/case-study-website/case-study/#is-evalve-a-fit-for-your-team',
+    '/case-study/not-for': '/case-study-website/case-study/#who-evalve-is-not-for',
+    '/case-study/architecture': '/case-study-website/case-study/#architecture',
+    '/case-study/design-decisions': '/case-study-website/case-study/#architecture',
+    '/case-study/existing-solutions': '/case-study-website/case-study/#other-tools',
+    '/case-study/roadmap': '/case-study-website/case-study/#whats-next',
+  },
   integrations: [
     starlight({
       title: 'evalve',
@@ -30,21 +43,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],
       sidebar: [
-        {
-          label: 'Case Study',
-          items: [
-            { label: 'Intro', slug: 'case-study/terms-to-know' },
-            { label: 'What is Evalve?', slug: 'case-study/what-is-evalve' },
-            { label: 'The Problem Evalve Solves', slug: 'case-study/problem-abstract' },
-            { label: 'Philosophy', slug: 'case-study/philosophy' },
-            { label: 'Use Case & Trade Offs', slug: 'case-study/use-case' },
-            { label: 'Who Evalve is NOT for', slug: 'case-study/not-for' },
-            { label: 'Architecture', slug: 'case-study/architecture' },
-            { label: 'Design Decisions', slug: 'case-study/design-decisions' },
-            { label: 'Existing Solutions', slug: 'case-study/existing-solutions' },
-            { label: 'Roadmap', slug: 'case-study/roadmap' },
-          ],
-        },
+        { label: 'Case Study', slug: 'case-study' },
         { label: 'Guides', items: [{ label: 'Quick Start', slug: 'guides/quick-start' }] },
         { label: 'Team', slug: 'team' },
       ],

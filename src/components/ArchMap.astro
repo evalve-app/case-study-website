@@ -1,0 +1,211 @@
+---
+// The architecture map that fills in as you scroll.
+// The map stays at the top of the screen while the step text scrolls under it. Each step adds its
+// boxes (every element with data-step <= the current step is shown) and highlights the new ones.
+// Without JavaScript, or with reduced motion, or on a narrow screen, the whole map shows at once.
+// To change a step: edit `steps` below and the data-step numbers on the map elements.
+
+// TODO: draft text from the old Architecture page. Rewrite in your own words.
+const steps = [
+  {
+    title: 'The four parts',
+    text: 'Evalve has four parts: the developer\'s laptop, one server on AWS, the data stores next to it, and short-lived Loop tasks that run the replays.',
+  },
+  {
+    title: '1. Deploying Evalve',
+    text: 'An admin runs `evalve up` from the Evalve CLI. Terraform creates one EC2 server, a PostgreSQL database on RDS, an S3 bucket, an image registry (ECR) and the setup for Loop tasks. The server runs Caddy, the Kitaru server, the Evalve backend and the dashboard, all on one address.',
+  },
+  {
+    title: '2. Packaging the agent',
+    text: 'A developer builds a container image of their agent at one commit and pushes it to ECR. That image is the shared copy of the agent that every replay uses, so nobody runs the agent from their own laptop.',
+  },
+  {
+    title: '3. Starting a Loop',
+    text: 'The developer\'s coding agent starts a Loop through the Evalve MCP, which runs on their laptop. The Evalve backend keeps the Loop\'s rules and state in its own database. Kitaru handles cohorts, replays and evals. Anyone on the team can watch the Loop in the dashboard.',
+  },
+  {
+    title: '4. Running the replays',
+    text: 'Each Experiment runs in a short-lived Loop task on AWS Fargate. The task pulls the agent image from ECR, and a Supervisor program runs one Kitaru worker per Replay. Workers call the model providers, and secrets are read from AWS Secrets Manager.',
+  },
+];
+const last = steps.length - 1;
+
+// Boxes: [x, y, width, height, label, step]. Groups are dashed outlines with a label on top ('bottom' moves it down).
+const groups = [
+  [20, 40, 180, 360, 'Developer laptop', 0],
+  [280, 20, 440, 400, 'Your AWS account', 0],
+  [292, 50, 416, 132, 'EC2 server', 0],
+  [292, 192, 416, 82, 'Data stores', 0],
+  [292, 286, 416, 122, 'Loop task on Fargate', 0, 'bottom'],
+];
+const boxes = [
+  [36, 75, 148, 55, 'Evalve CLI', 1],
+  [36, 190, 148, 65, 'Coding agent + Evalve MCP', 3],
+  [36, 315, 148, 55, 'Agent repo', 2],
+  [304, 92, 88, 70, 'Caddy', 1],
+  [400, 92, 90, 70, 'Dashboard', 1],
+  [498, 92, 98, 70, 'Evalve backend', 1],
+  [604, 92, 92, 70, 'Kitaru server', 1],
+  [304, 220, 70, 44, 'ECR', 1],
+  [382, 220, 120, 44, 'Secrets Manager', 1],
+  [510, 220, 70, 44, 'RDS Postgres', 1],
+  [588, 220, 42, 44, 'S3', 1],
+  [304, 304, 124, 70, 'Supervisor', 4],
+  [440, 304, 256, 70, 'Kitaru worker per Replay', 4],
+  [745, 308, 140, 62, 'Model providers', 4],
+];
+// Arrows: [path, label, label x, label y, step]. Only the first arrow has a label: the step text explains the rest.
+const arrows = [
+  ['M184 102 H276', 'evalve up', 198, 94, 1],
+  ['M184 342 H240 V242 H300', '', 0, 0, 2],
+  ['M184 222 H228 V140 H300', '', 0, 0, 3],
+  ['M650 162 V300', '', 0, 0, 4],
+  ['M339 304 V268', '', 0, 0, 4],
+  ['M470 304 V268', '', 0, 0, 4],
+  ['M696 339 H741', '', 0, 0, 4],
+];
+// Long labels wrap onto two lines.
+const lines = (s: string, w: number) => (s.length * 7.4 > w - 12 && s.includes(' ') ? splitHalf(s) : [s]);
+function splitHalf(s: string) {
+  const words = s.split(' ');
+  let best = [s, ''];
+  let diff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' ');
+    const b = words.slice(i).join(' ');
+    if (Math.abs(a.length - b.length) < diff) { diff = Math.abs(a.length - b.length); best = [a, b]; }
+  }
+  return best;
+}
+const md = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<div class="archmap not-content" data-archmap>
+  <figure class="archmap-figure">
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="archmap-title">
+      <title id="archmap-title">Evalve architecture: a developer laptop, an EC2 server, data stores and Loop tasks on Fargate, all in your AWS account</title>
+      <defs>
+        <marker id="archmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="archmap-head" />
+        </marker>
+      </defs>
+      {groups.map(([x, y, w, h, label, step, at]) => (
+        <g class="archmap-group" data-step={step}>
+          <rect x={x} y={y} width={w} height={h} rx="10" />
+          <text x={Number(x) + 12} y={at === 'bottom' ? Number(y) + Number(h) - 12 : Number(y) + 20}>{label}</text>
+        </g>
+      ))}
+      {arrows.map(([d, label, lx, ly, step]) => (
+        <g class="archmap-arrow" data-step={step}>
+          <path d={String(d)} marker-end="url(#archmap-arrow)" />
+          {label && <text x={lx} y={ly}>{label}</text>}
+        </g>
+      ))}
+      {boxes.map(([x, y, w, h, label, step]) => {
+        const ls = lines(String(label), Number(w));
+        const cy = Number(y) + Number(h) / 2 - (ls.length - 1) * 8;
+        return (
+          <g class="archmap-box" data-step={step}>
+            <rect x={x} y={y} width={w} height={h} rx="8" />
+            <text x={Number(x) + Number(w) / 2} y={cy}>
+              {ls.map((l, i) => <tspan x={Number(x) + Number(w) / 2} dy={i === 0 ? '0.35em' : '1.15em'}>{l}</tspan>)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </figure>
+  <ol class="archmap-steps">
+    {steps.map((s, i) => (
+      <li class="archmap-step" data-step={i}>
+        <p class="label">{i === 0 ? 'Overview' : `Step ${i} of ${last}`}</p>
+        <h4>{s.title}</h4>
+        <p set:html={md(s.text)} />
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  // Runs once per map on the page.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archmap]')) {
+    const wide = matchMedia('(min-width: 50rem)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const items = [...root.querySelectorAll<HTMLElement>('.archmap-step')];
+    const parts = [...root.querySelectorAll<SVGGElement>('svg [data-step]')];
+
+    const show = (at: number) => {
+      for (const el of parts) {
+        const n = Number(el.dataset.step);
+        el.classList.toggle('shown', n <= at);
+        el.classList.toggle('current', on && n === at && at > 0);
+      }
+      items.forEach((li, i) => li.classList.toggle('current', i === at));
+    };
+
+    // The current step is the last one whose top has scrolled up to just under the sticky map.
+    const figure = root.querySelector<HTMLElement>('.archmap-figure')!;
+    let on = false;
+    let queued = false;
+    const pick = () => {
+      queued = false;
+      const line = figure.getBoundingClientRect().bottom + 64;
+      let at = 0;
+      items.forEach((li, i) => { if (li.getBoundingClientRect().top <= line) at = i; });
+      show(at);
+    };
+    const onScroll = () => { if (on && !queued) { queued = true; requestAnimationFrame(pick); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    const setup = () => {
+      on = wide.matches && !calm.matches;
+      root.classList.toggle('animate', on);
+      if (on) pick(); else show(items.length - 1);
+    };
+    wide.addEventListener('change', setup);
+    calm.addEventListener('change', setup);
+    setup();
+  }
+</script>
+
+<style>
+  .archmap { margin-block: 2rem; }
+  .archmap-figure {
+    margin: 0;
+    padding: 0.75rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-border);
+    border-radius: 0.75rem;
+    overflow-x: auto;
+  }
+  .archmap svg { display: block; width: 100%; min-width: 40rem; height: auto; font-family: var(--font-sans); }
+
+  .archmap-group rect { fill: none; stroke: var(--border-input); stroke-dasharray: 5 4; }
+  .archmap-group text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--text-muted-foreground); }
+  .archmap-box rect { fill: var(--surface-secondary); stroke: var(--border-input); }
+  .archmap-box text { font-size: 13px; font-weight: 500; text-anchor: middle; fill: var(--text-foreground); }
+  .archmap-arrow path { fill: none; stroke: var(--text-muted-foreground); stroke-width: 1.5; }
+  .archmap-head { fill: var(--text-muted-foreground); }
+  .archmap-arrow text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted-foreground); }
+
+  .archmap-box.current rect { fill: var(--surface-accent); stroke: var(--brand-primary); stroke-width: 2; }
+  .archmap-arrow.current path { stroke: var(--brand-primary); }
+  .archmap-arrow.current text { fill: var(--text-primary-text); }
+
+  .archmap-steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .archmap-step { margin: 0; padding: 1rem 1.25rem; border-left: 3px solid var(--border-border); }
+  .archmap-step h4 { margin: 0.25rem 0 0.5rem; font-size: var(--sl-text-lg); }
+  .archmap-step p { margin: 0; }
+
+  /* Wide screens with motion allowed: the map sticks under the header and fills in step by step. */
+  .archmap.animate .archmap-figure {
+    position: sticky;
+    top: calc(var(--sl-nav-height) + 0.75rem);
+    z-index: 2;
+    box-shadow: var(--shadow-md);
+  }
+  .archmap.animate .archmap-steps { gap: 0; }
+  .archmap.animate .archmap-step { border-left: 0; padding-inline: 0; padding-bottom: 35vh; opacity: 0.45; transition: opacity 0.3s; }
+  .archmap.animate .archmap-step:last-child { padding-bottom: 2rem; }
+  .archmap.animate .archmap-step.current { opacity: 1; }
+  .archmap.animate svg [data-step] { opacity: 0; transition: opacity 0.4s; }
+  .archmap.animate svg [data-step].shown { opacity: 1; }
+</style>
