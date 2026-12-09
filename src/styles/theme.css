@@ -144,3 +144,10 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
   :root[data-sidebar-collapsed][data-has-sidebar] { --sl-content-inline-start: 0rem; }
   :root[data-sidebar-collapsed] .sidebar-pane { display: none; }
 }
+
+/* Team cards: round photo (same size as the initials avatar) and the profile links. */
+img.avatar { object-fit: cover; }
+.card .links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.card .links a.tag { text-decoration: none; }
+.card .links a.tag:hover { border-color: var(--brand-primary); }
+.card.member { text-align: center; }

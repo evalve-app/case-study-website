@@ -1,9 +1,10 @@
 ---
 import Diagram from './Diagram.astro';
+import TeamCards from './TeamCards.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// TODO: replace placeholder copy, team members and links with the real ones.
+// TODO: replace placeholder copy with the real copy.
 const features = [
   { n: '01', k: 'RECORDED_SESSIONS', t: 'Start from real agent use', d: 'Evalve reads the sessions your agent already produced on a Kitaru server, so tests start from what actually happened.', tags: ['KITARU', 'SESSIONS'] },
   { n: '02', k: 'EXPERIMENTS', t: 'Change one thing, replay everything', d: 'Replay a cohort of recorded sessions against a changed agent and compare the result with the original.', tags: ['COHORTS', 'REPLAYS', 'RUNS'] },
@@ -14,12 +15,6 @@ const caps = [
   { t: 'Cohorts', d: 'Keep numbered versions of a set of recorded sessions to test against.', tag: 'versioned' },
   { t: 'Experiments', d: 'One change to the agent, tested by one or more Runs.', tag: 'replay' },
   { t: 'Loops', d: 'Let an agent skill iterate on a fix while the dashboard tracks each Run.', tag: 'automated' },
-];
-const team = [
-  { name: 'Member One', role: 'Role' },
-  { name: 'Member Two', role: 'Role' },
-  { name: 'Member Three', role: 'Role' },
-  { name: 'Member Four', role: 'Role' },
 ];
 ---
 <div class="landing not-content">
@@ -66,15 +61,7 @@ const team = [
 
   <section>
     <p class="label">// Team</p>
-    <div class="grid">
-      {team.map((m) => (
-        <div class="card member">
-          <div class="avatar">{m.name.split(' ').map((w) => w[0]).join('')}</div>
-          <h3>{m.name}</h3>
-          <p>{m.role}</p>
-        </div>
-      ))}
-    </div>
+    <TeamCards />
   </section>
 
   <section>
