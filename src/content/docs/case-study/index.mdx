@@ -5,62 +5,84 @@ description: How Evalve takes an AI agent from failing to passing by running the
 
 import ArchMap from '../../../components/ArchMap.astro';
 
-Evalve is a self-hosted automatic AI agent improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
+Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
 
-Point Evalve at an agent and a set of recorded [sessions](../glossary/) and Evalve gets to work improving that agent!
+Point Evalve at an agent and a set of recorded [sessions](../glossary/#session) and Evalve gets to work improving that agent!
 
-Evalve replays the sessions and judges each replay with the provided [evals](../glossary/). Trying one change to the agent at a time (such as a prompt edit), it then runs the evals again and repeats this process until the agent reaches a target success criteria or limit.
+Evalve replays the sessions and judges each replay with the provided [evals](../glossary/#eval--evaluation). Trying one change to the agent at a time (such as a prompt edit), it then runs the evals again and repeats this process until the agent reaches a target success criteria or limit.
 
 If Evalve finds a change that reaches the success criteria, it can open a draft pull request with the winning changes.
 
 ## Why Evalve
 
-Throughout this page we'll follow one agent, **StudyBot**, from a problem to a fix.
+Throughout this page we'll follow one agent, **StudyBot**, from a problem to fix.
 
-### The problem
+### The Problem
 
-Devs build AI agents: programs that answer customers, write code or carry out tasks on their own.
+Devs build AI [agents](../glossary/#agent): programs that answer customers, write code or carry out tasks on their own.
 
-StudyBot is one of them: a chat assistant that tutors students in JavaScript. It explains concepts, finds bugs, writes code and runs quizzes.
+StudyBot is one of them: a chat assistant that tutors students in JavaScript. It explains concepts, writes code and hands out quizzes.
 
-Now, building agents is no problem, but improving an agent is slow, manual work.
+Now, building agents is no problem, but improving an agent is the slow, manual work.
 
 Here is a recorded StudyBot [session](../glossary/#session) that went wrong:
+
+:::note[TODO]
+Replace the text representing the session below with an image/screenshot of the session instead.
+:::
 
 > **Student:** What is a closure?
 >
 > **StudyBot:** Great question! Closures are one of the most important ideas in JavaScript, so let's take our time. A closure is a function that remembers the variables around it... *(four more paragraphs, three examples and a history lesson later, 380 words)*
 
-StudyBot is supposed to be concise, and a student who asked a quick question just got a wall of text. This session fails an [eval](../glossary/#eval--evaluation) that checks a response stays under 150 words. It's a plain count, so there is nothing to interpret.
+StudyBot is supposed to be concise, and a student who asked a quick question just got a wall of text. This session fails our `concise_response` [eval](../glossary/#eval--evaluation), that checks if a response stays under 150 words.
 
 Now ask StudyBot the same question again:
 
+:::note[TODO]
+Replace the text representing the session below with an image/screenshot of the session instead.
+:::
+
 > **StudyBot:** A closure is a function that remembers the variables from where it was created, even after that outer scope has finished. *(a short example follows, 90 words)*
 
-This time it passes. Same agent, same question, different answer. That is how agents behave, and it makes improving them harder than it sounds.
+This time it passes. Same agent, same question, different answer. One passing session doesn't mean the problem is fixed.
 
 #### Today's replay-based eval workflow
 
-Normally, improving an agent's behavior means performing some version of this process:
+Normally, improving an agent's behavior means some version of this process:
 
-1. Replay a set of agent sessions with a different configuration (like a system prompt change). This is an [Experiment](../glossary/#experiment).
-2. Evaluate the results and see which conversations passed and which failed.
-3. Guess why the agent failed.
-4. Replay that set of agent sessions with a different configuration, to test that guess.
-5. Repeat steps 2 to 4 until your evaluations validate a configuration/change.
-6. Implement those changes into your agent.
+1. **Baseline:** Replay a set of agent sessions with a different configuration (like a system prompt change). This is an [Experiment](../glossary/#experiment).
+2. **Evaluate:** Evaluate the results and see which conversations passed and which failed.
+3. **Diagnose:** Guess why the agent failed.
+4. **Test:** Replay that set of agent sessions with a different configuration (like a prompt change), to test that guess.
+5. **Try again:** Repeat steps 2 to 4 until your evals validate a configuration.
+6. **Ship:** Implement those changes into your agent.
 
-Here is that process for StudyBot. An engineer collects the recorded sessions where the answer ran too long and replays them with a prompt that says to keep answers short. They read through the results: most sessions pass now, but a few debugging answers are still long, and some got so short the student wouldn't understand the fix. They guess the new wording is too blunt, rewrite the prompt, and replay everything again. Then they check again, because a pass on one replay might just be luck.
+:::note[TODO]
+Insert illustration/diagram of this manual loop
+:::
 
-Each pass through that loop is an afternoon, and nobody knows yet whether the next one will be the last.
+For our StudyBot, an engineer collects the recorded sessions where the answer ran too long and replays them with a system prompt that now says to keep answers short. 
 
-#### What's wrong with that workflow
+They read through the results: most sessions pass now, but a few debugging answers are still long, and some got so short the student wouldn't understand the fix. 
 
-Even then, after all that manual work you may still not find something that works (ouch).
+They guess is the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
+
+They do this check again, because a pass on one replay might just be luck.
+
+Each pass through that loop is an afternoon, and nobody knows if the next iteration is going to be that winning change.
+
+:::note[TODO(?)]
+Insert miner-meme where the other side of the wall is diamonds labelled "passing system prompt"... maybe?
+:::
+
+#### What's Wong With That Workflow?
+
+Even then, after all that manual labor you may still not find something that works (ouch).
 
 Each trip around this loop takes an engineer's time and focus.
 
-Agents also give different answers to the same question, so one good result proves little. A team has to repeat each Experiment before it can trust the outcome.
+As mentioned before, each Experiment should be repeated before the results can be trusted too.
 
 That makes every attempt even more expensive.
 
@@ -71,26 +93,37 @@ That makes every attempt even more expensive.
 
 #### Other tools
 
-Other tools help with parts of this work, such as Laminar Debugger and Raindrop Simulations. None of them are open source, and none run the whole loop. Kitaru comes closest, and Evalve builds on it for session replay, then takes it a step further by running the loop itself.
+Other tools help with parts of this work, such as Laminar Debugger, Promptfoo and Raindrop Simulations. None of them are open source, and none run the whole loop. [Kitaru](../glossary/#kitaru) comes closest, and Evalve builds on it for its session replay, then takes it a step further by adding the loop that automates this manual process.
 
 ### How Evalve solves it
 
-Evalve automates that loop. It follows the same steps, with no one running them by hand:
+Evalve follows the same steps, with no one running them by hand:
 
-| | By hand | With Evalve |
+:::note[TODO]
+I like this side-by-side comparison table, but I need to make it less repetitive. Tons of overlap here.
+:::
+
+| Step | By hand | With Evalve |
 | --- | --- | --- |
-| 1 | Replay the sessions with a changed configuration. | Replays your saved agent sessions with the agent as it is today, as the Control. |
-| 2 | Read the results and see which conversations passed and failed. | Evaluates the results and records which conversations passed and which failed. |
-| 3 | Guess why the agent failed. | Forms a hypothesis about why the agent failed, based on those results. |
-| 4 | Replay again to test the guess. | Replays the same sessions with a new configuration to test that hypothesis. |
-| 5 | Repeat until something validates. | Repeats steps 2 to 4 on its own until an Experiment passes or a set limit is reached. |
-| 6 | Implement the change in your agent. | Auto-magically opens a draft PR with the change implemented *(optional)*. |
+| Baseline | An engineer replays the sessions and reads the eval results to spot failures. | Replays them as they are today, as the [control](../glossary/#control). |
+| Diagnose | An engineer guesses why the agent failed. | Evalve forms its own hypothesis from the results. |
+| Test | Change the configuration, replay, check again. | Tries one change per Experiment, with no one at the keyboard. |
+| Try again | Go back to guessing and testing until something works or the engineer gives up. | Diagnoses and tests, by itself until an Experiment passes or it hits a limit. |
+| Ship | Copy the change into the agent. | Auto-magically opens a draft PR *(optional)* |
 
 It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
+
+:::note[Why repeat each Experiment?]
+Say Experiment 1 scores 0.80 on a single Run. Run it again and it scores 0.60, because StudyBot answers differently each time. One Run can't tell you which score is real, so Evalve repeats the Runs and scores the average.
+:::
 
 Engineers no longer spend their time running each step.
 
 The team gets more shots on net, so the chance of finding a real improvement goes up.
+
+:::note[TODO(?)]
+Replace the text quote below with an image containing the quote?
+:::
 
 > *"You miss 100% of the shots you don't take."*
 >
@@ -100,22 +133,26 @@ The team gets more shots on net, so the chance of finding a real improvement goe
 
 Back to StudyBot, which keeps writing answers that are too long. You give Evalve a [cohort](../glossary/#cohort) of 20 recorded sessions, plus the evals that check for the problem. Here is one [Loop](../glossary/#loop), one step at a time:
 
-1. **The Control.** Evalve first replays all 20 sessions with the agent as it is today. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs, here 4, because StudyBot answers differently each time. Each session gets a [`pass^k`](../glossary/#passk) score for how reliably it passes across those Runs, and the average over all 20 sessions is the Experiment's mean. Say the Control scores 0.55.
-2. **The target.** By default, a winner has to close 75% of the gap between the Control and a perfect score. From 0.55, that means reaching about 0.89.
-3. **Experiment 1: one change.** Evalve guesses that the prompt never tells StudyBot to keep answers short, and adds a line saying so. Only that one thing changes, so Evalve knows what caused any difference. It replays and scores the sessions: 0.70. Better, but short of the target.
-4. **Experiment 2: another change.** Evalve looks at what still fails, sees that the debugging answers are the long ones, and tries a different change: code first, then at most two sentences of explanation. This one scores 0.93, which passes the target.
-5. **The confirmation round.** One good score could still be luck, so Evalve runs the winning Experiment a second time with a fresh set of Runs. It only counts as a winner if that round agrees.
-6. **The stop.** The Loop ends with a winner. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
+:::note[TODO(?)]
+Add illustrations for each of the steps?
+:::
 
-Evalve then opens a draft PR with the winning prompt edit for your team to review.
+1. **Baseline:** Evalve first replays all 20 sessions with the agent as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs.
+2. **Evaluate:** Evalve scores the Runs in two parts.
+   * Each session gets a [reliability score](../glossary/#reliability-score-passk) score for how reliably it passes across those Runs.
+   * The average of those scores over all 20 sessions is the [Experiment](../glossary/#experiment)'s mean. Say the control scores 0.55.
+3. **Target:** Next comes the target. By default, a winner has to close 75% of the gap between the control and a perfect score. From 0.55, that means reaching about 0.89.
+4. **Diagnose and test:** Evalve tries one change per Experiment, so it knows what caused any difference. For Experiment 1, it guesses that the prompt never tells StudyBot to keep answers short, and adds a line saying so. It replays and scores the sessions: 0.70. Better, but short of the target.
+5. **Try again:** For Experiment 2, Evalve looks at what still fails, sees that the debugging answers are the long ones, and tries a different change: code first, then at most two sentences of explanation. This one scores 0.93, which passes the target.
+6. **Confirm:** One good score could still be luck, so Evalve runs the winning Experiment a second time with a fresh set of Runs. It only counts as a winner if that round agrees.
+7. **Stop:** The Loop ends with a winner. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
+8. **Ship:** Evalve opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
 
 #### How a Loop runs
 
 A teammate picks an agent, a collection of real [sessions](../glossary/#session), and the [evals](../glossary/#eval--evaluation) that define what *"good"* agent behavior looks like.
 
-Their coding agent starts a [Loop](../glossary/#loop) through the Evalve MCP. First, Evalve measures the agent as it is today, known as the control.
-
-Each new [Experiment](../glossary/#experiment) makes one change and is scored by its mean [`pass^k`](../glossary/#passk) over repeated [Runs](../glossary/#run). The Loop stops when an Experiment reaches the passing criteria or when it hits a limit on number of Experiments, cost or time.
+Their coding agent starts a [Loop](../glossary/#loop) through the Evalve [MCP](../glossary/#mcp) (Model Context Protocol).
 
 The teammate follows along and watches the progression via the Evalve dashboard and eventually ends up with a clear result:
 a winner and an optional draft PR *(or a best Experiment and a record of what was tried)*.
@@ -128,11 +165,17 @@ Click through the diagram to follow one Loop from the control to the final repor
 
 *"Sounds great, but where does this all live?"*
 
-In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine (Kitaru), a dashboard and Evalve's Loop backend server.
+In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine ([Kitaru](../glossary/#kitaru)), a dashboard and Evalve's Loop backend server.
 
-Whoever runs it for the team (the admin) runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, along with a cost estimate, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. Teammates then sign in through a browser invitation and connect their agents with an API key from the dashboard.
+The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, along with a cost estimate, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
 
-And since Evalve is self-hosted, all of that runs in *your* AWS account. Your recorded sessions live on your own server and your secrets stay in your own AWS Secrets Manager, not with a third party.
+Teammates then sign in through an invite link and connect their agents with an API key from the dashboard.
+
+And since Evalve is self-hosted, all of that runs in *your* AWS account. Your recorded sessions live on your own server and your secrets stay in your own AWS Secrets Manager.
+
+:::note[Looking for More?]
+Find out what's being deployed at: ([How Evalve Works < Architecture](../case-study/#architecture))
+:::
 
 ### Is Evalve for you?
 
@@ -152,7 +195,7 @@ A use case is more specific: a scenario where a Loop is likely to find a winning
 
 ##### A problematic behavior repeated across many sessions
 
-The evals show the same kind of failure again and again: the agent ignores a formatting rule, hallucinates certain facts, skips a tool, or over-explains. A pattern across a [Cohort](../glossary/#cohort) is what one prompt change can fix, and this is the kind of problem the Loop is good at testing fixes for.
+The evals show the same kind of failure again and again: the agent ignores a formatting rule, hallucinates certain facts, skips a tool, or over-explains. A pattern across a [cohort](../glossary/#cohort) is what one prompt change can fix, and this is the kind of problem the Loop is good at testing fixes for.
 
 The benefit is that the fix is found and checked against every affected session. The cost is the compute for each attempt.
 
@@ -166,7 +209,7 @@ The benefit is a model change backed by evidence. The cost is a Loop's worth of 
 
 ##### A cycle too slow to run by hand
 
-Each manual round of replaying, evaluating and guessing takes engineer time, not to mention that agents answer differently each time, so every Experiment has to be repeated before it can be trusted, adding even more to the time investment.
+Each manual round of replaying, evaluating and guessing takes engineer time, and every Experiment has to be repeated before it can be trusted on top of that.
 
 More rounds = more time saved with Evalve.
 
@@ -178,14 +221,21 @@ Each row is a benefit Evalve gives you and the cost that comes with it.
 
 | Benefit | Cost |
 | --- | --- |
-| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the Cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Results you can trust.** Each Experiment is scored by mean `pass^k` over repeated Runs, and a confirmation round has to agree before a winner is declared. | **Slower and costlier attempts.** Agents give different answers to the same question, so every Experiment is repeated, and it takes longer to finish each one. |
-| **Moves a whole Cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
+| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
+| **Results you can trust.** Each Experiment is scored by mean `pass^k` over repeated Runs, and a confirmation round has to agree before a winner is declared. | **Slower and costlier attempts.** Every Experiment is repeated, so each one takes longer to finish. |
+| **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
 | **Automation after your team's taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
 | **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
 | **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
 
 #### Is this you?
+
+Evalve is *not* for you if:
+
+* you need to debug why one session failed
+* you don't have evals you trust yet
+* you need a deployment built for production scale or compliance
+* you can't get an AWS account and someone to run the deployment
 
 If your agent's behavior follows a pattern a configuration change could fix, you are in a use case. If the fix would need more than a configuration change, or the problem takes a single round to solve by hand, the costs probably outweigh the benefit.
 
@@ -217,11 +267,11 @@ Evalve is four pieces: where people work, the Evalve server, the data stores, an
 
 ### Bonus features
 
-A few things Evalve does behind the scenes that make the Loop safer and faster.
+Four parts of Evalve that don't show up in the Loop's steps but shape how it behaves.
 
 #### LLM price catalog
 
-A Loop has a cost limit, and a limit is only useful if Evalve knows what it is spending. Sometimes a model call comes back with no price attached. Evalve fills the gap from the call's token counts and a catalog of LLM prices, which it refreshes every 24 hours. If a model isn't in the catalog, the team can add its price by hand. The result is a spend number close to the real bill.
+A Loop has a cost limit, and a limit is only useful if Evalve knows what it is spending. Sometimes a model call comes back with no price attached. Evalve fills the gap from the call's token counts and a catalog of LLM prices, which it refreshes every 24 hours. A model missing from the catalog can be added to Evalve's own price table in a release. The result is a spend number close to the real bill.
 
 #### Loop optimizations
 
@@ -229,13 +279,11 @@ Evalve sizes the compute for each Loop to fit the cohort. A Loop with one sessio
 
 #### How the LLM judge works
 
-Not every eval can be a simple count. The length check above is deterministic: the same response always gets the same verdict. Other qualities can't be counted. Say StudyBot's answers are also too personal and not professional enough, with chatty openers like "Great question!" and "Let's take our time". No formula catches that, so an eval asks an LLM to read the response and give its verdict. That kind of evaluator is called a judge. Evalve counts what judges cost, because a judge runs on every session of every Run. The calls each judge makes are metered and added to the Loop's spend. If a judge's model or price isn't known, a fixed estimate per grade stands in.
-
-To check whether a different judge model is better, treat the judge like anything else Evalve measures: run the same sessions through both versions of the evaluator and compare their verdicts on sessions where you already know the right answer. If the new judge agrees with you more often, or costs less for the same verdicts, switch.
+Not every eval can be a simple count. The length check above is deterministic: the same response always gets the same verdict. Other qualities can't be counted. Say StudyBot's answers are also too personal and not professional enough, with chatty openers like "Great question!" and "Let's take our time". No formula catches that, so an eval asks an LLM to read the response and give its verdict. That kind of evaluator is called a [judge](../glossary/#judge). Evalve counts what judges cost, because a judge runs on every session of every Run. The calls each judge makes are metered and added to the Loop's spend. If a judge's model or price isn't known, a fixed estimate per grade stands in.
 
 #### The dashboard and server
 
-The Evalve dashboard is where a teammate follows a Loop as it runs: the agents and their sessions, the evaluators, the workers doing the replays, and each Loop's progress and results. It replaces Kitaru's bundled UI.
+The Evalve dashboard is where a teammate follows a Loop as it runs: the agents and their sessions, the evaluators, the workers doing the replays, and each Loop's progress and results. It sits alongside Kitaru's bundled dashboard.
 
 Behind it, the Evalve server stores every Loop, Experiment and Run, and keeps them across restarts. It runs on the same machine as Kitaru, so a deployment stays one server. It also enforces the limits that keep a Loop from running away, like the Experiment and budget caps, and checks the cost before each Run.
 
