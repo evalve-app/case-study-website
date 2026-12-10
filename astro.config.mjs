@@ -38,12 +38,45 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       tableOfContents: false,
-      head: [{ tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } }],
+      head: [
+        { tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } },
+        { tag: 'script', attrs: { src: '/case-study-website/sidebar-sections.js', defer: true } },
+      ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],
       sidebar: [
-        { label: 'Case Study', slug: 'case-study' },
+        // One page, with a sidebar link to each section. public/sidebar-sections.js highlights the one on screen.
+        {
+          label: 'Case Study',
+          items: [
+            { label: 'Overview', link: '/case-study/' },
+            {
+              label: 'Why Evalve',
+              items: [
+                { label: 'The problem', link: '/case-study/#the-problem' },
+                { label: 'How Evalve solves it', link: '/case-study/#how-evalve-solves-it' },
+                { label: 'Deploying Evalve', link: '/case-study/#deploying-evalve' },
+                { label: 'Is Evalve for you?', link: '/case-study/#is-evalve-for-you' },
+              ],
+            },
+            {
+              label: 'How Evalve works',
+              items: [
+                { label: 'Philosophy', link: '/case-study/#philosophy' },
+                { label: 'Architecture', link: '/case-study/#architecture' },
+              ],
+            },
+            {
+              label: 'Going further',
+              items: [
+                { label: 'Bonus features', link: '/case-study/#bonus-features' },
+                { label: 'Future work', link: '/case-study/#future-work' },
+              ],
+            },
+            { label: 'Terms', link: '/case-study/#terms' },
+          ],
+        },
         { label: 'Guides', items: [{ label: 'Quick Start', slug: 'guides/quick-start' }] },
         { label: 'Team', slug: 'team' },
       ],
