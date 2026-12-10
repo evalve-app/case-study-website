@@ -69,11 +69,12 @@ export default defineConfig({
                   items: [
                     { label: 'Overview', link: '/case-study/#architecture' },
                     // Each opens that step of the map (see ArchMap.astro).
-                    { label: '1. High level', link: '/case-study/#map-high-level' },
+                    { label: '1. System', link: '/case-study/#map-system' },
                     { label: '2. Deployment', link: '/case-study/#map-deployment' },
                     { label: '3. Image build', link: '/case-study/#map-image-build' },
-                    { label: '4. Runtime', link: '/case-study/#map-runtime' },
-                    { label: '5. Full map', link: '/case-study/#map-full-map' },
+                    { label: '4. Workers', link: '/case-study/#map-workers' },
+                    { label: '5. LLM Judge', link: '/case-study/#map-judge' },
+                    { label: '6. Full map', link: '/case-study/#map-full-map' },
                   ],
                 },
               ],
