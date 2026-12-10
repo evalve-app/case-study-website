@@ -64,7 +64,18 @@ export default defineConfig({
               label: 'How Evalve works',
               items: [
                 { label: 'Philosophy', link: '/case-study/#philosophy' },
-                { label: 'Architecture', link: '/case-study/#architecture' },
+                {
+                  label: 'Architecture',
+                  items: [
+                    { label: 'Overview', link: '/case-study/#architecture' },
+                    // Each opens that step of the map (see ArchMap.astro).
+                    { label: '1. High level', link: '/case-study/#map-high-level' },
+                    { label: '2. Deployment', link: '/case-study/#map-deployment' },
+                    { label: '3. Image build', link: '/case-study/#map-image-build' },
+                    { label: '4. Runtime', link: '/case-study/#map-runtime' },
+                    { label: '5. Full map', link: '/case-study/#map-full-map' },
+                  ],
+                },
               ],
             },
             {
