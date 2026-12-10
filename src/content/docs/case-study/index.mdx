@@ -95,6 +95,8 @@ That makes every attempt even more expensive.
 
 Other tools help with parts of this work, such as Laminar Debugger, Promptfoo and Raindrop Simulations. None of them are open source, and none run the whole loop. [Kitaru](../glossary/#kitaru) comes closest, and Evalve builds on it for its session replay, then takes it a step further by adding the loop that automates this manual process.
 
+---
+
 ### How Evalve solves it
 
 Evalve follows the same steps, with no one running them by hand:
@@ -177,43 +179,13 @@ And since Evalve is self-hosted, all of that runs in *your* AWS account. Your re
 Find out what's being deployed at: ([How Evalve Works < Architecture](../case-study/#architecture))
 :::
 
-### Is Evalve for you?
+---
 
-A **use case** is a circumstance where the benefits of Evalve outweigh its cost.
+### Is Evalve for you?
 
 A **trade off** is the cost that comes attached to a given benefit.
 
-This section covers both, so you can decide if your team is a fit for Evalve.
-
-#### Use cases
-
-Having an agent, evals and recorded sessions is the price of admission, not a use case.
-
-A use case is more specific: a scenario where a Loop is likely to find a winning change, and that win is worth more than the resources spent finding it.
-
-**Here are some of those use cases:**
-
-##### A problematic behavior repeated across many sessions
-
-The evals show the same kind of failure again and again: the agent ignores a formatting rule, hallucinates certain facts, skips a tool, or over-explains. A pattern across a [cohort](../glossary/#cohort) is what one prompt change can fix, and this is the kind of problem the Loop is good at testing fixes for.
-
-The benefit is that the fix is found and checked against every affected session. The cost is the compute for each attempt.
-
-One-off failures with no shared cause are a poor fit here.
-
-##### Moving to a different model
-
-A team wants to switch to a cheaper, faster or newer model and needs to know whether the agent still passes. [A replay with an Experiment](../glossary/#a-replay-with-an-experiment) answers that on real sessions before anything ships. If the new model fails some of them, a Loop can then try system prompt changes to win those back.
-
-The benefit is a model change backed by evidence. The cost is a Loop's worth of replays.
-
-##### A cycle too slow to run by hand
-
-Each manual round of replaying, evaluating and guessing takes engineer time, and every Experiment has to be repeated before it can be trusted on top of that.
-
-More rounds = more time saved with Evalve.
-
-A one-time tweak that takes a single round is cheaper to do by hand. Evalve is not a fit for these one-time changes.
+This section helps you decide if your team is a fit for Evalve.
 
 #### Trade offs
 
@@ -222,7 +194,6 @@ Each row is a benefit Evalve gives you and the cost that comes with it.
 | Benefit | Cost |
 | --- | --- |
 | **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Results you can trust.** Each Experiment is scored by mean `pass^k` over repeated Runs, and a confirmation round has to agree before a winner is declared. | **Slower and costlier attempts.** Every Experiment is repeated, so each one takes longer to finish. |
 | **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
 | **Automation after your team's taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
 | **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
@@ -239,9 +210,15 @@ Evalve is *not* for you if:
 
 If your agent's behavior follows a pattern a configuration change could fix, you are in a use case. If the fix would need more than a configuration change, or the problem takes a single round to solve by hand, the costs probably outweigh the benefit.
 
+---
+
+---
+
 ## How Evalve works
 
-### Philosophy
+### The 4 Guiding Principles
+
+These following principles and opinions are what the design and use case of Evalve is based off:
 
 #### 1. Human-in-the-loop is necessary for creating good evals
 Evalve is not a replacement for well-crafted evals.
@@ -256,6 +233,8 @@ Evalve is not a debugging tool, and it's not hunting for the exact cause of a fa
 
 #### 4. Trust repeated results, not a single result
 Agents give different answers to the same question, so one good result proves little. Evalve repeats each Experiment several times and scores the average, and a change only counts as a win if it holds up.
+
+---
 
 ### Architecture
 
