@@ -11,9 +11,9 @@ Brief intro: what Evalve does at a high level, in 2 to 4 sentences. Who it's for
 
 Evalve is a self-hosted automatic AI agent improvement tool for teams.
 
-Point Evalve at an agent and a set of recorded [sessions](#terms) and Evalve gets to work improving that agent!
+Point Evalve at an agent and a set of recorded [sessions](../glossary/) and Evalve gets to work improving that agent!
 
-Evalve replays the sessions and judges each replay with the provided [evals](#terms). Trying one change to the agent at a time (such as a prompt edit), it then runs the evals again and repeats this process until the agent reaches a target success criteria or limit.
+Evalve replays the sessions and judges each replay with the provided [evals](../glossary/). Trying one change to the agent at a time (such as a prompt edit), it then runs the evals again and repeats this process until the agent reaches a target success criteria or limit.
 
 If Evalve finds a change that reaches the success criteria, it can open a draft pull request with the winning changes.
 
@@ -41,7 +41,7 @@ Walk through one manual fix of StudyBot with replays and evals, so the reader fe
 
 Normally, improving an agent's behavior means performing some version of this process:
 
-1. Replay a set of agent sessions with a different configuration (like a system prompt change). This is an [Experiment](#experiment).
+1. Replay a set of agent sessions with a different configuration (like a system prompt change). This is an [Experiment](../glossary/#experiment).
 2. Evaluate the results and see which conversations passed and which failed.
 3. Guess why the agent failed.
 4. Replay that set of agent sessions with a different configuration, to test that guess.
@@ -106,11 +106,11 @@ Evalve first replays them with the agent as it is today, to get a baseline. Then
 
 #### How a Loop runs
 
-A teammate picks an agent, a collection of real [sessions](#session), and the [evals](#eval--evaluation) that define what *"good"* agent behavior looks like.
+A teammate picks an agent, a collection of real [sessions](../glossary/#session), and the [evals](../glossary/#eval--evaluation) that define what *"good"* agent behavior looks like.
 
-Their coding agent starts a [Loop](#loop) through the Evalve MCP. First, Evalve measures the agent as it is today, known as the control.
+Their coding agent starts a [Loop](../glossary/#loop) through the Evalve MCP. First, Evalve measures the agent as it is today, known as the control.
 
-Each new [Experiment](#experiment) makes one change and is scored by its mean [`pass^k`](#passk) over repeated [Runs](#run). The Loop stops when an Experiment reaches the passing criteria or when it hits a limit on number of Experiments, cost or time.
+Each new [Experiment](../glossary/#experiment) makes one change and is scored by its mean [`pass^k`](../glossary/#passk) over repeated [Runs](../glossary/#run). The Loop stops when an Experiment reaches the passing criteria or when it hits a limit on number of Experiments, cost or time.
 
 The teammate follows along and watches the progression via the Evalve dashboard and eventually ends up with a clear result:
 a winner and an optional draft PR *(or a best Experiment and a record of what was tried)*.
@@ -139,7 +139,7 @@ A use case is more specific: a scenario where a Loop is likely to find a winning
 
 ##### A problematic behavior repeated across many sessions
 
-The evals show the same kind of failure again and again: the agent ignores a formatting rule, hallucinates certain facts, skips a tool, or over-explains. A pattern across a [Cohort](#cohort) is what one prompt change can fix, and this is the kind of problem the Loop is good at testing fixes for.
+The evals show the same kind of failure again and again: the agent ignores a formatting rule, hallucinates certain facts, skips a tool, or over-explains. A pattern across a [Cohort](../glossary/#cohort) is what one prompt change can fix, and this is the kind of problem the Loop is good at testing fixes for.
 
 The benefit is that the fix is found and checked against every affected session. The cost is the compute for each attempt.
 
@@ -147,7 +147,7 @@ One-off failures with no shared cause are a poor fit here.
 
 ##### Moving to a different model
 
-A team wants to switch to a cheaper, faster or newer model and needs to know whether the agent still passes. [A replay with an Experiment](#a-replay-with-an-experiment) answers that on real sessions before anything ships. If the new model fails some of them, a Loop can then try system prompt changes to win those back.
+A team wants to switch to a cheaper, faster or newer model and needs to know whether the agent still passes. [A replay with an Experiment](../glossary/#a-replay-with-an-experiment) answers that on real sessions before anything ships. If the new model fails some of them, a Loop can then try system prompt changes to win those back.
 
 The benefit is a model change backed by evidence. The cost is a Loop's worth of replays.
 
@@ -250,36 +250,3 @@ Chris said this side was undersold.
 ## Try Evalve
 
 Ready to run it yourself? The [Quick Start](../guides/quick-start/) guide walks through it.
-
-## Terms
-
-These are the terms used on this page. Links throughout the page point back here.
-
-#### Eval / Evaluation:
-A grading system used to measure an AI Agent on a metric, like accuracy, safety, performance and etc.
-
-#### Session:
-A recording of the steps an agent took from getting an input to giving a final output (a collection of traces).
-
-#### Replay:
-To play a session over again.
-
-#### Experiment:
-A set of configurations, like model or a system prompt changes, that can be applied to the replay of sessions in a cohort.
-
-#### A Replay with an Experiment:
-Answers the question: "What would have happened in this session, if I changed these configurations?"
-
-#### Cohort:
-A named collection of sessions.
-
-#### Run:
-The replay of ***all*** ***the*** sessions in a cohort.
-
-#### pass^k:
-A reliability score for one session across repeated Runs: the chance that *k* Runs picked at random from all of its Runs are passes. It punishes a flaky agent much harder than a plain pass rate does. For example, with 5 Runs and *k* = 3, a session that passes all 5 scores 1.0, 4 passes score 0.4, 3 passes score 0.1, and 2 or fewer score 0.
-
-Evalve judges an Experiment by its mean pass^k: the average over every session in the cohort.
-
-#### Loop:
-A series of experiments with session replays where each is an attempt to improve your agent.

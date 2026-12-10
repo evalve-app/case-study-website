@@ -8,7 +8,7 @@ export default defineConfig({
   base: '/case-study-website',
   // The case study used to be 10 separate pages. Old links go to the matching section of the one page.
   redirects: {
-    '/case-study/terms-to-know': '/case-study-website/case-study/#terms',
+    '/case-study/terms-to-know': '/case-study-website/glossary/',
     '/case-study/what-is-evalve': '/case-study-website/case-study/#how-evalve-solves-it',
     '/case-study/problem-abstract': '/case-study-website/case-study/#the-problem',
     '/case-study/philosophy': '/case-study-website/case-study/#philosophy',
@@ -74,9 +74,9 @@ export default defineConfig({
                 { label: 'Future work', link: '/case-study/#future-work' },
               ],
             },
-            { label: 'Terms', link: '/case-study/#terms' },
           ],
         },
+        { label: 'Glossary', slug: 'glossary' },
         { label: 'Guides', items: [{ label: 'Quick Start', slug: 'guides/quick-start' }] },
         { label: 'Team', slug: 'team' },
       ],
