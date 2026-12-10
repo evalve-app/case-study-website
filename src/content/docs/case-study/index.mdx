@@ -115,6 +115,10 @@ Each new [Experiment](../glossary/#experiment) makes one change and is scored by
 The teammate follows along and watches the progression via the Evalve dashboard and eventually ends up with a clear result:
 a winner and an optional draft PR *(or a best Experiment and a record of what was tried)*.
 
+Click through the diagram to follow one Loop from the control to the final report.
+
+<ArchMap views={['loop']} />
+
 ### Deploying Evalve
 
 :::caution[To write]
@@ -194,9 +198,7 @@ Agents give different answers to the same question, so one good result proves li
 
 ### Architecture
 
-:::caution[To write]
-Rewrite the text for each step of the map below, and add a short 'why we did it this way' to each step, since there's no separate Design Decisions section. Check every box against the team's complete map.
-:::
+Evalve is four pieces: where people work, the Evalve server, the data stores, and the Loop tasks that run the agent. Every diagram below is the same system, with different parts highlighted. Click a step to light up the boxes it talks about.
 
 <ArchMap />
 
