@@ -6,6 +6,19 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://evalve-app.github.io',
   base: '/case-study-website',
+  // The case study used to be 10 separate pages. Old links go to the matching section of the one page.
+  redirects: {
+    '/case-study/terms-to-know': '/case-study-website/glossary/',
+    '/case-study/what-is-evalve': '/case-study-website/case-study/#how-evalve-solves-it',
+    '/case-study/problem-abstract': '/case-study-website/case-study/#the-problem',
+    '/case-study/philosophy': '/case-study-website/case-study/#philosophy',
+    '/case-study/use-case': '/case-study-website/case-study/#is-evalve-for-you',
+    '/case-study/not-for': '/case-study-website/case-study/#is-evalve-for-you',
+    '/case-study/architecture': '/case-study-website/case-study/#architecture',
+    '/case-study/design-decisions': '/case-study-website/case-study/#architecture',
+    '/case-study/existing-solutions': '/case-study-website/case-study/#other-tools',
+    '/case-study/roadmap': '/case-study-website/case-study/#future-work',
+  },
   integrations: [
     starlight({
       title: 'evalve',
@@ -25,26 +38,56 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       tableOfContents: false,
-      head: [{ tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } }],
+      head: [
+        { tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } },
+        { tag: 'script', attrs: { src: '/case-study-website/sidebar-sections.js', defer: true } },
+      ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],
       sidebar: [
+        // One page, with a sidebar link to each section. public/sidebar-sections.js highlights the one on screen.
         {
           label: 'Case Study',
           items: [
-            { label: 'Intro', slug: 'case-study/terms-to-know' },
-            { label: 'What is Evalve?', slug: 'case-study/what-is-evalve' },
-            { label: 'The Problem Evalve Solves', slug: 'case-study/problem-abstract' },
-            { label: 'Philosophy', slug: 'case-study/philosophy' },
-            { label: 'Use Case & Trade Offs', slug: 'case-study/use-case' },
-            { label: 'Who Evalve is NOT for', slug: 'case-study/not-for' },
-            { label: 'Architecture', slug: 'case-study/architecture' },
-            { label: 'Design Decisions', slug: 'case-study/design-decisions' },
-            { label: 'Existing Solutions', slug: 'case-study/existing-solutions' },
-            { label: 'Roadmap', slug: 'case-study/roadmap' },
+            { label: 'Overview', link: '/case-study/' },
+            {
+              label: 'Why Evalve',
+              items: [
+                { label: 'The problem', link: '/case-study/#the-problem' },
+                { label: 'How Evalve solves it', link: '/case-study/#how-evalve-solves-it' },
+                { label: 'Deploying Evalve', link: '/case-study/#deploying-evalve' },
+                { label: 'Is Evalve for you?', link: '/case-study/#is-evalve-for-you' },
+              ],
+            },
+            {
+              label: 'How Evalve works',
+              items: [
+                { label: 'Philosophy', link: '/case-study/#philosophy' },
+                {
+                  label: 'Architecture',
+                  items: [
+                    { label: 'Overview', link: '/case-study/#architecture' },
+                    // Each opens that step of the map (see ArchMap.astro).
+                    { label: '1. High level', link: '/case-study/#map-high-level' },
+                    { label: '2. Deployment', link: '/case-study/#map-deployment' },
+                    { label: '3. Image build', link: '/case-study/#map-image-build' },
+                    { label: '4. Runtime', link: '/case-study/#map-runtime' },
+                    { label: '5. Full map', link: '/case-study/#map-full-map' },
+                  ],
+                },
+              ],
+            },
+            {
+              label: 'Going further',
+              items: [
+                { label: 'Bonus features', link: '/case-study/#bonus-features' },
+                { label: 'Future work', link: '/case-study/#future-work' },
+              ],
+            },
           ],
         },
+        { label: 'Glossary', slug: 'glossary' },
         { label: 'Guides', items: [{ label: 'Quick Start', slug: 'guides/quick-start' }] },
         { label: 'Team', slug: 'team' },
       ],

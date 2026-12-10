@@ -1,0 +1,356 @@
+---
+// The architecture map, as a diagram you click through one step at a time.
+// Each step says exactly which pieces are on the map (`show`) and which are new or in focus
+// (`focus`), so a step can add pieces, remove them, or swap a summary box for its details.
+// Every step has its own link (#map-<id>), used by the step tabs and by the sidebar.
+// Without JavaScript, every step's text is listed and the map shows the full map.
+//
+// To change the map: edit `parts` (the boxes and arrows) and `steps` below.
+
+type Part =
+  | { kind: 'group'; x: number; y: number; w: number; h: number; label: string; labelAt?: 'bottom' }
+  | { kind: 'box'; x: number; y: number; w: number; h: number; label: string }
+  | { kind: 'arrow'; d: string; label?: string; lx?: number; ly?: number };
+
+const parts: Record<string, Part> = {
+  // Outlines
+  laptop: { kind: 'group', x: 20, y: 40, w: 180, h: 360, label: 'Developer laptop' },
+  aws: { kind: 'group', x: 280, y: 20, w: 440, h: 400, label: 'Your AWS account' },
+  ec2: { kind: 'group', x: 292, y: 50, w: 416, h: 132, label: 'EC2 server' },
+  data: { kind: 'group', x: 292, y: 192, w: 416, h: 82, label: 'Data stores' },
+  fargate: { kind: 'group', x: 292, y: 286, w: 416, h: 122, label: 'Loop tasks on Fargate', labelAt: 'bottom' },
+  // Summary boxes, used before a part is opened up
+  serverAll: { kind: 'box', x: 300, y: 70, w: 400, h: 100, label: 'Evalve server' },
+  dataAll: { kind: 'box', x: 300, y: 200, w: 400, h: 66, label: 'Data stores' },
+  tasksAll: { kind: 'box', x: 300, y: 294, w: 400, h: 100, label: 'Loop tasks' },
+  // Laptop
+  cli: { kind: 'box', x: 36, y: 75, w: 148, h: 55, label: 'Evalve CLI' },
+  mcp: { kind: 'box', x: 36, y: 190, w: 148, h: 65, label: 'Coding agent + Evalve MCP' },
+  repo: { kind: 'box', x: 36, y: 315, w: 148, h: 55, label: 'Agent repo' },
+  // Server
+  caddy: { kind: 'box', x: 304, y: 92, w: 88, h: 70, label: 'Caddy' },
+  dashboard: { kind: 'box', x: 400, y: 92, w: 90, h: 70, label: 'Dashboard' },
+  backend: { kind: 'box', x: 498, y: 92, w: 98, h: 70, label: 'Evalve backend' },
+  kitaru: { kind: 'box', x: 604, y: 92, w: 92, h: 70, label: 'Kitaru server' },
+  // Data stores
+  ecr: { kind: 'box', x: 304, y: 220, w: 70, h: 44, label: 'ECR' },
+  secrets: { kind: 'box', x: 382, y: 220, w: 120, h: 44, label: 'Secrets Manager' },
+  rds: { kind: 'box', x: 510, y: 220, w: 70, h: 44, label: 'RDS Postgres' },
+  s3: { kind: 'box', x: 588, y: 220, w: 42, h: 44, label: 'S3' },
+  // Runtime
+  task: { kind: 'box', x: 304, y: 304, w: 392, h: 70, label: 'Loop task running the agent image' },
+  models: { kind: 'box', x: 745, y: 308, w: 140, h: 62, label: 'Model providers' },
+  // Arrows
+  mcpToServer: { kind: 'arrow', d: 'M184 222 H232 V120 H296', label: 'start Loop', lx: 204, ly: 112 },
+  mcpToCaddy: { kind: 'arrow', d: 'M184 222 H232 V140 H300' },
+  cliToAws: { kind: 'arrow', d: 'M184 102 H276', label: 'evalve up', lx: 198, ly: 94 },
+  repoToEcr: { kind: 'arrow', d: 'M184 342 H240 V242 H300', label: 'push image', lx: 208, ly: 392 },
+  kitaruToTask: { kind: 'arrow', d: 'M650 162 V300' },
+  ecrToTask: { kind: 'arrow', d: 'M339 304 V268' },
+  secretsToTask: { kind: 'arrow', d: 'M442 304 V268' },
+  taskToModels: { kind: 'arrow', d: 'M696 339 H741' },
+};
+
+const allDetail = ['laptop', 'aws', 'ec2', 'data', 'fargate', 'cli', 'mcp', 'repo', 'caddy', 'dashboard', 'backend', 'kitaru', 'ecr', 'secrets', 'rds', 's3', 'task', 'models', 'mcpToCaddy', 'cliToAws', 'repoToEcr', 'kitaruToTask', 'ecrToTask', 'secretsToTask', 'taskToModels'];
+
+// TODO: draft text. Rewrite in your own words and check each "why" with the team.
+const steps = [
+  {
+    id: 'high-level',
+    tab: 'High level',
+    title: 'The system at a high level',
+    text: 'Evalve has four parts. A developer starts a Loop from their laptop, and everything else runs in the team\'s own AWS account.',
+    show: ['laptop', 'aws', 'mcp', 'serverAll', 'dataAll', 'tasksAll', 'mcpToServer'],
+    focus: ['mcp', 'serverAll', 'dataAll', 'tasksAll'],
+    explain: [
+      ['Coding agent + Evalve MCP', 'The developer asks their coding agent to start a Loop. The Evalve MCP is the tool that lets the coding agent talk to Evalve.'],
+      ['Evalve server', 'One server that runs the Loop, the replays and evals, and the dashboard.'],
+      ['Data stores', 'Where Evalve keeps its data, agent images and secrets.'],
+      ['Loop tasks', 'Short-lived machines that run the agent during a Loop.'],
+    ],
+    why: 'Evalve and Kitaru stay separate. Evalve adds the Loop on top of Kitaru instead of rebuilding replays and evals.',
+  },
+  {
+    id: 'deployment',
+    tab: 'Deployment',
+    title: 'Deployment',
+    text: 'An admin sets up Evalve once with a single command, `evalve up`. It creates the server and the data stores in the team\'s AWS account.',
+    show: ['laptop', 'aws', 'ec2', 'data', 'fargate', 'cli', 'caddy', 'dashboard', 'backend', 'kitaru', 'ecr', 'secrets', 'rds', 's3', 'cliToAws'],
+    focus: ['cli', 'caddy', 'dashboard', 'backend', 'kitaru', 'ecr', 'secrets', 'rds', 's3', 'cliToAws'],
+    explain: [
+      ['Evalve CLI', 'Runs `evalve up`, which uses Terraform to create everything on this map.'],
+      ['Caddy', 'Sends each request to the dashboard, the Evalve backend or Kitaru, all on one address.'],
+      ['Dashboard', 'The web page where the team watches Loops.'],
+      ['Evalve backend', 'Keeps each Loop\'s rules and state.'],
+      ['Kitaru server', 'Handles cohorts, replays and evals.'],
+      ['ECR, Secrets Manager, RDS, S3', 'Agent images, API keys, the databases, and stored files.'],
+    ],
+    why: 'One command and one server keep setup small for a small team, and everything stays in the team\'s own AWS account.',
+  },
+  {
+    id: 'image-build',
+    tab: 'Image build',
+    title: 'The image build',
+    text: 'Before a Loop can run, a developer packages their agent into a container image and pushes it to ECR.',
+    show: ['laptop', 'aws', 'data', 'serverAll', 'tasksAll', 'repo', 'ecr', 'secrets', 'rds', 's3', 'repoToEcr'],
+    focus: ['repo', 'ecr', 'repoToEcr'],
+    explain: [
+      ['Agent repo', 'The agent\'s code, built into an image at one commit.'],
+      ['ECR', 'AWS\'s image registry. It stores every version of the agent image.'],
+    ],
+    why: 'The image is the shared copy of the agent, so every replay runs the same code instead of whatever is on someone\'s laptop.',
+  },
+  {
+    id: 'runtime',
+    tab: 'Runtime',
+    title: 'The runtime',
+    text: 'When a Loop runs an Experiment, Kitaru starts a short-lived Loop task on AWS Fargate to replay the sessions with the agent image.',
+    show: ['laptop', 'aws', 'ec2', 'data', 'fargate', 'mcp', 'caddy', 'dashboard', 'backend', 'kitaru', 'ecr', 'secrets', 'rds', 's3', 'task', 'models', 'mcpToCaddy', 'kitaruToTask', 'ecrToTask', 'secretsToTask', 'taskToModels'],
+    focus: ['task', 'models', 'kitaruToTask', 'ecrToTask', 'secretsToTask', 'taskToModels'],
+    explain: [
+      ['Loop task', 'Pulls the agent image from ECR, reads its API keys from Secrets Manager, and replays the sessions.'],
+      ['Model providers', 'The LLM APIs the agent calls, like it would in production.'],
+    ],
+    why: 'Tasks only run while a Loop needs them, so the team doesn\'t pay for servers that sit idle.',
+  },
+  {
+    id: 'full-map',
+    tab: 'Full map',
+    title: 'The full map',
+    text: 'Every part together: the developer\'s laptop, the server, the data stores and the Loop tasks.',
+    show: allDetail,
+    focus: [],
+    explain: [],
+    why: '',
+  },
+];
+
+const lines = (s: string, w: number) => (s.length * 7.4 > w - 12 && s.includes(' ') ? splitHalf(s) : [s]);
+function splitHalf(s: string) {
+  const words = s.split(' ');
+  let best = [s, ''];
+  let diff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' ');
+    const b = words.slice(i).join(' ');
+    if (Math.abs(a.length - b.length) < diff) { diff = Math.abs(a.length - b.length); best = [a, b]; }
+  }
+  return best;
+}
+const md = (s: string) => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+const entries = Object.entries(parts);
+const lastStep = steps[steps.length - 1];
+// Order: outlines, then arrows, then boxes, so boxes sit on top of arrow ends.
+const order = (k: Part['kind']) => ({ group: 0, arrow: 1, box: 2 })[k];
+entries.sort((a, b) => order(a[1].kind) - order(b[1].kind));
+---
+<div class="archmap not-content" data-archmap data-steps={JSON.stringify(steps.map((s) => ({ id: s.id, show: s.show, focus: s.focus })))}>
+  <div class="archmap-tabs" role="tablist" aria-label="Architecture map steps">
+    {steps.map((s, i) => (
+      <a class="archmap-tab" role="tab" id={`map-${s.id}`} href={`#map-${s.id}`} data-i={i} aria-selected={i === steps.length - 1 ? 'true' : 'false'}>
+        <span class="archmap-num">{i + 1}</span> {s.tab}
+      </a>
+    ))}
+  </div>
+
+  <figure class="archmap-figure">
+    <svg viewBox="0 0 900 430" role="img" aria-labelledby="archmap-title">
+      <title id="archmap-title">Evalve architecture map, one step at a time</title>
+      <defs>
+        <marker id="archmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="archmap-head" />
+        </marker>
+      </defs>
+      {entries.map(([id, p]) => {
+        const on = lastStep.show.includes(id);
+        const cls = `archmap-${p.kind}${on ? ' shown' : ''}`;
+        if (p.kind === 'group') {
+          return (
+            <g class={cls} data-part={id}>
+              <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="10" />
+              <text x={p.x + 12} y={p.labelAt === 'bottom' ? p.y + p.h - 12 : p.y + 20}>{p.label}</text>
+            </g>
+          );
+        }
+        if (p.kind === 'arrow') {
+          return (
+            <g class={cls} data-part={id}>
+              <path d={p.d} marker-end="url(#archmap-arrow)" />
+              {p.label && <text x={p.lx} y={p.ly}>{p.label}</text>}
+            </g>
+          );
+        }
+        const ls = lines(p.label, p.w);
+        const cy = p.y + p.h / 2 - (ls.length - 1) * 8;
+        return (
+          <g class={cls} data-part={id}>
+            <rect x={p.x} y={p.y} width={p.w} height={p.h} rx="8" />
+            <text x={p.x + p.w / 2} y={cy}>
+              {ls.map((l, i) => <tspan x={p.x + p.w / 2} dy={i === 0 ? '0.35em' : '1.15em'}>{l}</tspan>)}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </figure>
+
+  <div class="archmap-nav" hidden>
+    <button type="button" class="btn" data-go="-1">← Back</button>
+    <span class="archmap-count" aria-live="polite"></span>
+    <button type="button" class="btn primary" data-go="1">Next →</button>
+  </div>
+
+  <div class="archmap-panels">
+    {steps.map((s, i) => (
+      <section class="archmap-panel" role="tabpanel" data-i={i} aria-labelledby={`map-${s.id}`}>
+        <p class="label">Step {i + 1} of {steps.length}</p>
+        <h4>{s.title}</h4>
+        <p set:html={md(s.text)} />
+        {s.explain.length > 0 && (
+          <dl class="archmap-parts">
+            {s.explain.map(([name, desc]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd set:html={md(desc)} />
+              </div>
+            ))}
+          </dl>
+        )}
+        {s.why && <p class="archmap-why"><b>Why:</b> {s.why}</p>}
+      </section>
+    ))}
+  </div>
+
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-archmap]')) {
+    const steps: { id: string; show: string[]; focus: string[] }[] = JSON.parse(root.dataset.steps!);
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('.archmap-tab')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.archmap-panel')];
+    const pieces = [...root.querySelectorAll<SVGGElement>('[data-part]')];
+    const nav = root.querySelector<HTMLElement>('.archmap-nav')!;
+    const count = root.querySelector<HTMLElement>('.archmap-count')!;
+    const [back, next] = nav.querySelectorAll<HTMLButtonElement>('button');
+    let at = 0;
+
+    const show = (i: number) => {
+      at = Math.max(0, Math.min(steps.length - 1, i));
+      const s = steps[at];
+      for (const el of pieces) {
+        const id = el.dataset.part!;
+        el.classList.toggle('shown', s.show.includes(id));
+        el.classList.toggle('current', s.focus.includes(id));
+      }
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === at));
+        t.tabIndex = n === at ? 0 : -1;
+      });
+      panels.forEach((p, n) => (p.hidden = n !== at));
+      back.disabled = at === 0;
+      next.disabled = at === steps.length - 1;
+      count.textContent = `${at + 1} / ${steps.length}`;
+    };
+
+    // Turn on the interactive version.
+    root.classList.add('ready');
+    nav.hidden = false;
+
+    // Keep the text area as tall as the longest step, so the page doesn't jump when the step changes.
+    const box = root.querySelector<HTMLElement>('.archmap-panels')!;
+    const fit = () => {
+      box.style.minHeight = '';
+      const keep = at;
+      let tallest = 0;
+      panels.forEach((p) => {
+        p.hidden = false;
+        tallest = Math.max(tallest, p.offsetHeight);
+        p.hidden = true;
+      });
+      box.style.minHeight = `${tallest}px`;
+      panels[keep].hidden = false;
+    };
+    addEventListener('resize', fit);
+
+    // A link to #map-<id> (a tab, the sidebar, or a shared URL) opens that step and scrolls to the map.
+    const fromHash = (scroll: boolean) => {
+      const n = steps.findIndex((s) => `#map-${s.id}` === location.hash);
+      if (n < 0) return false;
+      show(n);
+      if (scroll) root.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    const go = (n: number, focusTab = false) => {
+      show(n);
+      history.replaceState(null, '', `#map-${steps[at].id}`);
+      if (focusTab) tabs[at].focus();
+    };
+
+    tabs.forEach((t, n) => t.addEventListener('click', (e) => { e.preventDefault(); go(n); }));
+    back.addEventListener('click', () => go(at - 1));
+    next.addEventListener('click', () => go(at + 1));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1, e.target instanceof HTMLAnchorElement); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1, e.target instanceof HTMLAnchorElement); }
+    });
+    addEventListener('hashchange', () => fromHash(true));
+    if (!fromHash(true)) show(0);
+    fit();
+  }
+</script>
+
+<style>
+  .archmap { margin-block: 2rem; scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+
+  /* Step tabs */
+  .archmap-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .archmap-tab {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.75rem; border: 1px solid var(--border-border); border-radius: 999px;
+    font-size: var(--sl-text-sm); color: var(--text-secondary-foreground); text-decoration: none;
+    background: var(--surface-card); scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+  .archmap-tab:hover { border-color: var(--brand-primary); }
+  .archmap.ready .archmap-tab[aria-selected='true'] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--text-primary-foreground); }
+  .archmap-num { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.8; }
+
+  /* Map */
+  .archmap-figure { margin: 0; padding: 0.75rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: 0.75rem; overflow-x: auto; }
+  .archmap svg { display: block; width: 100%; min-width: 40rem; height: auto; font-family: var(--font-sans); }
+  .archmap svg [data-part] { opacity: 0; transition: opacity 0.35s ease; }
+  .archmap svg [data-part].shown { opacity: 1; }
+  .archmap-group rect { fill: none; stroke: var(--border-input); stroke-dasharray: 5 4; }
+  .archmap-group text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--text-muted-foreground); }
+  .archmap-box rect { fill: var(--surface-secondary); stroke: var(--border-input); transition: fill 0.35s, stroke 0.35s; }
+  .archmap-box text { font-size: 13px; font-weight: 500; text-anchor: middle; fill: var(--text-foreground); }
+  .archmap-arrow path { fill: none; stroke: var(--text-muted-foreground); stroke-width: 1.5; }
+  .archmap-head { fill: var(--text-muted-foreground); }
+  .archmap-arrow text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted-foreground); }
+  .archmap-box.current rect { fill: var(--surface-accent); stroke: var(--brand-primary); stroke-width: 2; }
+  .archmap-arrow.current path { stroke: var(--brand-primary); }
+  .archmap-arrow.current text { fill: var(--text-primary-text); }
+
+  /* Step text */
+  .archmap-panels { margin-top: 1rem; }
+  .archmap-panel { padding: 0.25rem 0 0.5rem; }
+  .archmap-panel + .archmap-panel { margin-top: 1.5rem; }
+  .archmap.ready .archmap-panel + .archmap-panel { margin-top: 0; }
+  .archmap-panel h4 { margin: 0.25rem 0 0.5rem; font-size: var(--sl-text-lg); }
+  .archmap-panel p { margin: 0; }
+  .archmap-parts { display: grid; gap: 0.5rem; margin: 1rem 0 0; padding: 0.75rem 1rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: 0.5rem; }
+  .archmap-parts dt { font-weight: 600; }
+  .archmap-parts dd { margin: 0; color: var(--text-secondary-foreground); }
+  .archmap-why { margin-top: 0.75rem !important; color: var(--text-muted-foreground); }
+
+  /* Back / Next, right under the map so the map stays on screen while you click through */
+  .archmap-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+  .archmap-nav[hidden] { display: none; }
+  .archmap-nav .btn { padding: 0.45rem 1rem; border: 1px solid var(--border-input); border-radius: 0.4rem; background: var(--surface-card); color: var(--text-foreground); font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+  .archmap-nav .btn.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--text-primary-foreground); }
+  .archmap-nav .btn:disabled { opacity: 0.4; cursor: default; }
+  .archmap-count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted-foreground); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .archmap svg [data-part], .archmap-box rect { transition: none; }
+  }
+</style>
