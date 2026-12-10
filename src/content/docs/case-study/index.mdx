@@ -5,11 +5,7 @@ description: How Evalve takes an AI agent from failing to passing by running the
 
 import ArchMap from '../../../components/ArchMap.astro';
 
-:::caution[To write]
-Brief intro: what Evalve does at a high level, in 2 to 4 sentences. Who it's for, the problem, what it does.
-:::
-
-Evalve is a self-hosted automatic AI agent improvement tool for teams.
+Evalve is a self-hosted automatic AI agent improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
 
 Point Evalve at an agent and a set of recorded [sessions](../glossary/) and Evalve gets to work improving that agent!
 
@@ -19,25 +15,31 @@ If Evalve finds a change that reaches the success criteria, it can open a draft 
 
 ## Why Evalve
 
-:::caution[To write]
-Pick a name for this part. It's the StudyBot story, from the problem to whether Evalve is a fit.
-:::
+Throughout this page we'll follow one agent, **StudyBot**, from a problem to a fix.
 
 ### The problem
 
-:::caution[To write]
-Introduce StudyBot here and use it as the example for the rest of the page. Show a StudyBot session that fails, and show that it gives different answers to the same question.
-:::
-
 Devs build AI agents: programs that answer customers, write code or carry out tasks on their own.
+
+StudyBot is one of them: a chat assistant that tutors students in JavaScript. It explains concepts, finds bugs, writes code and runs quizzes.
 
 Now, building agents is no problem, but improving an agent is slow, manual work.
 
-#### Today's replay-based eval workflow
+Here is a recorded StudyBot [session](../glossary/#session) that went wrong:
 
-:::caution[To write]
-Walk through one manual fix of StudyBot with replays and evals, so the reader feels how slow it is.
-:::
+> **Student:** What is a closure?
+>
+> **StudyBot:** Great question! Closures are one of the most important ideas in JavaScript, so let's take our time. A closure is a function that remembers the variables around it... *(four more paragraphs, three examples and a history lesson later, 380 words)*
+
+StudyBot is supposed to be concise, and a student who asked a quick question just got a wall of text. This session fails an [eval](../glossary/#eval--evaluation) that checks a response stays under 150 words. It's a plain count, so there is nothing to interpret.
+
+Now ask StudyBot the same question again:
+
+> **StudyBot:** A closure is a function that remembers the variables from where it was created, even after that outer scope has finished. *(a short example follows, 90 words)*
+
+This time it passes. Same agent, same question, different answer. That is how agents behave, and it makes improving them harder than it sounds.
+
+#### Today's replay-based eval workflow
 
 Normally, improving an agent's behavior means performing some version of this process:
 
@@ -47,6 +49,10 @@ Normally, improving an agent's behavior means performing some version of this pr
 4. Replay that set of agent sessions with a different configuration, to test that guess.
 5. Repeat steps 2 to 4 until your evaluations validate a configuration/change.
 6. Implement those changes into your agent.
+
+Here is that process for StudyBot. An engineer collects the recorded sessions where the answer ran too long and replays them with a prompt that says to keep answers short. They read through the results: most sessions pass now, but a few debugging answers are still long, and some got so short the student wouldn't understand the fix. They guess the new wording is too blunt, rewrite the prompt, and replay everything again. Then they check again, because a pass on one replay might just be luck.
+
+Each pass through that loop is an afternoon, and nobody knows yet whether the next one will be the last.
 
 #### What's wrong with that workflow
 
@@ -65,24 +71,20 @@ That makes every attempt even more expensive.
 
 #### Other tools
 
-:::caution[To write]
-One short paragraph. None of the existing tools are open source and none run the whole loop. Kitaru comes closest, and Evalve builds on it for session replay, then takes it a step further. Laminar Debugger and Raindrop Simulations were on the old list.
-:::
+Other tools help with parts of this work, such as Laminar Debugger and Raindrop Simulations. None of them are open source, and none run the whole loop. Kitaru comes closest, and Evalve builds on it for session replay, then takes it a step further by running the loop itself.
 
 ### How Evalve solves it
 
-:::caution[To write]
-This is the most important part of the page. Chris said readers won't understand the project without it. Show the manual workflow next to the Evalve workflow, then walk through one StudyBot Loop slowly, one step at a time: the control, one change per Experiment, repeated Runs, mean pass^k, the confirmation round, and when the Loop stops. A Loop diagram or animation belongs here.
-:::
-
 Evalve automates that loop. It follows the same steps, with no one running them by hand:
 
-1. Replays your saved agent sessions with the agent as it is today, as the Control.
-2. Evaluates the results and records which conversations passed and which failed.
-3. Forms a hypothesis about why the agent failed, based on those results.
-4. Replays the same sessions with a new configuration to test that hypothesis.
-5. Repeats steps 2 to 4 on its own until an Experiment passes or a set limit is reached.
-6. Auto-magically opens a draft PR with the change implemented *(optional)*.
+| | By hand | With Evalve |
+| --- | --- | --- |
+| 1 | Replay the sessions with a changed configuration. | Replays your saved agent sessions with the agent as it is today, as the Control. |
+| 2 | Read the results and see which conversations passed and failed. | Evaluates the results and records which conversations passed and which failed. |
+| 3 | Guess why the agent failed. | Forms a hypothesis about why the agent failed, based on those results. |
+| 4 | Replay again to test the guess. | Replays the same sessions with a new configuration to test that hypothesis. |
+| 5 | Repeat until something validates. | Repeats steps 2 to 4 on its own until an Experiment passes or a set limit is reached. |
+| 6 | Implement the change in your agent. | Auto-magically opens a draft PR with the change implemented *(optional)*. |
 
 It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
 
@@ -94,15 +96,18 @@ The team gets more shots on net, so the chance of finding a real improvement goe
 >
 > *~ Wayne Gretzky*
 
-:::caution[To write]
-Swap the support agent example below for StudyBot.
-:::
-
 *"Okay, but what does that actually look like?"*
 
-Say a support agent keeps getting refund questions wrong. You give Evalve a set of recorded sessions flagged with the issue, plus the evals that check for it.
+Back to StudyBot, which keeps writing answers that are too long. You give Evalve a [cohort](../glossary/#cohort) of 20 recorded sessions, plus the evals that check for the problem. Here is one [Loop](../glossary/#loop), one step at a time:
 
-Evalve first replays them with the agent as it is today, to get a baseline. Then it tries a prompt edit that better explains the refund policy, replays the sessions and runs the evals again. Say the pass rate jumps from 50% to 90%. Evalve stops there and opens a draft PR with that prompt edit for your team to review.
+1. **The Control.** Evalve first replays all 20 sessions with the agent as it is today. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs, here 4, because StudyBot answers differently each time. Each session gets a [`pass^k`](../glossary/#passk) score for how reliably it passes across those Runs, and the average over all 20 sessions is the Experiment's mean. Say the Control scores 0.55.
+2. **The target.** By default, a winner has to close 75% of the gap between the Control and a perfect score. From 0.55, that means reaching about 0.89.
+3. **Experiment 1: one change.** Evalve guesses that the prompt never tells StudyBot to keep answers short, and adds a line saying so. Only that one thing changes, so Evalve knows what caused any difference. It replays and scores the sessions: 0.70. Better, but short of the target.
+4. **Experiment 2: another change.** Evalve looks at what still fails, sees that the debugging answers are the long ones, and tries a different change: code first, then at most two sentences of explanation. This one scores 0.93, which passes the target.
+5. **The confirmation round.** One good score could still be luck, so Evalve runs the winning Experiment a second time with a fresh set of Runs. It only counts as a winner if that round agrees.
+6. **The stop.** The Loop ends with a winner. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
+
+Evalve then opens a draft PR with the winning prompt edit for your team to review.
 
 #### How a Loop runs
 
@@ -121,17 +126,21 @@ Click through the diagram to follow one Loop from the control to the final repor
 
 ### Deploying Evalve
 
-:::caution[To write]
-What the admin sees, not how it works inside: one `evalve up` command, what they get at the end, and how developers get access. Terraform, EC2 and the rest go in the Architecture map.
-:::
-
 *"Sounds great, but where does this all live?"*
 
 In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine (Kitaru), a dashboard and Evalve's Loop backend server.
 
+Whoever runs it for the team (the admin) runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, along with a cost estimate, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. Teammates then sign in through a browser invitation and connect their agents with an API key from the dashboard.
+
 And since Evalve is self-hosted, all of that runs in *your* AWS account. Your recorded sessions live on your own server and your secrets stay in your own AWS Secrets Manager, not with a third party.
 
 ### Is Evalve for you?
+
+A **use case** is a circumstance where the benefits of Evalve outweigh its cost.
+
+A **trade off** is the cost that comes attached to a given benefit.
+
+This section covers both, so you can decide if your team is a fit for Evalve.
 
 #### Use cases
 
@@ -176,6 +185,8 @@ Each row is a benefit Evalve gives you and the cost that comes with it.
 | **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
 | **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
 
+#### Is this you?
+
 If your agent's behavior follows a pattern a configuration change could fix, you are in a use case. If the fix would need more than a configuration change, or the problem takes a single round to solve by hand, the costs probably outweigh the benefit.
 
 ## How Evalve works
@@ -206,29 +217,27 @@ Evalve is four pieces: where people work, the Evalve server, the data stores, an
 
 ### Bonus features
 
-:::caution[To write]
-Chris called these the 'double wow'. One short part for each.
-:::
+A few things Evalve does behind the scenes that make the Loop safer and faster.
 
 #### LLM price catalog
 
+A Loop has a cost limit, and a limit is only useful if Evalve knows what it is spending. Sometimes a model call comes back with no price attached. Evalve fills the gap from the call's token counts and a catalog of LLM prices, which it refreshes every 24 hours. If a model isn't in the catalog, the team can add its price by hand. The result is a spend number close to the real bill.
+
 #### Loop optimizations
 
-:::caution[To write]
-For example, task sizing.
-:::
+Evalve sizes the compute for each Loop to fit the cohort. A Loop with one session doesn't need the same machine as a Loop with 50. When a Loop starts, Evalve picks the CPU and memory for its task and how many sessions it replays at once. Small cohorts get a small task, and bigger ones get a bigger task that replays more sessions in parallel, so large Loops finish faster without overpaying on small ones.
 
 #### How the LLM judge works
 
-:::caution[To write]
-Include how a team would check whether a different judge model is better.
-:::
+Not every eval can be a simple count. The length check above is deterministic: the same response always gets the same verdict. Other qualities can't be counted. Say StudyBot's answers are also too personal and not professional enough, with chatty openers like "Great question!" and "Let's take our time". No formula catches that, so an eval asks an LLM to read the response and give its verdict. That kind of evaluator is called a judge. Evalve counts what judges cost, because a judge runs on every session of every Run. The calls each judge makes are metered and added to the Loop's spend. If a judge's model or price isn't known, a fixed estimate per grade stands in.
+
+To check whether a different judge model is better, treat the judge like anything else Evalve measures: run the same sessions through both versions of the evaluator and compare their verdicts on sessions where you already know the right answer. If the new judge agrees with you more often, or costs less for the same verdicts, switch.
 
 #### The dashboard and server
 
-:::caution[To write]
-Chris said this side was undersold.
-:::
+The Evalve dashboard is where a teammate follows a Loop as it runs: the agents and their sessions, the evaluators, the workers doing the replays, and each Loop's progress and results. It replaces Kitaru's bundled UI.
+
+Behind it, the Evalve server stores every Loop, Experiment and Run, and keeps them across restarts. It runs on the same machine as Kitaru, so a deployment stays one server. It also enforces the limits that keep a Loop from running away, like the Experiment and budget caps, and checks the cost before each Run.
 
 ### Future work
 
