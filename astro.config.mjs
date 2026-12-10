@@ -13,7 +13,7 @@ export default defineConfig({
     '/case-study/problem-abstract': '/case-study-website/case-study/#the-problem',
     '/case-study/philosophy': '/case-study-website/case-study/#philosophy',
     '/case-study/use-case': '/case-study-website/case-study/#is-evalve-for-you',
-    '/case-study/not-for': '/case-study-website/case-study/#who-evalve-is-not-for',
+    '/case-study/not-for': '/case-study-website/case-study/#is-evalve-for-you',
     '/case-study/architecture': '/case-study-website/case-study/#architecture',
     '/case-study/design-decisions': '/case-study-website/case-study/#architecture',
     '/case-study/existing-solutions': '/case-study-website/case-study/#other-tools',

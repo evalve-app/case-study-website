@@ -172,18 +172,6 @@ Each row is a benefit Evalve gives you and the cost that comes with it.
 | **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
 | **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
 
-#### Who Evalve is not for
-
-:::caution[To write]
-Cut this down to 2 or 3 bullets.
-:::
-
-* Solo developers or hobby projects. Evalve needs an AWS account, an Operator and a shared server, which is more than one person needs.
-* Teams with no recorded sessions or no way to judge them. A Loop needs a cohort and evaluators that return a verdict.
-* Teams that need one-off or subjective review. Evalve rewards repeatable, automatable pass or fail checks.
-* Teams with a philosophy of human-in-the-loop for every step of the development process.
-* Production-scale or compliance-bound deployments. The current setup is a pilot: a single server, single-AZ database and a small team.
-
 If your agent's behavior follows a pattern a configuration change could fix, you are in a use case. If the fix would need more than a configuration change, or the problem takes a single round to solve by hand, the costs probably outweigh the benefit.
 
 ## How Evalve works
