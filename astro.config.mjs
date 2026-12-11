@@ -79,6 +79,12 @@ export default defineConfig({
               ],
             },
             {
+              label: 'Proving it Works',
+              items: [
+                { label: 'Can we trust the judge?', link: '/case-study/#can-we-trust-the-judge' },
+              ],
+            },
+            {
               label: 'Going further',
               items: [
                 { label: 'Bonus features', link: '/case-study/#bonus-features' },
