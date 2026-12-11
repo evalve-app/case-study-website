@@ -138,20 +138,22 @@ Attempted an image of the quote, not sure what you envisioned so feel free to re
 
 *"Okay, but what does that actually look like?"*
 
-Back to StudyBot and our closures question. In our test, we gave Evalve a [cohort](../glossary/#cohort) of 30 recorded sessions on tricky JavaScript topics like closures, plus the evals that check if each answer is right. Here is one [Loop](../glossary/#loop), one step at a time:
+Say you want StudyBot to stop getting closure questions wrong. You give Evalve a [cohort](../glossary/#cohort) of recorded sessions, like the closures one above, plus the evals that check if each answer is right. Here's how a [Loop](../glossary/#loop) would go, one step at a time:
 
 <LoopStrip />
 
-1. **Baseline:** Evalve first replays all 30 sessions with StudyBot as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs (we used three).
+1. **Baseline:** Evalve first replays all the sessions with StudyBot as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs.
 2. **Score:** Evalve scores the Runs in two parts.
    * Each session gets a [reliability score](../glossary/#reliability-score-passk) for how reliably it passes across those Runs.
-   * The average of those scores over all 30 sessions is the [Experiment](../glossary/#experiment)'s score. The control scores 37.8%.
-3. **Target:** We chose a target of 99%, so StudyBot has a long way to go.
-4. **Propose and test:** The coding agent studies what failed and proposes one change per Experiment, so we know what caused any difference. Evalve replays and scores the sessions with that change. Experiment 1 jumps to 87.8%. Better, but short of the target.
-5. **Try again:** The coding agent keeps going, picking which Experiment to build on each time. By Experiment 5, StudyBot runs on the stronger `gpt-5.4` instead of `gpt-4o-mini`, and it walks through the code before it answers. It scores 100%, which passes the target.
-6. **Confirm:** One good score could still be luck, so Experiment 5 has to pass again with three fresh Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop stops because StudyBot reached the target. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
-8. **Ship:** The coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
+   * The average of those scores over all the sessions is the [Experiment](../glossary/#experiment)'s score.
+3. **Target:** Next comes the target, the score a winner has to reach. By default, a winner has to close 75% of the gap between the control and a perfect score.
+4. **Propose and test:** Your coding agent studies what failed and proposes one change per Experiment, so you know what caused any difference. For Experiment 1, it might notice that StudyBot answers before tracing the code, and add a line telling it to walk through the code first. Evalve replays and scores the sessions with that change.
+5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
+6. **Confirm:** One good score could still be luck, so Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
+7. **Stop:** The Loop stops because StudyBot reaches the target. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
+8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
+
+We ran a real Loop like this on StudyBot. See how it went in [Proving it Works](#proving-it-works).
 
 #### How a Loop runs
 

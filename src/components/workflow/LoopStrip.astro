@@ -1,17 +1,17 @@
 ---
 // One graphic for the StudyBot Loop walkthrough: the four phases (baseline, Experiments, confirm, ship) along the
-// bottom, and the score climbing across them on top. Scores come from the Opus Loop in results.ts.
+// bottom, and the score climbing across them on top. No numbers are shown here; the line's shape comes from the
+// Opus Loop in results.ts, and "Proving it Works" shows the real scores.
 import { agents } from '../../data/results';
 import Icon from './Icon.astro';
 
 const scores = agents[0].scores as number[];
 const target = 99;
-const fmt = (n: number) => (Number.isInteger(n) ? `${n}%` : `${n.toFixed(1)}%`);
 
 // Phase columns, as percentages of the width.
 const phases = [
-  { name: 'Baseline', steps: 'steps 1–3', from: 0, to: 15, text: `Replay the sessions as they are. Set a ${target}% target.` },
-  { name: 'Experiments', steps: 'steps 4–5', from: 15, to: 62, text: 'The coding agent proposes one change at a time. Evalve replays and scores each one.' },
+  { name: 'Baseline', steps: 'steps 1–3', from: 0, to: 15, text: 'Replay the sessions as they are. Set a target.' },
+  { name: 'Experiments', steps: 'steps 4–5', from: 15, to: 62, text: 'Your coding agent proposes one change at a time. Evalve replays and scores each one.' },
   { name: 'Confirm', steps: 'step 6', from: 62, to: 78, text: 'Fresh Runs agree.' },
   { name: 'Ship', steps: 'steps 7–8', from: 78, to: 100, text: 'The Loop ends. Draft PR.' },
 ];
@@ -26,25 +26,21 @@ const points = [
 ];
 const line = points.map((p) => `${p.x},${100 - y(p.score)}`).join(' ');
 const area = `${points[0].x},100 ${line} ${points[points.length - 1].x},100`;
-const last = scores.length - 1;
 ---
 <figure
   class="journey"
-  aria-label={`The StudyBot Loop at a glance. Baseline: Evalve replays the sessions as they are, and the control scores ${fmt(scores[0])} against a ${target}% target. Experiments: the coding agent proposes one change at a time and Evalve replays and scores each one: ${scores
-    .slice(1)
-    .map((s, i) => `Experiment ${i + 1}, ${fmt(s)}`)
-    .join('; ')}. Confirm: Experiment ${last} passes again with fresh Runs. Ship: the Loop ends and the coding agent opens a draft PR.`}
+  aria-label="The StudyBot Loop at a glance. Baseline: Evalve replays the sessions as they are and sets a target. Experiments: your coding agent proposes one change at a time, and Evalve replays and scores each one, so the score climbs until one reaches the target. Confirm: the winner passes again with fresh Runs. Ship: the Loop ends, and your coding agent opens a draft PR with the system prompt edit."
 >
   <div class="plot" aria-hidden="true">
     {phases.map((p, i) => <span class={`band ${i % 2 ? 'alt' : ''}`} style={`left:${p.from}%;width:${p.to - p.from}%`}></span>)}
-    <span class="target" style={`bottom:${y(target)}%`}><em>{target}% target</em></span>
+    <span class="target" style={`bottom:${y(target)}%`}><em>target</em></span>
     <svg viewBox="0 0 100 100" preserveAspectRatio="none">
       <polygon class="area" points={area} />
       <polyline class="line" points={line} vector-effect="non-scaling-stroke" />
     </svg>
     {points.map((p) => (
       <span class={`dot ${p.kind}`} style={`left:${p.x}%;bottom:${y(p.score)}%`}>
-        <b>{p.label === 'Again' ? '✓' : fmt(p.score)}</b>
+        {p.label === 'Again' && <b>✓</b>}
       </span>
     ))}
     {points.map((p) => (
@@ -53,10 +49,10 @@ const last = scores.length - 1;
     <div class="pr" style={`left:${phases[3].from}%`}>
       <span class="pr-head"><Icon name="pr" />Draft PR</span>
       <code class="diff">
-        <span class="del">- gpt-4o-mini</span>
-        <span class="add">+ gpt-5.4</span>
+        <span class="ctx">&nbsp;&nbsp;system prompt</span>
         <span class="add">+ walk through</span>
-        <span class="add">&nbsp;&nbsp;the code first</span>
+        <span class="add">&nbsp;&nbsp;the code first,</span>
+        <span class="add">&nbsp;&nbsp;even on yes/no</span>
       </code>
     </div>
   </div>
@@ -181,6 +177,7 @@ const last = scores.length - 1;
   }
   .diff span { padding: 0 0.2rem; border-radius: 0.2rem; }
   .del { color: var(--text-destructive-text); background: rgb(220 38 38 / 0.12); text-decoration: line-through; }
+  .ctx { color: var(--text-muted-foreground); }
   .add { color: var(--text-success-text); background: rgb(34 197 94 / 0.14); }
   :global([data-theme='dark']) .del { color: #fca5a5; }
   :global([data-theme='dark']) .add { color: #86efac; }
