@@ -18,7 +18,7 @@ Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement too
 
 Point Evalve at an agent and a set of recorded [sessions](../glossary/#session) and Evalve gets to work improving that agent!
 
-Evalve replays the sessions and judges each replay with the provided [evals](../glossary/#eval--evaluation). Trying one change to the agent at a time (such as a prompt edit), it then runs the evals again and repeats this process until the agent reaches a target success criteria or limit.
+Evalve replays the sessions and judges each replay with your [evals](../glossary/#eval--evaluation). Next, it makes one change to the agent (such as a prompt edit), replays the same sessions with that change, and judges the new replays. It repeats this, one change at a time, until the agent reaches the target success criteria or a stopping limit.
 
 If Evalve finds a change that reaches the success criteria, it can open a draft pull request with the winning changes.
 
