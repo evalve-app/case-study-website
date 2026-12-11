@@ -1,0 +1,52 @@
+---
+// Today's manual replay-based eval loop: create, replay, evaluate, diagnose, round again. Ship when it passes.
+import Icon from './Icon.astro';
+---
+<figure class="flow" aria-label="The manual replay-based eval loop: create the Experiment, replay, evaluate, then diagnose and repeat until the evals pass, then ship.">
+  <div class="steps">
+    <div class="step"><span class="n">1</span><Icon name="hammer" /><b>Create the Experiment</b><small>by hand</small></div>
+    <div class="step"><span class="n">2</span><Icon name="play" /><b>Hit "replay"</b><small>wait for the results</small></div>
+    <div class="step eval"><span class="n">3</span><Icon name="checks" /><b>Evaluate results</b><small>which sessions failed?</small></div>
+    <div class="step human"><span class="n">4</span><Icon name="search" /><b>Diagnose and decide</b><small>you, the human-in-the-loop</small></div>
+  </div>
+  <div class="back"><span class="label"><Icon name="repeat" />Failed evals? Start the next Experiment</span></div>
+  <div class="ship">
+    <span class="ok">Success?</span>
+    <div class="step done"><Icon name="rocket" /><b>Implement the fix yourself and ship it</b></div>
+  </div>
+</figure>
+
+<style>
+  .flow { margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
+  .step { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.85rem; background: var(--surface-background); border: 1px solid var(--border-border); border-radius: var(--radius-lg); color: var(--brand-primary); }
+  .step b { color: var(--text-foreground); font-size: var(--sl-text-sm); line-height: 1.3; margin-top: 0.3rem; }
+  .step small { color: var(--text-muted-foreground); font-size: 0.72rem; }
+  /* Starlight adds a top margin between sibling blocks; the steps should line up. */
+  .steps > .step { margin: 0 !important; }
+  .n { position: absolute; top: 0.6rem; right: 0.7rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted-foreground); }
+  .human { border-color: var(--brand-accent); }
+  .human :global(svg) { color: var(--brand-accent); }
+  /* Arrow between neighbouring steps. */
+  .steps .step:not(:last-child)::after { content: '→'; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; color: var(--brand-primary); font-size: 1.1rem; }
+
+  /* Return track: leaves step 4, runs under the row and comes back up into step 1. */
+  .back { position: relative; height: 2.4rem; margin: 0 12.5%; border: 2px solid var(--brand-primary); border-top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+  .back::before { content: '▲'; position: absolute; left: -0.5rem; top: -0.55rem; font-size: 0.7rem; color: var(--brand-primary); }
+  .label { position: absolute; left: 50%; bottom: -0.8rem; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; background: var(--surface-card); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--status-destructive); white-space: nowrap; }
+  .label :global(svg) { width: 14px; height: 14px; }
+
+  .ship { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 1.6rem; }
+  .ok { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--status-success); }
+  .ok::before { content: '↑ '; }
+  .done { flex-direction: row; align-items: center; gap: 0.6rem; border-color: var(--status-success); color: var(--status-success); }
+  .done b { margin: 0; }
+
+  @media (max-width: 40rem) {
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps .step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.5rem; translate: -50% 0; }
+    .back { margin: 0 1rem; }
+    .label { white-space: normal; text-align: center; width: 12rem; }
+    .ship { margin-top: 2rem; }
+  }
+</style>

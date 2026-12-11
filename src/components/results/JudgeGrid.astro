@@ -1,0 +1,28 @@
+---
+// One square per question: blue where the judge agreed with the team, orange where it did not.
+import { judge } from '../../data/results';
+
+const questions = Array.from({ length: judge.questions }, (_, i) => i + 1);
+---
+<figure class="chart">
+  <div class="dots">
+    {questions.map((q) => (
+      <i
+        class={q === judge.missed ? 'miss' : 'hit'}
+        title={`Q${q}: ${q === judge.missed ? 'judge flagged it, team passed it' : 'judge agreed with team'}`}
+      ></i>
+    ))}
+  </div>
+  <p class="key">
+    <span><i class="hit"></i>Judge agreed with us ({judge.agreed})</span>
+    <span><i class="miss"></i>Disagreed (1, Q{judge.missed})</span>
+  </p>
+  <figcaption>One square per question, using one verdict per question: a question fails if either answer failed.</figcaption>
+</figure>
+
+<style>
+  .dots { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; max-width: 26rem; }
+  .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
+  .hit { background: var(--brand-primary); }
+  .miss { background: var(--brand-accent); }
+</style>

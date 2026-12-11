@@ -1,0 +1,20 @@
+---
+// Six Runs of the winning Experiment: three to qualify, three to confirm. All passed 30/30.
+const runs = [1, 2, 3, 4, 5, 6].map((n) => ({ n, phase: n <= 3 ? 'Qualify' : 'Confirm' }));
+---
+<figure class="chart">
+  <div class="runs">
+    {runs.map((r) => (
+      <div title={`Run ${r.n}: 30/30 sessions passed`}><span>{r.phase}</span><b>30/30</b></div>
+    ))}
+  </div>
+  <figcaption>Runs 1 to 3 qualify, Runs 4 to 6 confirm. All 30 Loop sessions passed in every Run (100.0% mean pass² in both rounds).</figcaption>
+</figure>
+
+<style>
+  .runs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+  .runs div { background: var(--brand-primary); color: var(--text-primary-foreground); border-radius: var(--radius-md); padding: 0.6rem 0.25rem; text-align: center; line-height: 1.3; }
+  span { display: block; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
+  b { display: block; font-size: var(--sl-text-lg); font-variant-numeric: tabular-nums; }
+  @media (max-width: 32rem) { .runs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
