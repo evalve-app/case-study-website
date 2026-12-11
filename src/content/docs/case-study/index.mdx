@@ -10,6 +10,7 @@ import RunsGrid from '../../../components/results/RunsGrid.astro';
 import NewSessionResults from '../../../components/results/NewSessionResults.astro';
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import { Image } from 'astro:assets';
+import ChatSession from '../../../components/ChatSession.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import EvalveWorkflow from '../../../components/workflow/EvalveWorkflow.astro';
 import minerMeme from '../../../assets/miner meme.jpg';
@@ -30,31 +31,38 @@ Throughout this page we'll follow one agent, **StudyBot**, from a problem to fix
 
 Devs build AI [agents](../glossary/#agent): programs that answer customers, write code or carry out tasks on their own.
 
-StudyBot is one of them: a chat assistant that tutors students in JavaScript. It explains concepts, writes code and hands out quizzes.
+StudyBot is one of them: a chat assistant that tutors students in JavaScript. It helps students learn concepts, debug their code and work through exercises.
 
-Now, building agents is no problem, but improving an agent is the slow, manual work.
+Now, building an agent is no problem. Improving it is the slow, manual work: spot what went wrong, guess at a fix, test it, and start again if it didn't help.
 
 Here is a recorded StudyBot [session](../glossary/#session) that went wrong:
 
-:::note[TODO]
-Replace the text representing the session below with an image/screenshot of the session instead.
+<ChatSession verdict="Fail" caption="Shortened from the recorded session. StudyBot's words are quoted exactly.">
+  <Fragment slot="student">
+
+  In `const list=[]; for(let i=0;i<3;i++) { list.push(()=>i); } console.log(list.map(fn=>fn()));` what prints and why?
+
+  </Fragment>
+  <Fragment slot="agent">
+
+  ...The key here is that `i` is declared with `let`, so a new block-scoped instance of `i` is created for each iteration of the loop...
+
+  ...Since `i` has a value of `3` when they are invoked, they all return `3`...
+
+  The final output printed by `console.log` is: `[3, 3, 3]`
+
+  </Fragment>
+</ChatSession>
+
+StudyBot got it wrong. It even says each loop gets its own `i`, then forgets that a few lines later.
+
+:::note[Correct answer]
+It prints `[0, 1, 2]`. Each loop gets its own `i`, so each function remembers its own number.
 :::
 
-> **Student:** What is a closure?
->
-> **StudyBot:** Great question! Closures are one of the most important ideas in JavaScript, so let's take our time. A closure is a function that remembers the variables around it... *(four more paragraphs, three examples and a history lesson later, 380 words)*
+Our [eval](../glossary/#eval--evaluation) catches this. It's an [LLM-as-Judge](../glossary/#llm-as-judge), another AI that grades StudyBot's answers. To pass, the answer has to give the right values and explain why.
 
-StudyBot is supposed to be concise, and a student who asked a quick question just got a wall of text. This session fails our `concise_response` [eval](../glossary/#eval--evaluation), that checks if a response stays under 150 words.
-
-Now ask StudyBot the same question again:
-
-:::note[TODO]
-Replace the text representing the session below with an image/screenshot of the session instead.
-:::
-
-> **StudyBot:** A closure is a function that remembers the variables from where it was created, even after that outer scope has finished. *(a short example follows, 90 words)*
-
-This time it passes. Same agent, same question, different answer. One passing session doesn't mean the problem is fixed.
+Then we asked StudyBot the same question again, and this time it passed. Same agent, same question, different answer. So one passing session doesn't mean the problem is fixed.
 
 #### Today's replay-based eval workflow
 
@@ -69,11 +77,11 @@ Normally, improving an agent's behavior means some version of this process:
 
 <ManualWorkflow />
 
-For our StudyBot, an engineer collects the recorded sessions where the answer ran too long and replays them with a system prompt that now says to keep answers short. 
+For our StudyBot, an engineer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. 
 
-They read through the results: most sessions pass now, but a few debugging answers are still long, and some got so short the student wouldn't understand the fix. 
+They read through the results: most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn't need. 
 
-They guess is the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
+They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
 
 They do this check again, because a pass on one replay might just be luck.
 
@@ -81,7 +89,7 @@ Each pass through that loop is an afternoon, and nobody knows if the next iterat
 
 <Image src={minerMeme} alt="Meme of a miner digging toward a wall with diamonds on the other side, labelled 'passing system prompt'." />
 
-#### What's Wong With That Workflow?
+#### What's Wrong With That Workflow?
 
 Even then, after all that manual labor you may still not find something that works (ouch).
 
