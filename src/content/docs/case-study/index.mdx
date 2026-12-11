@@ -91,9 +91,13 @@ That makes every attempt even more expensive.
 * Teams get fewer attempts at improving an agent
 * Many give up early or ship a *"looks good enough"* agent
 
-#### Other tools
+#### Other Tools
 
 Other tools help with parts of this work, such as Laminar Debugger, Promptfoo and Raindrop Simulations. None of them are open source, and none run the whole loop. [Kitaru](../glossary/#kitaru) comes closest, and Evalve builds on it for its session replay, then takes it a step further by adding the loop that automates this manual process.
+
+:::note[TODO(?)]
+Add a classic Capstone case study comparison table?
+:::
 
 ---
 
@@ -107,11 +111,11 @@ I like this side-by-side comparison table, but I need to make it less repetitive
 
 | Step | By hand | With Evalve |
 | --- | --- | --- |
-| Baseline | An engineer replays the sessions and reads the eval results to spot failures. | Replays them as they are today, as the [control](../glossary/#control). |
-| Diagnose | An engineer guesses why the agent failed. | Evalve forms its own hypothesis from the results. |
-| Test | Change the configuration, replay, check again. | Tries one change per Experiment, with no one at the keyboard. |
-| Try again | Go back to guessing and testing until something works or the engineer gives up. | Diagnoses and tests, by itself until an Experiment passes or it hits a limit. |
-| Ship | Copy the change into the agent. | Auto-magically opens a draft PR *(optional)* |
+| **Baseline** | An engineer replays the sessions and reads the eval results to spot failures. | Replays them as they are today, as the [control](../glossary/#control). |
+| **Diagnose** | An engineer guesses why the agent failed. | Evalve forms its own hypothesis from the results. |
+| **Test** | Change the configuration, replay, check again. | Tries one change per Experiment, with no one at the keyboard. |
+| **Try again** | Go back to guessing and testing until something works or the engineer gives up. | Diagnoses and tests, by itself until an Experiment passes or it hits a limit. |
+| **Ship** | Copy the change into the agent. | Auto-magically opens a draft PR *(optional)* |
 
 It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
 
