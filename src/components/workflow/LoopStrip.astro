@@ -1,0 +1,218 @@
+---
+// One graphic for the StudyBot Loop walkthrough: the four phases (baseline, Experiments, confirm, ship) along the
+// bottom, and the score climbing across them on top. Scores come from the Opus Loop in results.ts.
+import { agents } from '../../data/results';
+import Icon from './Icon.astro';
+
+const scores = agents[0].scores as number[];
+const target = 99;
+const fmt = (n: number) => (Number.isInteger(n) ? `${n}%` : `${n.toFixed(1)}%`);
+
+// Phase columns, as percentages of the width.
+const phases = [
+  { name: 'Baseline', steps: 'steps 1–3', from: 0, to: 15, text: `Replay the sessions as they are. Set a ${target}% target.` },
+  { name: 'Experiments', steps: 'steps 4–5', from: 15, to: 62, text: 'The coding agent proposes one change at a time. Evalve replays and scores each one.' },
+  { name: 'Confirm', steps: 'step 6', from: 62, to: 78, text: 'Fresh Runs agree.' },
+  { name: 'Ship', steps: 'steps 7–8', from: 78, to: 100, text: 'The Loop ends. Draft PR.' },
+];
+
+// Chart heights: y as a share of the plot area, so 0% sits low and 100% near the top.
+const y = (score: number) => 8 + score * 0.78;
+const expFrom = 20, expStep = 9.2;
+const points = [
+  { x: 7.5, score: scores[0], label: 'Control', kind: 'control' },
+  ...scores.slice(1).map((score, i) => ({ x: expFrom + i * expStep, score, label: `Exp ${i + 1}`, kind: score >= target ? 'pass' : 'exp' })),
+  { x: 70, score: scores[scores.length - 1], label: 'Again', kind: 'pass' },
+];
+const line = points.map((p) => `${p.x},${100 - y(p.score)}`).join(' ');
+const area = `${points[0].x},100 ${line} ${points[points.length - 1].x},100`;
+const last = scores.length - 1;
+---
+<figure
+  class="journey"
+  aria-label={`The StudyBot Loop at a glance. Baseline: Evalve replays the sessions as they are, and the control scores ${fmt(scores[0])} against a ${target}% target. Experiments: the coding agent proposes one change at a time and Evalve replays and scores each one: ${scores
+    .slice(1)
+    .map((s, i) => `Experiment ${i + 1}, ${fmt(s)}`)
+    .join('; ')}. Confirm: Experiment ${last} passes again with fresh Runs. Ship: the Loop ends and the coding agent opens a draft PR.`}
+>
+  <div class="plot" aria-hidden="true">
+    {phases.map((p, i) => <span class={`band ${i % 2 ? 'alt' : ''}`} style={`left:${p.from}%;width:${p.to - p.from}%`}></span>)}
+    <span class="target" style={`bottom:${y(target)}%`}><em>{target}% target</em></span>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon class="area" points={area} />
+      <polyline class="line" points={line} vector-effect="non-scaling-stroke" />
+    </svg>
+    {points.map((p) => (
+      <span class={`dot ${p.kind}`} style={`left:${p.x}%;bottom:${y(p.score)}%`}>
+        <b>{p.label === 'Again' ? '✓' : fmt(p.score)}</b>
+      </span>
+    ))}
+    {points.map((p) => (
+      <span class="tick" style={`left:${p.x}%`}>{p.label}</span>
+    ))}
+    <div class="pr" style={`left:${phases[3].from}%`}>
+      <span class="pr-head"><Icon name="pr" />Draft PR</span>
+      <code class="diff">
+        <span class="del">- gpt-4o-mini</span>
+        <span class="add">+ gpt-5.4</span>
+        <span class="add">+ walk through</span>
+        <span class="add">&nbsp;&nbsp;the code first</span>
+      </code>
+    </div>
+  </div>
+
+  <ol class="phases">
+    {phases.map((p) => (
+      <li style={`--w:${p.to - p.from}`}>
+        <b>{p.name}</b><small>{p.steps}</small>
+        <span>{p.text}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .journey {
+    margin: 1.5rem 0;
+    padding: 1rem 1rem 0.9rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-border);
+    border-radius: 1rem;
+  }
+  .plot {
+    position: relative;
+    height: 9.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 0.5rem;
+  }
+  .band.alt { background: var(--tint-primary-15); opacity: 0.5; }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .area { fill: var(--tint-primary-15); }
+  .line { fill: none; stroke: var(--brand-primary); stroke-width: 2.5; stroke-linejoin: round; }
+  .target {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed var(--brand-accent);
+  }
+  .target em {
+    position: absolute;
+    left: 0.4rem;
+    top: -1.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--brand-accent);
+  }
+  .dot {
+    position: absolute;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: 0 0 -0.35rem -0.35rem;
+    border-radius: 999px;
+    background: var(--brand-primary);
+    border: 2px solid var(--surface-card);
+  }
+  .dot.control { background: var(--text-muted-foreground); }
+  .dot.pass { background: var(--status-success); }
+  .dot b {
+    position: absolute;
+    left: 50%;
+    top: 0.75rem;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    white-space: nowrap;
+    color: var(--text-secondary-foreground);
+  }
+  .dot.control b { top: -1.2rem; }
+  .dot.pass b { color: var(--status-success); }
+  .tick {
+    position: absolute;
+    bottom: -1.3rem;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-muted-foreground);
+  }
+  .pr {
+    position: absolute;
+    top: 1.6rem;
+    bottom: 0.4rem;
+    margin-left: 0.4rem;
+    right: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.4rem 0.45rem;
+    border-radius: 0.6rem;
+    background: var(--surface-card);
+    border: 1px solid var(--tint-primary-30);
+    overflow: hidden;
+  }
+  .pr-head {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+  }
+  .pr-head :global(svg) { position: static; width: 0.85rem; height: 0.85rem; flex: none; }
+  .diff {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: none;
+    font-size: 0.6rem;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  .diff span { padding: 0 0.2rem; border-radius: 0.2rem; }
+  .del { color: var(--text-destructive-text); background: rgb(220 38 38 / 0.12); text-decoration: line-through; }
+  .add { color: var(--text-success-text); background: rgb(34 197 94 / 0.14); }
+  :global([data-theme='dark']) .del { color: #fca5a5; }
+  :global([data-theme='dark']) .add { color: #86efac; }
+
+  .phases {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .phases li {
+    flex: var(--w) 1 0;
+    margin: 0;
+    padding: 0.5rem 0.5rem 0;
+    border-top: 3px solid var(--brand-primary);
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .phases li + li { border-left: 1px solid var(--border-border); }
+  .phases b { display: block; font-size: 0.85rem; color: var(--text-foreground); }
+  .phases small { display: block; font-size: 0.68rem; color: var(--text-muted-foreground); margin-bottom: 0.2rem; }
+  .phases span { color: var(--text-secondary-foreground); }
+
+  @media (max-width: 44rem) {
+    .journey { padding: 0.75rem 0.6rem; }
+    .dot b, .tick { font-size: 0.58rem; }
+    .phases { flex-direction: column; gap: 0.5rem; }
+    .phases li { border-top: 0; border-left: 3px solid var(--brand-primary); padding: 0 0 0 0.6rem; }
+    .phases li + li { border-left: 3px solid var(--brand-primary); }
+    .phases b, .phases small { display: inline; margin-right: 0.4rem; }
+    .diff { display: none; }
+    .pr { align-items: center; justify-content: center; padding: 0.3rem; }
+    .pr-head { flex-direction: column; font-size: 0.55rem; }
+  }
+</style>

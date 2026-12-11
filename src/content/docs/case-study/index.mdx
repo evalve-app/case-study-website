@@ -11,8 +11,10 @@ import NewSessionResults from '../../../components/results/NewSessionResults.ast
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import { Image } from 'astro:assets';
 import ChatSession from '../../../components/ChatSession.astro';
+import QuoteCard from '../../../components/QuoteCard.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import EvalveWorkflow from '../../../components/workflow/EvalveWorkflow.astro';
+import LoopStrip from '../../../components/workflow/LoopStrip.astro';
 import minerMeme from '../../../assets/miner meme.jpg';
 
 Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
@@ -116,27 +118,11 @@ Add a classic Capstone case study comparison table?
 
 ### How Evalve solves it
 
-Evalve follows the same steps, with no one running them by hand:
-
-:::note[TODO]
-I like this side-by-side comparison table, but I need to make it less repetitive. Tons of overlap here.
-:::
-
-| Step | By hand | With Evalve |
-| --- | --- | --- |
-| **Baseline** | An engineer replays the sessions and reads the eval results to spot failures. | Replays them as they are today, as the [control](../glossary/#control). |
-| **Diagnose** | An engineer guesses why the agent failed. | Evalve forms its own hypothesis from the results. |
-| **Test** | Change the configuration, replay, check again. | Tries one change per Experiment, with no one at the keyboard. |
-| **Try again** | Go back to guessing and testing until something works or the engineer gives up. | Diagnoses and tests, by itself until an Experiment passes or it hits a limit. |
-| **Ship** | Copy the change into the agent. | Auto-magically opens a draft PR *(optional)* |
-
-It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
+Evalve follows the same steps, but no one runs them by hand:
 
 <EvalveWorkflow />
 
-:::note[Why repeat each Experiment?]
-Say Experiment 1 scores 0.80 on a single Run. Run it again and it scores 0.60, because StudyBot answers differently each time. One Run can't tell you which score is real, so Evalve repeats the Runs and scores the average.
-:::
+Evalve runs each Experiment several times and uses the average score. That's because StudyBot can answer differently each time, so one Run might score 80% and the next 60%. One score could just be luck. The average is much harder to fool.
 
 Engineers no longer spend their time running each step.
 
@@ -144,30 +130,28 @@ The team gets more shots on net, so the chance of finding a real improvement goe
 
 :::note[TODO(?)]
 Replace the text quote below with an image containing the quote?
+
+Attempted an image of the quote, not sure what you envisioned so feel free to remove/change
 :::
 
-> *"You miss 100% of the shots you don't take."*
->
-> *~ Wayne Gretzky*
+<QuoteCard author="Wayne Gretzky">"You miss 100% of the shots you don't take."</QuoteCard>
 
 *"Okay, but what does that actually look like?"*
 
-Back to StudyBot, which keeps writing answers that are too long. You give Evalve a [cohort](../glossary/#cohort) of 20 recorded sessions, plus the evals that check for the problem. Here is one [Loop](../glossary/#loop), one step at a time:
+Back to StudyBot and our closures question. In our test, we gave Evalve a [cohort](../glossary/#cohort) of 30 recorded sessions on tricky JavaScript topics like closures, plus the evals that check if each answer is right. Here is one [Loop](../glossary/#loop), one step at a time:
 
-:::note[TODO(?)]
-Add illustrations for each of the steps?
-:::
+<LoopStrip />
 
-1. **Baseline:** Evalve first replays all 20 sessions with the agent as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs.
-2. **Evaluate:** Evalve scores the Runs in two parts.
-   * Each session gets a [reliability score](../glossary/#reliability-score-passk) score for how reliably it passes across those Runs.
-   * The average of those scores over all 20 sessions is the [Experiment](../glossary/#experiment)'s mean. Say the control scores 0.55.
-3. **Target:** Next comes the target. By default, a winner has to close 75% of the gap between the control and a perfect score. From 0.55, that means reaching about 0.89.
-4. **Diagnose and test:** Evalve tries one change per Experiment, so it knows what caused any difference. For Experiment 1, it guesses that the prompt never tells StudyBot to keep answers short, and adds a line saying so. It replays and scores the sessions: 0.70. Better, but short of the target.
-5. **Try again:** For Experiment 2, Evalve looks at what still fails, sees that the debugging answers are the long ones, and tries a different change: code first, then at most two sentences of explanation. This one scores 0.93, which passes the target.
-6. **Confirm:** One good score could still be luck, so Evalve runs the winning Experiment a second time with a fresh set of Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop ends with a winner. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
-8. **Ship:** Evalve opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
+1. **Baseline:** Evalve first replays all 30 sessions with StudyBot as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs (we used three).
+2. **Score:** Evalve scores the Runs in two parts.
+   * Each session gets a [reliability score](../glossary/#reliability-score-passk) for how reliably it passes across those Runs.
+   * The average of those scores over all 30 sessions is the [Experiment](../glossary/#experiment)'s score. The control scores 37.8%.
+3. **Target:** We chose a target of 99%, so StudyBot has a long way to go.
+4. **Propose and test:** The coding agent studies what failed and proposes one change per Experiment, so we know what caused any difference. Evalve replays and scores the sessions with that change. Experiment 1 jumps to 87.8%. Better, but short of the target.
+5. **Try again:** Each new Experiment builds on the best one so far. By Experiment 5, StudyBot runs on the stronger `gpt-5.4` instead of `gpt-4o-mini`, and it walks through the code before it answers. It scores 100%, which passes the target.
+6. **Confirm:** One good score could still be luck, so Experiment 5 has to pass again with three fresh Runs. It only counts as a winner if that round agrees.
+7. **Stop:** The Loop ends with a winner, for $4.64. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
+8. **Ship:** The coding agent opens a draft PR with the winning changes *(if you asked for one when you started the Loop)*.
 
 #### How a Loop runs
 
