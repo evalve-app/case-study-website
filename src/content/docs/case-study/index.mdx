@@ -252,6 +252,48 @@ Evalve is four pieces: where people work, the Evalve server, the data stores, an
 
 <ArchMap />
 
+## Proving it Works
+
+:::note[TODO]
+Draft in progress. This section still needs the held-out test, the coding agent comparison and the confirmation runs. Only "Can we trust the judge?" is drafted so far.
+:::
+
+### Can we trust the judge?
+
+Every score in this case study comes from an automated [LLM-as-Judge](../glossary/#llm-as-judge): another LLM that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against people.
+
+#### How we checked
+
+1. The [control](../glossary/#control) agent and Experiment 5 each answered the original 60 questions again.
+2. We shuffled the 120 answers and hid which agent wrote each one, so no one could favor either agent.
+3. The team graded all 120 answers by hand.
+4. Each question got one verdict. A question fails if either of its two answers failed.
+
+#### What we found
+
+The judge matched our verdict on **59 of 60 questions (98.3%)**, and it caught all **28** questions we failed.
+
+The one disagreement was **Q48**, a question about microtask ordering. The judge was stricter than we were about some of the wording in the answer.
+
+:::note[TODO]
+Add the chart here: one square per question, labeled "Judge agreed with us (59)" and "Disagreed (1, Q48)".
+:::
+
+#### A second opinion
+
+We also had Codex grade the same answers and compared both graders against our own verdicts.
+
+| Grader vs. team | Agreed on fail | Agreed on pass | Extra fails | Agreement |
+| --- | --- | --- | --- | --- |
+| Automated judge | 28 | 31 | 1 | 59/60 (98.3%) |
+| Codex | 28 | 27 | 5 | 55/60 (91.7%) |
+
+An *extra fail* is a question the grader failed but we passed. Both graders caught every question we failed, but Codex was harsher on questions we passed (5 extra fails against the judge's 1).
+
+#### Limits of this check
+
+We checked new answers to questions we already knew. This does not show how the judge does on brand-new questions.
+
 ## Going further
 
 ### Bonus features
