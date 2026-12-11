@@ -54,10 +54,10 @@ export default defineConfig({
             {
               label: 'Why Evalve',
               items: [
-                { label: 'The problem', link: '/case-study/#the-problem' },
+                { label: 'The Problem', link: '/case-study/#the-problem' },
                 { label: 'How Evalve solves it', link: '/case-study/#how-evalve-solves-it' },
                 { label: 'Deploying Evalve', link: '/case-study/#deploying-evalve' },
-                { label: 'Is Evalve for you?', link: '/case-study/#is-evalve-for-you' },
+                { label: 'Is Evalve for You?', link: '/case-study/#is-evalve-for-you' },
               ],
             },
             {
