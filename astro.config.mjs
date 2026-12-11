@@ -81,6 +81,9 @@ export default defineConfig({
             {
               label: 'Proving it Works',
               items: [
+                { label: 'Which coding agent?', link: '/case-study/#which-coding-agent-drives-best' },
+                { label: 'Confirming the winner', link: '/case-study/#confirming-the-winner' },
+                { label: 'Testing on new sessions', link: '/case-study/#testing-on-new-sessions' },
                 { label: 'Can we trust the judge?', link: '/case-study/#can-we-trust-the-judge' },
               ],
             },

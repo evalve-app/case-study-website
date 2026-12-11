@@ -1,0 +1,62 @@
+---
+// Evalve's loop-based workflow: you create a Loop, Evalve runs it, and a passing Experiment opens a draft PR.
+import Icon from './Icon.astro';
+import mark from '../../assets/evalve-mark.svg';
+---
+<figure class="flow" aria-label="Evalve's loop-based workflow: you create a Loop, Evalve replays sessions, evaluates them and creates the next Experiment by itself, and a passing Experiment opens a draft PR.">
+  <div class="you"><Icon name="user" /><b>Create a Loop</b><small>you pick the agent, sessions and evals</small></div>
+  <span class="down" aria-hidden="true">↓</span>
+
+  <div class="evalve">
+    <div class="bar"><img src={mark.src} alt="" width="26" height="26" /><span>evalve</span></div>
+    <div class="loop">
+      <p class="head"><b>Loop</b><span>A series of Experiments with replays, each one an attempt to improve your agent.</span></p>
+      <div class="steps">
+        <div class="step"><Icon name="play" /><b>Replay sessions</b></div>
+        <div class="step"><Icon name="checks" /><b>Evaluates</b></div>
+        <div class="step"><Icon name="hammer" /><b>Creates Experiment</b></div>
+      </div>
+      <div class="back"><span class="label"><Icon name="repeat" />Repeats by itself</span></div>
+    </div>
+  </div>
+
+  <span class="down ok" aria-hidden="true"><i>Passing Experiment?</i>↓</span>
+  <div class="pr"><Icon name="pr" /><b>Opens a draft PR for you</b></div>
+</figure>
+
+<style>
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .you, .pr, .step { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; background: var(--surface-background); border: 1px solid var(--border-border); border-radius: var(--radius-lg); color: var(--brand-primary); }
+  .you { flex-direction: column; gap: 0.15rem; border-color: var(--brand-accent); }
+  .you :global(svg) { color: var(--brand-accent); }
+  b { color: var(--text-foreground); font-size: var(--sl-text-sm); }
+  small { color: var(--text-muted-foreground); font-size: 0.72rem; }
+  .down { font-family: var(--font-mono); color: var(--brand-primary); font-size: 1.2rem; line-height: 1; }
+  .down i { font-style: normal; margin-right: 0.5rem; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .down.ok { color: var(--status-success); }
+  .pr { border-color: var(--status-success); color: var(--status-success); }
+
+  .evalve { width: 100%; border: 2px solid var(--brand-primary); border-radius: var(--radius-xl); overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.55rem; background: #2f5bea; color: #fff; font-family: var(--font-mono); font-weight: 500; font-size: 1.1rem; }
+  .loop { padding: 1rem; background: var(--surface-card); }
+  .head { display: grid; gap: 0.15rem; margin: 0 0 1rem; text-align: center; }
+  .head b { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-accent); }
+  .head span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+  .step { position: relative; justify-content: center; }
+  /* Starlight adds a top margin between sibling blocks; the steps should line up. */
+  .steps > .step { margin: 0 !important; }
+  .steps .step:not(:last-child)::after { content: '→'; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; color: var(--brand-primary); font-size: 1.1rem; }
+
+  /* Return track: from Creates Experiment back round to Replay sessions. */
+  .back { position: relative; height: 2rem; margin: 0 16.6%; border: 2px solid var(--brand-primary); border-top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+  .back::before { content: '▲'; position: absolute; left: -0.5rem; top: -0.55rem; font-size: 0.7rem; color: var(--brand-primary); }
+  .label { position: absolute; left: 50%; bottom: -0.8rem; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; background: var(--surface-card); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted-foreground); white-space: nowrap; }
+  .label :global(svg) { width: 14px; height: 14px; }
+
+  @media (max-width: 40rem) {
+    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps .step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.5rem; translate: -50% 0; }
+    .back { margin: 0 1rem; }
+  }
+</style>

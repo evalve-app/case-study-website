@@ -155,3 +155,16 @@ img.avatar { object-fit: cover; }
 /* Theme-specific images: show only the one matching Starlight's active theme. */
 :root[data-theme='dark'] .theme-light-only,
 :root:not([data-theme='dark']) .theme-dark-only { display: none; }
+
+/* Results charts (src/components/results): a card per chart, a colour key and a caption. */
+figure.chart { background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); padding: 1.25rem; margin: 1.5rem 0; box-shadow: var(--shadow-xs); }
+figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
+.chart .key { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0 0 0.5rem; font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
+.chart .key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.chart .key i { width: 0.75rem; height: 0.75rem; border-radius: 3px; display: inline-block; }
+/* Session squares: lighter blue for fewer passes, outlined grey for none. */
+.chart i.lv0 { background: var(--surface-muted); outline: 1px solid var(--border-border); outline-offset: -1px; }
+.chart i.lv1 { background: color-mix(in srgb, var(--brand-primary) 30%, var(--surface-muted)); }
+.chart i.lv2 { background: color-mix(in srgb, var(--brand-primary) 62%, var(--surface-muted)); }
+.chart i.lv3 { background: var(--brand-primary); }
+.chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }

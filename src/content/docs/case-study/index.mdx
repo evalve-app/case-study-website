@@ -4,12 +4,15 @@ description: How Evalve takes an AI agent from failing to passing by running the
 ---
 
 import ArchMap from '../../../components/archmap/ArchMap.astro';
+import AgentCompare from '../../../components/results/AgentCompare.astro';
+import ExperimentScores from '../../../components/results/ExperimentScores.astro';
+import RunsGrid from '../../../components/results/RunsGrid.astro';
+import NewSessionResults from '../../../components/results/NewSessionResults.astro';
+import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import { Image } from 'astro:assets';
-import workflowLight from '../../../assets/replay-based evals workflow (light mode).png';
-import loopLight from '../../../assets/evalve loop-based workflow (light mode).png';
-import loopDark from '../../../assets/evalve loop-based workflow (dark mode).png';
+import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
+import EvalveWorkflow from '../../../components/workflow/EvalveWorkflow.astro';
 import minerMeme from '../../../assets/miner meme.jpg';
-import workflowDark from '../../../assets/replay-based evals workflow (dark mode).png';
 
 Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
 
@@ -64,8 +67,7 @@ Normally, improving an agent's behavior means some version of this process:
 5. **Try again:** Repeat steps 2 to 4 until your evals validate a configuration.
 6. **Ship:** Implement those changes into your agent.
 
-<Image class="theme-light-only" src={workflowLight} alt="Diagram of the manual replay-based eval loop: baseline, evaluate, diagnose, test, try again, ship." />
-<Image class="theme-dark-only" src={workflowDark} alt="Diagram of the manual replay-based eval loop: baseline, evaluate, diagnose, test, try again, ship." />
+<ManualWorkflow />
 
 For our StudyBot, an engineer collects the recorded sessions where the answer ran too long and replays them with a system prompt that now says to keep answers short. 
 
@@ -122,8 +124,7 @@ I like this side-by-side comparison table, but I need to make it less repetitive
 
 It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
 
-<Image class="theme-light-only" src={loopLight} alt="Diagram of Evalve's loop-based workflow, where Evalve runs the improvement loop automatically." />
-<Image class="theme-dark-only" src={loopDark} alt="Diagram of Evalve's loop-based workflow, where Evalve runs the improvement loop automatically." />
+<EvalveWorkflow />
 
 :::note[Why repeat each Experiment?]
 Say Experiment 1 scores 0.80 on a single Run. Run it again and it scores 0.60, because StudyBot answers differently each time. One Run can't tell you which score is real, so Evalve repeats the Runs and scores the average.
@@ -254,9 +255,61 @@ Evalve is four pieces: where people work, the Evalve server, the data stores, an
 
 ## Proving it Works
 
-:::note[TODO]
-Draft in progress. This section still needs the held-out test, the coding agent comparison and the confirmation runs. Only "Can we trust the judge?" is drafted so far.
+*"Okay, but does Evalve actually find a better agent?"*
+
+We tested it on StudyBot. Our team reviewed 60 real StudyBot [sessions](../glossary/#session) on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
+
+We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
+
+:::note[What is pass²?]
+It's our [reliability score](../glossary/#reliability-score-passk). Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
 :::
+
+### Which coding agent drives best?
+
+A [Loop](../glossary/#loop) needs a coding agent to suggest each change. We ran the same Loop four times with four different coding agents. Same 30 Loop sessions, same judge, same $5 budget and the same 99% target.
+
+<AgentCompare />
+
+Opus finished highest, at 100% with Experiment 5. That's the winner we confirm and then test on new sessions below. Astra made the biggest jump (+63.3 points), but it started lower.
+
+#### Score after each Experiment
+
+<ExperimentScores />
+
+:::note[Why are some Experiments blank?]
+Sol and Astra's fourth Experiments tried to use tools (`search_lessons`, `get_code_example`) that StudyBot never called in the original sessions. Replay can only hand back tool results that were recorded, so those replays stopped before StudyBot could answer.
+:::
+
+### Confirming the winner
+
+One great score could still be luck. So before calling Experiment 5 a winner, it had to pass again, and again: three [Runs](../glossary/#run) to qualify, then three more to confirm.
+
+<RunsGrid />
+
+On the Loop sessions, that's 62.2 points above the control's 37.8%.
+
+### Testing on new sessions
+
+100% is a great score, but the Loop sessions are the ones Experiment 5 was built around. The real test is how it does on sessions it has never seen.
+
+:::note[Why keep half the sessions aside?]
+If you only test on the sessions the Loop worked on, a change can look great just because it targeted those exact cases. The new sessions check that the fix works across a broad range of sessions, not just the ones the Loop worked on.
+:::
+
+We replayed the 30 new sessions with StudyBot as it was (the [control](../glossary/#control)) and with Evalve's winner, Experiment 5. Each one got three tries per session.
+
+<NewSessionResults />
+
+Why 94.4% and not 96.7%? Experiment 5 passed 87 of its 90 answers (28, 30 and 29 per Run). The reliability score is stricter: it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
+
+Nobody on our team wrote Experiment 5. The Opus Loop worked its way there on its own, over five Experiments, for $4.64.
+
+Each Experiment changes one thing and builds on the best one so far. By Experiment 5, those steps added up to two differences from the original StudyBot. It runs on the stronger `gpt-5.4` instead of `gpt-4o-mini`. And it has extended StudyBot's trace-first instructions, so StudyBot walks through the code before it answers, even on simple yes-or-no questions.
+
+Together, those changes more than doubled StudyBot's reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
+
+The control was a coin flip on a lot of sessions. Experiment 5 passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
 
 ### Can we trust the judge?
 
@@ -275,9 +328,7 @@ The judge matched our verdict on **59 of 60 questions (98.3%)**, and it caught a
 
 The one disagreement was **Q48**, a question about microtask ordering. The judge was stricter than we were about some of the wording in the answer.
 
-:::note[TODO]
-Add the chart here: one square per question, labeled "Judge agreed with us (59)" and "Disagreed (1, Q48)".
-:::
+<JudgeGrid />
 
 #### A second opinion
 
@@ -293,6 +344,10 @@ An *extra fail* is a question the grader failed but we passed. Both graders caug
 #### Limits of this check
 
 We checked new answers to questions we already knew. This does not show how the judge does on brand-new questions.
+
+:::note[What these results don't show]
+This is one agent, one benchmark and 60 sessions. The gain on new sessions comes from a model change and a prompt change together, so it doesn't say which one did more. And the judge check uses new answers to questions we already knew, not brand new questions.
+:::
 
 ## Going further
 

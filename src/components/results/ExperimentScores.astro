@@ -1,0 +1,56 @@
+---
+// Small multiples: one line chart per coding agent, score after each Experiment (C = control).
+import { agents } from '../../data/results';
+
+const W = 260, H = 130, left = 30, right = 10, top = 10, bottom = 22;
+const x = (j: number) => left + (j * (W - left - right)) / 5;
+const y = (d: number) => top + (1 - d / 100) * (H - top - bottom);
+const labels = ['C', '1', '2', '3', '4', '5'];
+
+const charts = agents.map((a) => ({
+  name: a.name,
+  line: a.scores.flatMap((d, j) => (d == null ? [] : [`${x(j)},${y(d)}`])).join(' '),
+  points: a.scores.map((d, j) => ({ d, j, cx: x(j), cy: y(d ?? 50) })),
+}));
+---
+<figure class="chart">
+  <div class="multiples">
+    {charts.map((c) => (
+      <div class="cell">
+        <h5>{c.name}</h5>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.name} score after each Experiment`}>
+          {[0, 50, 100].map((d) => (
+            <>
+              <line x1={left} x2={W - right} y1={y(d)} y2={y(d)} class="grid" />
+              <text x={left - 6} y={y(d) + 4} class="tick" text-anchor="end">{d}</text>
+            </>
+          ))}
+          {labels.map((l, j) => <text x={x(j)} y={H - 4} class="tick" text-anchor="middle">{l}</text>)}
+          <polyline points={c.line} class="line" />
+          {c.points.map((p) =>
+            p.d == null ? (
+              <circle cx={p.cx} cy={p.cy} r="5" class="unscored"><title>{`${c.name} Experiment ${p.j}: not scored`}</title></circle>
+            ) : (
+              <circle cx={p.cx} cy={p.cy} r="5" class={p.j ? 'dot' : 'dot ctl'}><title>{`${c.name} ${p.j ? 'Experiment ' + p.j : 'control'}: ${p.d}%`}</title></circle>
+            ),
+          )}
+        </svg>
+      </div>
+    ))}
+  </div>
+  <figcaption>C is the control. A dashed circle means the Experiment wasn't scored (see below).</figcaption>
+</figure>
+
+<style>
+  .multiples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+  .cell { border: 1px solid var(--border-border); border-radius: var(--radius-lg); padding: 0.6rem 0.75rem; }
+  h5 { margin: 0 0 0.25rem; font-size: var(--sl-text-sm); font-weight: 600; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .grid { stroke: var(--border-border); }
+  .tick { font-size: 10px; font-family: var(--font-mono); fill: var(--text-muted-foreground); }
+  .line { fill: none; stroke: var(--brand-primary); stroke-width: 2; }
+  .dot { fill: var(--brand-primary); stroke: var(--surface-card); stroke-width: 2; }
+  .dot.ctl { fill: var(--brand-accent); }
+  .unscored { fill: none; stroke: var(--text-muted-foreground); stroke-dasharray: 2 2; }
+  @media (max-width: 36rem) { .multiples { grid-template-columns: 1fr; } }
+</style>
