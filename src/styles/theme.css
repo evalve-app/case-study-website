@@ -151,3 +151,7 @@ img.avatar { object-fit: cover; }
 .card .links a.tag { text-decoration: none; }
 .card .links a.tag:hover { border-color: var(--brand-primary); }
 .card.member { text-align: center; }
+
+/* Theme-specific images: show only the one matching Starlight's active theme. */
+:root[data-theme='dark'] .theme-light-only,
+:root:not([data-theme='dark']) .theme-dark-only { display: none; }

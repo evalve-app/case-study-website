@@ -4,6 +4,10 @@ description: How Evalve takes an AI agent from failing to passing by running the
 ---
 
 import ArchMap from '../../../components/archmap/ArchMap.astro';
+import { Image } from 'astro:assets';
+import workflowLight from '../../../assets/replay-based evals workflow (light mode).png';
+import minerMeme from '../../../assets/miner meme.jpg';
+import workflowDark from '../../../assets/replay-based evals workflow (dark mode).png';
 
 Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
 
@@ -58,9 +62,8 @@ Normally, improving an agent's behavior means some version of this process:
 5. **Try again:** Repeat steps 2 to 4 until your evals validate a configuration.
 6. **Ship:** Implement those changes into your agent.
 
-:::note[TODO]
-Insert illustration/diagram of this manual loop
-:::
+<Image class="theme-light-only" src={workflowLight} alt="Diagram of the manual replay-based eval loop: baseline, evaluate, diagnose, test, try again, ship." />
+<Image class="theme-dark-only" src={workflowDark} alt="Diagram of the manual replay-based eval loop: baseline, evaluate, diagnose, test, try again, ship." />
 
 For our StudyBot, an engineer collects the recorded sessions where the answer ran too long and replays them with a system prompt that now says to keep answers short. 
 
@@ -72,9 +75,7 @@ They do this check again, because a pass on one replay might just be luck.
 
 Each pass through that loop is an afternoon, and nobody knows if the next iteration is going to be that winning change.
 
-:::note[TODO(?)]
-Insert miner-meme where the other side of the wall is diamonds labelled "passing system prompt"... maybe?
-:::
+<Image src={minerMeme} alt="Meme of a miner digging toward a wall with diamonds on the other side, labelled 'passing system prompt'." />
 
 #### What's Wong With That Workflow?
 
