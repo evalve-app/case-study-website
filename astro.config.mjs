@@ -97,7 +97,32 @@ export default defineConfig({
           ],
         },
         { label: 'Glossary', slug: 'glossary' },
-        { label: 'Guides', items: [{ label: 'Quick Start', slug: 'guides/quick-start' }] },
+        {
+          label: 'Guides',
+          items: [
+            { label: 'Quick Start', slug: 'guides/quick-start' },
+            {
+              label: 'For Admins',
+              items: [
+                { label: 'Before you install', slug: 'guides/admins/before-you-install' },
+                { label: 'Deploy Evalve', slug: 'guides/admins/deploy-evalve' },
+                { label: 'Sign in and invite your team', slug: 'guides/admins/invite-your-team' },
+                { label: 'Run and maintain Evalve', slug: 'guides/admins/run-and-maintain' },
+              ],
+            },
+            {
+              label: 'For Devs',
+              items: [
+                { label: 'Get started', slug: 'guides/devs/get-started' },
+                { label: 'Connect your agent', slug: 'guides/devs/connect-your-agent' },
+                { label: 'Install the Evalve MCP', slug: 'guides/devs/install-the-evalve-mcp' },
+                { label: 'Build your agent image', slug: 'guides/devs/build-your-agent-image' },
+                { label: 'Run your first Loop', slug: 'guides/devs/run-your-first-loop' },
+                { label: 'Read the result', slug: 'guides/devs/read-the-result' },
+              ],
+            },
+          ],
+        },
         { label: 'Team', slug: 'team' },
       ],
     }),
