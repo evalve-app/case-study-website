@@ -151,7 +151,7 @@ Back to StudyBot and our closures question. In our test, we gave Evalve a [cohor
 5. **Try again:** The coding agent keeps going, picking which Experiment to build on each time. By Experiment 5, StudyBot runs on the stronger `gpt-5.4` instead of `gpt-4o-mini`, and it walks through the code before it answers. It scores 100%, which passes the target.
 6. **Confirm:** One good score could still be luck, so Experiment 5 has to pass again with three fresh Runs. It only counts as a winner if that round agrees.
 7. **Stop:** The Loop stops because StudyBot reached the target. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
-8. **Ship:** The coding agent opens a draft PR with the winning changes *(if you asked for one when you started the Loop)*.
+8. **Ship:** The coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
 
 #### How a Loop runs
 
