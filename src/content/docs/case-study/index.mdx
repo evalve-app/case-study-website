@@ -6,6 +6,8 @@ description: How Evalve takes an AI agent from failing to passing by running the
 import ArchMap from '../../../components/archmap/ArchMap.astro';
 import { Image } from 'astro:assets';
 import workflowLight from '../../../assets/replay-based evals workflow (light mode).png';
+import loopLight from '../../../assets/evalve loop-based workflow (light mode).png';
+import loopDark from '../../../assets/evalve loop-based workflow (dark mode).png';
 import minerMeme from '../../../assets/miner meme.jpg';
 import workflowDark from '../../../assets/replay-based evals workflow (dark mode).png';
 
@@ -119,6 +121,9 @@ I like this side-by-side comparison table, but I need to make it less repetitive
 | **Ship** | Copy the change into the agent. | Auto-magically opens a draft PR *(optional)* |
 
 It also repeats each Experiment several times and scores the average, so one lucky result doesn't count as a win.
+
+<Image class="theme-light-only" src={loopLight} alt="Diagram of Evalve's loop-based workflow, where Evalve runs the improvement loop automatically." />
+<Image class="theme-dark-only" src={loopDark} alt="Diagram of Evalve's loop-based workflow, where Evalve runs the improvement loop automatically." />
 
 :::note[Why repeat each Experiment?]
 Say Experiment 1 scores 0.80 on a single Run. Run it again and it scores 0.60, because StudyBot answers differently each time. One Run can't tell you which score is real, so Evalve repeats the Runs and scores the average.
