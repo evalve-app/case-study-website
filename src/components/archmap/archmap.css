@@ -1,0 +1,118 @@
+.archmap { margin-block: 2rem; scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+
+/* Wider than the text column, as far as the room beside the sidebar allows. */
+@media (min-width: 72rem) { .archmap { margin-inline: -4rem; } }
+@media (min-width: 90rem) { .archmap { margin-inline: -9rem; } }
+
+/* Tabs */
+.am-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.am-tab {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.75rem; border: 1px solid var(--border-border); border-radius: 999px;
+  font-size: var(--sl-text-sm); color: var(--text-secondary-foreground); text-decoration: none;
+  background: var(--surface-card); scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.am-tab:hover { border-color: var(--brand-primary); }
+.archmap.ready .am-tab[aria-selected='true'] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--text-primary-foreground); }
+.am-num { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.8; }
+
+.am-panel { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.archmap:not(.ready) .am-panel + .am-panel { margin-top: 2.5rem; }
+.am-panel h4 { margin: 0.25rem 0 0.25rem; font-size: var(--sl-text-lg); }
+.am-purpose { margin: 0 0 0.75rem; color: var(--text-muted-foreground); }
+
+/* Diagram */
+.am-figure { margin: 0; padding: 0.75rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: 0.75rem; }
+.am-scroll { overflow-x: auto; }
+.archmap svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.archmap svg text { font-family: var(--font-sans); }
+.archmap {
+  --am-ki: #e6f6f3; --am-on: #fff4ea; --am-on-ly: #ffe0c7;
+  --v-s-f: #eef1f5; --v-s-s: #cbd5e1; --v-s-t: #475569;
+  --v-a-f: #e7f2f5; --v-a-s: #9cc7d2; --v-a-t: #155e75;
+  --v-e-f: #e8eefc; --v-e-s: #2f5bea; --v-e-t: #2448c7;
+  --v-r-f: #dcecf1; --v-r-s: #0e7490; --v-r-t: #155e75;
+  --v-f-f: #dcf2ee; --v-f-s: #14b8a6; --v-f-t: #0f766e;
+  --v-i-s: #cbd5e1; --v-i-t: #64748b;
+}
+[data-theme='dark'] .archmap {
+  --am-ki: #12332f; --am-on: #3a2a1a; --am-on-ly: #5a3a1c;
+  --v-s-f: #131c31; --v-s-s: #334155; --v-s-t: #94a3b8;
+  --v-a-f: #0f2430; --v-a-s: #1e5568; --v-a-t: #7dd3e8;
+  --v-e-f: #142146; --v-e-s: #3b63e8; --v-e-t: #93b4ff;
+  --v-r-f: #0d2a35; --v-r-s: #0e7490; --v-r-t: #7dd3e8;
+  --v-f-f: #0e2b28; --v-f-s: #14b8a6; --v-f-t: #5eead4;
+  --v-i-s: #334155; --v-i-t: #94a3b8;
+}
+.archmap .v-s { --zf: var(--v-s-f); --zs: var(--v-s-s); --zt: var(--v-s-t); }
+.archmap .v-a { --zf: var(--v-a-f); --zs: var(--v-a-s); --zt: var(--v-a-t); }
+.archmap .v-e { --zf: var(--v-e-f); --zs: var(--v-e-s); --zt: var(--v-e-t); }
+.archmap .v-r { --zf: var(--v-r-f); --zs: var(--v-r-s); --zt: var(--v-r-t); }
+.archmap .v-f { --zf: var(--v-f-f); --zs: var(--v-f-s); --zt: var(--v-f-t); }
+.archmap .v-i { --zf: var(--surface-card); --zs: var(--v-i-s); --zt: var(--v-i-t); }
+.archmap .v-none { --zf: var(--surface-card); }
+.archmap .zr { fill: var(--zf); stroke: var(--zs); stroke-width: 1.25; stroke-dasharray: 6 4; }
+.archmap .zr.v-i { fill: none; stroke-width: 1.5; stroke-dasharray: none; }
+.archmap .zl { font: 600 13px var(--font-sans); fill: var(--zt); stroke: none; }
+.archmap .nd > rect, .archmap .nd > path, .archmap .nd > ellipse, .archmap .nd > polygon { fill: var(--surface-card); stroke: var(--border-input); stroke-width: 1.25; }
+.archmap .nd.by-ev > rect, .archmap .nd.by-ev > path, .archmap .nd.by-ev > ellipse, .archmap .nd.by-ev > polygon { fill: var(--surface-accent); stroke: var(--brand-primary); stroke-width: 1.75; }
+.archmap .nd.by-ki > rect, .archmap .nd.by-ki > path, .archmap .nd.by-ki > ellipse, .archmap .nd.by-ki > polygon { fill: var(--am-ki); stroke: var(--status-accent-teal); stroke-width: 1.75; }
+.archmap .nd.grp > rect, .archmap .nd.grp.by-ki > rect { fill: none; stroke-dasharray: 6 5; }
+.archmap .nd.band > rect, .archmap .nd.dsh > rect, .archmap .nd.mute > rect { stroke-dasharray: 5 4; }
+.archmap .nd.mute { opacity: 0.85; }
+.archmap .nd.mute .nt { font-weight: 500; fill: var(--text-secondary-foreground); }
+.archmap .nt { font: 600 14px var(--font-sans); fill: var(--text-foreground); }
+.archmap .ns { font: 400 12px var(--font-sans); fill: var(--text-muted-foreground); }
+.archmap .lt { font: 500 12px var(--font-sans); fill: var(--text-foreground); }
+.archmap .ly { fill: var(--surface-secondary); stroke: var(--border-input); stroke-width: 1; }
+.archmap .eg { fill: none; stroke: var(--text-muted-foreground); stroke-width: 1.75; }
+.archmap .eg.dsh { stroke-dasharray: 6 5; }
+.archmap .ah { fill: var(--text-muted-foreground); }
+.archmap .el { stroke: var(--zf); font: 500 12px var(--font-sans); fill: var(--text-secondary-foreground); paint-order: stroke; stroke-width: 6px; stroke-linejoin: round; }
+.archmap .el.mono { font-family: var(--font-mono); }
+.archmap .bg circle { fill: var(--brand-primary); }
+.archmap .bg text { font: 700 13px var(--font-sans); fill: #fff; }
+
+/* Steps: the current step's pieces light up, everything else dims */
+.archmap .nd.on > rect, .archmap .nd.on > path, .archmap .nd.on > ellipse, .archmap .nd.on > polygon { stroke: var(--brand-accent); stroke-width: 2.5; fill: var(--am-on); }
+.archmap .zn.on .zr { stroke: var(--brand-accent); stroke-width: 2; }
+.archmap .nd.grp.on > rect { fill: none; }
+.archmap .nd.on .ly { fill: var(--am-on-ly); stroke: #ff7a1a66; }
+.archmap .eg.on { stroke: var(--brand-accent); stroke-width: 2.5; stroke-dasharray: 9 6; animation: am-flow 1s linear infinite; }
+.archmap .el.on { fill: var(--text-foreground); font-weight: 600; }
+.archmap .dim, .archmap .nd.mute.dim { opacity: 0.22; }
+.archmap svg [data-st], .archmap svg [data-b] { transition: opacity 0.25s ease; }
+@keyframes am-flow { to { stroke-dashoffset: -30; } }
+
+.am-hint { margin: 0.5rem 0 0; font-size: var(--sl-text-xs); color: var(--text-muted-foreground); }
+.am-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; font-size: var(--sl-text-sm); color: var(--text-secondary-foreground); align-items: center; }
+.am-legend i { display: inline-block; width: 1.4rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 4px; vertical-align: -2px; border: 1.5px solid var(--border-input); background: var(--surface-card); }
+.am-legend i.by-ev { border-color: var(--brand-primary); background: var(--surface-accent); }
+.am-legend i.by-ki { border-color: var(--status-accent-teal); background: var(--am-ki); }
+@media (min-width: 640px) { .am-hint { display: none; } }
+
+/* Walkthrough controls */
+.am-walk { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.am-walk[hidden], .am-now[hidden] { display: none; }
+.am-walk .btn { padding: 0.45rem 1rem; border: 1px solid var(--border-input); border-radius: 0.4rem; background: var(--surface-card); color: var(--text-foreground); font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+.am-walk .btn.primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--text-primary-foreground); }
+.am-now { margin: 0.75rem 0 0; padding: 0.75rem 1rem; background: var(--surface-accent); border-left: 3px solid var(--brand-accent); border-radius: 0.25rem; }
+
+/* Step list: the walkthrough text above shows one step at a time, so the full list is only for pages without JavaScript */
+.archmap.ready .am-steps { display: none; }
+.am-steps { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.am-steps li { margin: 0; }
+.am-steps button { display: flex; gap: 0.75rem; width: 100%; text-align: left; padding: 0.6rem 0.8rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: 0.5rem; font: inherit; color: var(--text-secondary-foreground); cursor: pointer; }
+.am-steps button:hover { border-color: var(--brand-primary); }
+.am-steps button[aria-pressed='true'] { border-color: var(--brand-accent); background: var(--am-on); color: var(--text-foreground); }
+.am-steps b { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--brand-primary); color: #fff; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; }
+.am-steps span { min-width: 0; }
+
+.am-who { width: 100%; margin-top: 1rem; font-size: var(--sl-text-sm); }
+.am-who th, .am-who td { vertical-align: top; }
+.am-why { margin-top: 0.75rem; color: var(--text-muted-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  .archmap .eg.on { animation: none; }
+  .archmap svg [data-st], .archmap svg [data-b] { transition: none; }
+}

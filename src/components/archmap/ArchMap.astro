@@ -1,0 +1,75 @@
+---
+// The architecture diagrams, as a carousel you click through. Each tab is one diagram, and
+// each diagram has numbered steps: "Next step" and "Previous" light up the boxes and arrows
+// of one step, show its text, and dim the rest. The diagrams follow the team's Architecture reference.
+//
+//   <ArchMap />                  the whole carousel
+//   <ArchMap views={['loop']} /> just the Loop diagram (used where the page explains the Loop)
+//
+// Where things live (all in this folder):
+//   diagrams/<name>/<name>.md           the words: title, steps, "why"
+//   diagrams/<name>/<name>.layout.ts    the drawing: boxes, arrows, zones
+//   diagrams/index.ts                   the order of the tabs
+//   render.ts  archmap.client.ts  archmap.css   how it is drawn, clicked and styled
+//
+// Without JavaScript, every diagram is drawn in full and every step's text is listed.
+import './archmap.css';
+import { views, loopView as loop } from './diagrams';
+import { md, plain, render } from './render';
+
+const { views: only } = Astro.props as { views?: string[] };
+const all = [...views, loop];
+const shown = only ? all.filter((v) => only.includes(v.id)) : views;
+
+const steps = (v: (typeof all)[number]) => v.steps.map(md);
+const tabs = shown;
+---
+<div class="archmap not-content" data-archmap data-views={JSON.stringify(shown.map((v) => ({ id: v.id, n: v.steps.length })))}>
+  {tabs.length > 1 && (
+    <div class="am-tabs" role="tablist" aria-label="Architecture diagrams">
+      {tabs.map((v, i) => (
+        <a class="am-tab" role="tab" id={`map-${v.id}`} href={`#map-${v.id}`} data-i={i} aria-selected={i === 0 ? 'true' : 'false'}>
+          <span class="am-num">{i + 1}</span> {v.tab}
+        </a>
+      ))}
+    </div>
+  )}
+
+  {shown.map((v, i) => (
+    <section class="am-panel" role="tabpanel" data-view={v.id} aria-labelledby={`map-${v.id}`} id={tabs.length > 1 ? undefined : `map-${v.id}`}>
+      <h4>{v.title}</h4>
+      <p class="am-purpose">{v.purpose}</p>
+      <figure class="am-figure">
+        <div class="am-scroll">
+          <svg viewBox={`0 0 ${v.box[0]} ${v.box[1]}`} style={`min-width:${v.minw}px`} role="img" aria-label={`${v.title}. ${plain(v.steps.join(' '))}`} set:html={render(v)} />
+        </div>
+        <p class="am-hint">Scroll sideways to see the whole diagram.</p>
+        <div class="am-legend">
+          <span><i class="by-ev"></i>Evalve</span><span><i class="by-ki"></i>Kitaru</span><span><i></i>AWS, third-party, or a person</span><span>Arrows point from the caller to what it calls.</span>
+        </div>
+      </figure>
+      <div class="am-walk" hidden>
+        <button type="button" class="btn" data-a="prev">Previous</button>
+        <button type="button" class="btn" data-a="all">Show all</button>
+        <button type="button" class="btn primary" data-a="next">Next step</button>
+      </div>
+      <p class="am-now" aria-live="polite" hidden></p>
+      <ol class="am-steps">
+        {steps(v).map((s, n) => (
+          <li><button type="button" data-s={n + 1} aria-pressed="false"><b>{n + 1}</b><span set:html={s} /></button></li>
+        ))}
+      </ol>
+      {v.who && (
+        <table class="am-who">
+          <thead><tr><th>Who</th><th colspan="2">What they handle for images</th></tr></thead>
+          <tbody>{v.who.map(([w, a, b]) => <tr><th>{w}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      )}
+      {v.why && <p class="am-why"><b>Why:</b> {v.why}</p>}
+    </section>
+  ))}
+</div>
+
+<script>
+  import './archmap.client';
+</script>
