@@ -246,27 +246,35 @@ Evalve is four pieces: where people work, the Evalve server, the data stores, an
 
 ### Bonus features
 
-Four parts of Evalve that don't show up in the Loop's steps but shape how it behaves.
+The cherry-on-top features that aren't illustrated in the Loop steps, but are major parts of the Evalve experience.
 
-#### LLM price catalog
+#### LLM Price Catalog
 
-A Loop has a cost limit, and a limit is only useful if Evalve knows what it is spending. Sometimes a model call comes back with no price attached. Evalve fills the gap from the call's token counts and a catalog of LLM prices, which it refreshes every 24 hours. A model missing from the catalog can be added to Evalve's own price table in a release. The result is a spend number close to the real bill.
+Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call's token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
 
-#### Loop optimizations
+The result is a spend number close to the real bill.
 
-Evalve sizes the compute for each Loop to fit the cohort. A Loop with one session doesn't need the same machine as a Loop with 50. When a Loop starts, Evalve picks the CPU and memory for its task and how many sessions it replays at once. Small cohorts get a small task, and bigger ones get a bigger task that replays more sessions in parallel, so large Loops finish faster without overpaying on small ones.
+#### Dynamic Compute
 
-#### How the LLM judge works
+Evalve sizes the compute for each Loop to fit the cohort. A Loop with one session doesn't need the same machine as a Loop with 50. When a Loop starts, Evalve picks the CPU and memory for its task based on the size of the cohort. Small cohorts get a small task, and bigger ones get a bigger task that replays more sessions in parallel. This way, large Loops finish faster without overpaying on small ones.
 
-Not every eval can be a simple count. The length check above is deterministic: the same response always gets the same verdict. Other qualities can't be counted. Say StudyBot's answers are also too personal and not professional enough, with chatty openers like "Great question!" and "Let's take our time". No formula catches that, so an eval asks an LLM to read the response and give its verdict. That kind of evaluator is called a [judge](../glossary/#judge). Evalve counts what judges cost, because a judge runs on every session of every Run. The calls each judge makes are metered and added to the Loop's spend. If a judge's model or price isn't known, a fixed estimate per grade stands in.
+:::note[TODO]
+Add the task sizing numbers here (e.g. how much faster Loops finish at 3, 7 and 20 sessions), and an image of the loop optimization chart.
+:::
 
-#### The dashboard and server
+#### How the LLM-as-Judge Works
 
-The Evalve dashboard is where a teammate follows a Loop as it runs: the agents and their sessions, the evaluators, the workers doing the replays, and each Loop's progress and results. It sits alongside Kitaru's bundled dashboard.
+Not all evals are deterministic. To evaluate more subjective qualities of your agent's responses, an eval can use an [LLM-as-Judge](../glossary/#llm-as-judge).
 
-Behind it, the Evalve server stores every Loop, Experiment and Run, and keeps them across restarts. It runs on the same machine as Kitaru, so a deployment stays one server. It also enforces the limits that keep a Loop from running away, like the Experiment and budget caps, and checks the cost before each Run.
+A judge is another LLM call, so it adds to the cost of evaluating each replay.
+
+Evalve counts those costs against the budget too. The calls each judge makes are metered and added to the Loop's spend. If a judge's model or price isn't known, a fixed estimate per grade stands in.
 
 ### Future work
+
+:::note[TODO?]
+Roadmap could be a single image that illustrates a literal map?
+:::
 
 * Slack Integration
 * Discord Integration

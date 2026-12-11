@@ -11,7 +11,7 @@ The AI product your team builds and wants to improve (StudyBot, in this case stu
 ## Eval / Evaluation:
 A grading system used to measure an AI Agent on a metric, like accuracy, safety, performance and etc.
 
-## Judge:
+## LLM-as-Judge:
 An eval that asks an LLM for its verdict, used for qualities that can't be counted, like tone.
 
 ## Session:
