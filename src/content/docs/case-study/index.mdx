@@ -188,9 +188,17 @@ Click through the diagram to follow one Loop from the control to the final repor
 
 In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine ([Kitaru](../glossary/#kitaru)), a dashboard and Evalve's Loop backend server.
 
-The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, along with a cost estimate, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
+It all runs on one server, with a database and storage beside it. The Loops run separately.
 
-Teammates then sign in through an invite link and connect their agents with an API key from the dashboard.
+The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
+
+Once deployed, the admin can manage it with a few commands:
+
+- `evalve stop` stops the server (the EC2 instance) while no one is using it, and `evalve start` starts it again. An elastic IP keeps its address the same, so the dashboard URLs still work.
+- `evalve down` saves a snapshot and removes the running parts. Your agent images stay.
+- `evalve up --restore` brings everything back from that snapshot.
+
+Developers then sign in through an invite link and connect their agents with an API key they create from the dashboard.
 
 And since Evalve is self-hosted, all of that runs in *your* AWS account. Your recorded sessions live on your own server and your secrets stay in your own AWS Secrets Manager.
 
