@@ -1,23 +1,22 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// Served by GitHub Pages as a project site, so every URL lives under `base`.
+// Served by GitHub Pages at the custom domain evalve.app, from the root, so there is no `base`.
 // Pushes to main redeploy automatically (.github/workflows/deploy.yml).
 export default defineConfig({
-  site: 'https://evalve-app.github.io',
-  base: '/case-study-website',
+  site: 'https://evalve.app',
   // The case study used to be 10 separate pages. Old links go to the matching section of the one page.
   redirects: {
-    '/case-study/terms-to-know': '/case-study-website/glossary/',
-    '/case-study/what-is-evalve': '/case-study-website/case-study/#how-evalve-solves-it',
-    '/case-study/problem-abstract': '/case-study-website/case-study/#the-problem',
-    '/case-study/philosophy': '/case-study-website/case-study/#philosophy',
-    '/case-study/use-case': '/case-study-website/case-study/#is-evalve-for-you',
-    '/case-study/not-for': '/case-study-website/case-study/#is-evalve-for-you',
-    '/case-study/architecture': '/case-study-website/case-study/#architecture',
-    '/case-study/design-decisions': '/case-study-website/case-study/#architecture',
-    '/case-study/existing-solutions': '/case-study-website/case-study/#other-tools',
-    '/case-study/roadmap': '/case-study-website/case-study/#future-work',
+    '/case-study/terms-to-know': '/glossary/',
+    '/case-study/what-is-evalve': '/case-study/#how-evalve-solves-it',
+    '/case-study/problem-abstract': '/case-study/#the-problem',
+    '/case-study/philosophy': '/case-study/#philosophy',
+    '/case-study/use-case': '/case-study/#is-evalve-for-you',
+    '/case-study/not-for': '/case-study/#is-evalve-for-you',
+    '/case-study/architecture': '/case-study/#architecture',
+    '/case-study/design-decisions': '/case-study/#architecture',
+    '/case-study/existing-solutions': '/case-study/#other-tools',
+    '/case-study/roadmap': '/case-study/#future-work',
   },
   integrations: [
     starlight({
@@ -39,8 +38,8 @@ export default defineConfig({
       ],
       tableOfContents: false,
       head: [
-        { tag: 'script', attrs: { src: '/case-study-website/sidebar-toggle.js' } },
-        { tag: 'script', attrs: { src: '/case-study-website/sidebar-sections.js', defer: true } },
+        { tag: 'script', attrs: { src: '/sidebar-toggle.js' } },
+        { tag: 'script', attrs: { src: '/sidebar-sections.js', defer: true } },
       ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
