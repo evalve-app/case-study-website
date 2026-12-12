@@ -11,12 +11,12 @@ A Loop replays your recorded [sessions](../../../glossary/#session) against your
 
 * A built agent version. See [Build your agent image](../build-your-agent-image/).
 * Sessions recorded on that agent version, and a [cohort](../../../glossary/#cohort) made from them. See [Record sessions on the new version](../build-your-agent-image/#record-sessions-on-the-new-version).
-* At least one [evaluator](../../../glossary/#eval--evaluation). If it is an LLM judge, your team needs a default connection for its provider. See [Add a provider connection](#add-a-provider-connection).
+* At least one [evaluator](../../../glossary/#eval--evaluation). See [Add an evaluator](../add-an-evaluator/). If it is an LLM judge, your team also needs a default connection for its provider.
 * The [Evalve MCP](../install-the-evalve-mcp/) installed in your agent repository, `KITARU_API_KEY` set, and Claude Code started there.
 * A budget in mind. A Loop runs Fargate tasks on AWS and calls models, and both cost money.
 
 :::note[Where keys live]
-Fargate Loop tasks get provider keys only from Kitaru. Your agent's keys are Kitaru secrets that you attach with `evalve build --secret` (see [Build, push and register](../build-your-agent-image/#build-push-and-register)). An LLM judge's key comes from a provider connection in Kitaru (see [Add a provider connection](#add-a-provider-connection)). The Loop task has no AWS role and reads nothing from AWS Secrets Manager, and Evalve stores no provider keys itself, so there is no other place to put them.
+Fargate Loop tasks get provider keys only from Kitaru. Your agent's keys are Kitaru secrets that you attach with `evalve build --secret` (see [Build, push and register](../build-your-agent-image/#build-push-and-register)). An LLM judge's key comes from a provider connection in Kitaru (see [Write an LLM judge for AWS](../add-an-evaluator/#write-an-llm-judge-for-aws)). The Loop task has no AWS role and reads nothing from AWS Secrets Manager, and Evalve stores no provider keys itself, so there is no other place to put them.
 :::
 
 ### Make a cohort and an evaluator
@@ -25,7 +25,7 @@ The dashboard cannot create these itself. It writes a prompt, and your coding ag
 
 1. To make a cohort, open your agent in the dashboard, open **Sessions** and select **New cohort**. Paste the prompt into your coding agent.
 
-2. To make an evaluator, open **Evaluators** and select **New evaluator**. Paste the prompt into your coding agent.
+2. To write an evaluator yourself, follow [Add an evaluator](../add-an-evaluator/). To have your coding agent draft one, open **Evaluators**, select **New evaluator**, and paste the prompt into your coding agent.
 
 :::caution[To confirm]
 These prompts ask your coding agent to use a skill named `evalve-investigation`. Kitaru's skill for this work is named `kitaru-investigation`, and `kitaru setup` is expected to install it. If your coding agent says it has no `evalve-investigation` skill, tell it to use `kitaru-investigation`.
@@ -33,13 +33,7 @@ These prompts ask your coding agent to use a skill named `evalve-investigation`.
 
 ### Add a provider connection
 
-An evaluator that uses an LLM judge needs a key for its provider. Evalve takes the key from a default connection for that provider, or from a `connection_id` you give when you start the Loop. One default connection serves the whole team, so ask your admin before you add one. The Evalve pilot uses a default `openai` connection named `openai-judge`.
-
-Create the connection with the Kitaru CLI: `kitaru connection create`, then `kitaru connection update --set-secret` to store the key, then `kitaru connection set-default` to make it the default for its provider. Run `kitaru connection --help` for the arguments.
-
-:::caution[To confirm]
-These Kitaru commands are not documented in the Evalve repositories. Check their arguments with `kitaru connection --help`.
-:::
+An evaluator that uses an LLM judge needs a key for its provider. Evalve takes the key from a default connection for that provider, or from a `connection_id` you give when you start the Loop. One default connection serves the whole team, so ask your admin before you add one. The steps to register the judge and create the connection are in [Write an LLM judge for AWS](../add-an-evaluator/#write-an-llm-judge-for-aws).
 
 ## Set up the Loop
 

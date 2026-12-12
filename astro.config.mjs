@@ -117,6 +117,7 @@ export default defineConfig({
                 { label: 'Connect your agent', slug: 'guides/devs/connect-your-agent' },
                 { label: 'Install the Evalve MCP', slug: 'guides/devs/install-the-evalve-mcp' },
                 { label: 'Build your agent image', slug: 'guides/devs/build-your-agent-image' },
+                { label: 'Add an evaluator', slug: 'guides/devs/add-an-evaluator' },
                 { label: 'Run your first Loop', slug: 'guides/devs/run-your-first-loop' },
                 { label: 'Read the result', slug: 'guides/devs/read-the-result' },
               ],

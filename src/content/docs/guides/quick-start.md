@@ -16,7 +16,7 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 
 * An AWS account you can create servers and databases in. Evalve costs about $36 a month to keep running at the sizes below, going by a November 10, 2026 estimate. See [what Evalve costs](../admins/before-you-install/#what-evalve-costs).
 * Python 3.11.4 or newer, Git, uv, the AWS CLI v2 (2.32.0 or newer) and Terraform 1.11 or newer. [Before you install](../admins/before-you-install/) shows how to install and check each one.
-* An agent whose code is in a Git repository and that records its sessions with [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on. If yours does not yet, start with the [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production).
+* An agent whose code is in a Git repository. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, records its sessions through an adapter that you add to your code. Part 2 shows where. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers each framework.
 
 ## Part 1: Set up Evalve (admins)
 
@@ -114,18 +114,20 @@ Whether a one-person team should keep using the `default` bootstrap login or cre
    ```sh
    kitaru login https://<hostname>
    kitaru agent register <agent-name> \
-     --command '<command-that-starts-your-agent>' \
+     --command '<command-that-runs-your-agent>' \
      --working-dir "$PWD" \
      --timeout-seconds 300 \
      --description '<one line about your agent>'
    kitaru agent list
    ```
 
-   `kitaru agent list` prints your agent's ID. Give it to your integration. [Connect your agent](../devs/connect-your-agent/) explains the ID and the other way to register, with a prompt for your coding agent.
+   `kitaru agent list` prints your agent's ID. Replace `<command-that-runs-your-agent>` with the command that runs your agent, with its Kitaru wrapper. Kitaru runs it again each time it replays a session. [Connect your agent](../devs/connect-your-agent/) shows the other way to register, with a prompt for your coding agent.
 
-7. Run your agent once with a made-up input.
+7. Make your agent record its sessions. Registering does not record anything. Wrap your agent with the Kitaru adapter for your framework and pass the wrapper the agent ID from step 6. If your framework has no adapter, import your traces from the tool you already use. [Record your agent's sessions](../devs/connect-your-agent/#record-your-agents-sessions) has the details.
 
-8. In the Evalve dashboard, open **Agents** and select your agent. Open the **Sessions** tab and select the newest session.
+8. Run your agent once with a made-up input.
+
+9. In the Evalve dashboard, open **Agents** and select your agent. Open the **Sessions** tab and select the newest session.
 
 ## Check that it worked
 
@@ -137,7 +139,7 @@ A new deployment has no agents until one is registered in Kitaru, so the **Agent
 
 * **`evalve up` stops before it finishes.** Run the same command with the same options again. [Deploy Evalve](../admins/deploy-evalve/) lists the known failures.
 * **Your agent is not on the Agents page.** It is not registered in Kitaru yet. Do step 6 and check that `KITARU_API_URL` points at this deployment.
-* **Your session does not appear.** Check that `KITARU_API_URL` and `KITARU_API_KEY` are set where the agent runs, and that your integration has the agent ID. If they are, send your admin the agent name and the time you ran it. Leave passwords and API keys out of the message.
+* **Your session does not appear.** Check that your agent is wrapped with a Kitaru adapter (step 7), that `KITARU_API_URL` and `KITARU_API_KEY` are set where the agent runs, and that your integration has the agent ID. If all three are right, send your admin the agent name and the time you ran it. Leave passwords and API keys out of the message.
 * **Your invitation link expired.** Ask your admin for a new one.
 
 ## Next

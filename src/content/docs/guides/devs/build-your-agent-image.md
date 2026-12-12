@@ -112,7 +112,7 @@ Do this first to catch Dockerfile problems before anything leaves your computer.
    | Flag | What it does |
    | --- | --- |
    | `--agent` | The name of your agent in Kitaru. |
-   | `--command` | The command that runs your agent in the image. |
+   | `--command` | The command Kitaru runs for each replay, inside the image. It must run your agent with its Kitaru wrapper. |
    | `--timeout-seconds` | The time limit for one run of your agent. |
    | `--tool` | A tool your agent can call. Repeat it for each tool. |
    | `--secret` | The name of a Kitaru secret your agent needs, such as a model key. Repeat it for each one. |
@@ -144,7 +144,7 @@ How `evalve_agent_build` finds your repository when the folder with `pyproject.t
 
 A Loop's cost estimate comes from sessions recorded on the agent version you pick. Sessions recorded before the build carry an older version. A Loop that you set up in the dashboard refuses to start on a cohort like that, with `No cost is recorded for this cohort on this agent version.`
 
-1. Give the new agent version ID to your integration. StudyBot reads it from `KITARU_AGENT_VERSION_ID` in its `backend/.env`, and then labels its sessions with the code that produced them.
+1. Give the new agent version ID to your Kitaru integration, the way its docs describe. Sessions are then labelled with the version that produced them.
 
 2. Run your agent on a set of realistic inputs.
 
@@ -191,4 +191,4 @@ The build printed a new agent version ID and number. When you open **New loop** 
 
 ## Next
 
-[Run your first Loop](../run-your-first-loop/).
+[Add an evaluator](../add-an-evaluator/), unless you already have the ones you need. Then [run your first Loop](../run-your-first-loop/).
