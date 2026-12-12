@@ -13,7 +13,7 @@ const charts = agents.map((a) => ({
   points: a.scores.map((d, j) => ({ d, j, cx: x(j), cy: y(d ?? 50) })),
 }));
 ---
-<figure class="chart">
+<figure class="chart not-content">
   <div class="multiples">
     {charts.map((c) => (
       <div class="cell">

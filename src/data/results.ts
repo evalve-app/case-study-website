@@ -15,4 +15,5 @@ export const passCounts = {
   experiment5: [0, 1, 1, 28],
 };
 
-export const judge = { questions: 60, agreed: 59, missed: 48 };
+// Judge check: 120 answers (60 questions, 2 answers each); the judge disagreed with the team on one answer, to Q48.
+export const judge = { questions: 60, answers: 120, agreed: 119, missed: 48 };
