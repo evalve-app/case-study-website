@@ -5,13 +5,13 @@ import { agents } from '../../data/results';
 const rows = agents.map((a) => ({ name: a.name, control: a.scores[0]!, best: a.scores[a.best]!, exp: a.best }));
 const ticks = [0, 25, 50, 75, 100];
 ---
-<figure class="chart">
+<figure class="chart not-content">
   <p class="key">
     <span><i style="background: var(--brand-accent)"></i>Control</span>
     <span><i style="background: var(--brand-primary)"></i>Best result</span>
   </p>
   {rows.map((r) => (
-    <div class="row">
+    <div class="dbrow">
       <span class="lab">{r.name}</span>
       <div class="track">
         <div class="axis"></div>
@@ -23,22 +23,22 @@ const ticks = [0, 25, 50, 75, 100];
       </div>
     </div>
   ))}
-  <div class="row ticks"><span></span><div class="track">{ticks.map((t) => <span style={`left: ${t}%`}>{t}%</span>)}</div></div>
+  <div class="dbrow ticks"><span></span><div class="track">{ticks.map((t) => <span style={`left: ${t}%`}>{t}%</span>)}</div></div>
   <figcaption>Mean reliability score (pass²) on the 30 Loop sessions. Each Loop replayed its own control, so the starting points differ.</figcaption>
 </figure>
 
 <style>
-  .row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 2.9rem; }
+  .dbrow { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 2.9rem; }
   .lab { font-size: var(--sl-text-sm); font-weight: 500; color: var(--text-foreground); }
   .track { position: relative; height: 100%; margin-inline: 0.5rem; }
   .axis { position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--border-border); }
-  .span { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--border-input); }
+  .span { position: absolute; margin: 0; top: calc(50% - 1px); height: 2px; background: var(--border-input); }
   .pt { position: absolute; top: 50%; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; border-radius: var(--radius-full); border: 2px solid var(--surface-card); }
   .control { background: var(--brand-accent); }
   .best { background: var(--brand-primary); }
-  .val { position: absolute; top: calc(50% - 1.7rem); transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted-foreground); white-space: nowrap; }
+  .val { position: absolute; margin: 0; top: calc(50% - 1.7rem); transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted-foreground); white-space: nowrap; }
   .val.strong { color: var(--text-foreground); font-weight: 500; }
   .ticks { height: 1rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted-foreground); }
-  .ticks span { position: absolute; transform: translateX(-50%); }
-  @media (max-width: 32rem) { .row { grid-template-columns: 4.5rem minmax(0, 1fr); } .lab { font-size: 0.75rem; } }
+  .ticks .track span { position: absolute; margin: 0; transform: translateX(-50%); }
+  @media (max-width: 32rem) { .dbrow { grid-template-columns: 4.5rem minmax(0, 1fr); } .lab { font-size: 0.75rem; } }
 </style>

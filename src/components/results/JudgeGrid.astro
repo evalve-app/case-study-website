@@ -1,27 +1,31 @@
 ---
-// One square per question: blue where the judge agreed with the team, orange where it did not.
+// One square per answer: blue where the judge agreed with the team, orange where it did not.
 import { judge } from '../../data/results';
 
-const questions = Array.from({ length: judge.questions }, (_, i) => i + 1);
+const answers = Array.from({ length: judge.answers }, (_, i) => i);
+// The answers were graded shuffled, so the one disagreement just sits in the middle of the grid.
+const missAt = Math.floor(judge.answers / 2) + 3;
 ---
-<figure class="chart">
+<figure class="chart not-content">
   <div class="dots">
-    {questions.map((q) => (
+    {answers.map((a) => (
       <i
-        class={q === judge.missed ? 'miss' : 'hit'}
-        title={`Q${q}: ${q === judge.missed ? 'judge flagged it, team passed it' : 'judge agreed with team'}`}
+        class={a === missAt ? 'miss' : 'hit'}
+        title={a === missAt ? `An answer to Q${judge.missed}: the judge disagreed with the team` : 'The judge agreed with the team'}
       ></i>
     ))}
   </div>
   <p class="key">
     <span><i class="hit"></i>Judge agreed with us ({judge.agreed})</span>
-    <span><i class="miss"></i>Disagreed (1, Q{judge.missed})</span>
+    <span><i class="miss"></i>Disagreed (1, an answer to Q{judge.missed})</span>
   </p>
-  <figcaption>One square per question, using one verdict per question: a question fails if either answer failed.</figcaption>
+  <figcaption>One square per answer. The answers were shuffled, so their order doesn't mean anything.</figcaption>
 </figure>
 
 <style>
-  .dots { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; max-width: 26rem; }
+  .dots { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 4px; }
+  .chart .dots + .key { margin-top: 0.9rem; }
+  @media (max-width: 36rem) { .dots { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
   .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
   .hit { background: var(--brand-primary); }
   .miss { background: var(--brand-accent); }

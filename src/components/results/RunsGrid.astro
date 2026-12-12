@@ -2,7 +2,7 @@
 // Six Runs of the winning Experiment: three to qualify, three to confirm. All passed 30/30.
 const runs = [1, 2, 3, 4, 5, 6].map((n) => ({ n, phase: n <= 3 ? 'Qualify' : 'Confirm' }));
 ---
-<figure class="chart">
+<figure class="chart not-content">
   <div class="runs">
     {runs.map((r) => (
       <div title={`Run ${r.n}: 30/30 sessions passed`}><span>{r.phase}</span><b>30/30</b></div>

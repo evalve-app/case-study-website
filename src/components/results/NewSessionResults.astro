@@ -10,18 +10,18 @@ const bars = [
 const squares = (counts: number[]) => [3, 2, 1, 0].flatMap((p) => Array.from({ length: counts[p]! }, () => p));
 const groups = [
   { name: 'Control', counts: passCounts.control },
-  { name: 'Experiment 5', counts: passCounts.experiment5 },
+  { name: 'Winner (Experiment 5)', counts: passCounts.experiment5 },
 ];
 ---
-<figure class="chart">
-  <div class="hero">
-    <div><b style="color: var(--brand-accent)">41.1%</b><span>Control reliability score</span></div>
-    <div><b style="color: var(--brand-primary)">94.4%</b><span>Experiment 5 reliability score</span></div>
+<figure class="chart not-content">
+  <div class="headline">
+    <div><b style="color: var(--brand-accent)">41.1%</b><span>Control, on new sessions</span></div>
+    <div><b style="color: var(--brand-primary)">94.4%</b><span>Winner (Experiment 5), on new sessions</span></div>
     <div><b>+53.3</b><span>points better</span></div>
   </div>
   <div class="bars">
     {bars.map((b) => (
-      <div class="row">
+      <div class="barrow">
         <span class="lab">{b.name}</span>
         <div class="track"><div class="fill" style={`width: ${b.value}%; background: ${b.color}`} title={`${b.name}: ${b.value}% mean pass²`}></div></div>
         <span class="v">{b.value}%</span>
@@ -31,11 +31,11 @@ const groups = [
   <figcaption>Mean reliability score (pass²) on the 30 new sessions, three tries each. Individual answers passed: 51/90 (56.7%) for the control and 87/90 (96.7%) for Experiment 5.</figcaption>
 </figure>
 
-<figure class="chart">
+<figure class="chart not-content">
   <div class="squares">
     {groups.map((g) => (
       <div>
-        <h5>{g.name}: {g.counts[3]} of 30 passed all 3</h5>
+        <h5>{g.name}: {g.counts[3]} of 30 new sessions passed all 3</h5>
         <div class="dots">
           {squares(g.counts).map((p) => <i class={`lv${p}`} title={`${g.name}: ${p} of 3 tries passed`}></i>)}
         </div>
@@ -52,11 +52,11 @@ const groups = [
 </figure>
 
 <style>
-  .hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
-  .hero div { border-left: 3px solid var(--border-border); padding-left: 0.75rem; }
-  .hero b { display: block; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .hero span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
-  .row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
+  .headline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+  .headline div { border-left: 3px solid var(--border-border); padding-left: 0.75rem; }
+  .headline b { display: block; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .headline span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
+  .barrow { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
   .lab { font-size: var(--sl-text-sm); }
   .track { height: 1.9rem; background: var(--surface-muted); border-radius: var(--radius-sm); }
   .fill { height: 100%; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transform-origin: left; animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -67,8 +67,8 @@ const groups = [
   h5 { margin: 0 0 0.5rem; font-size: var(--sl-text-sm); font-weight: 600; }
   .dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 19rem; }
   @media (max-width: 36rem) {
-    .hero { grid-template-columns: 1fr; }
-    .row { grid-template-columns: 5.25rem minmax(0, 1fr) 3.5rem; }
+    .headline { grid-template-columns: 1fr; }
+    .barrow { grid-template-columns: 5.25rem minmax(0, 1fr) 3.5rem; }
     .squares { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .fill { animation: none; } }
