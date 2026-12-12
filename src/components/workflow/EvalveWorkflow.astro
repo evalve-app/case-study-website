@@ -1,62 +1,71 @@
 ---
-// Evalve's loop-based workflow: you create a Loop, Evalve runs it, and a passing Experiment opens a draft PR.
+// Evalve's loop-based workflow, kept compact so it fits in one view. Your coding agent runs the Loop with Evalve:
+// replay, score, study what failed, propose one change, and back to step 1 until an Experiment passes or a limit
+// runs out. Then you get a report and an optional draft PR from the coding agent.
 import Icon from './Icon.astro';
-import mark from '../../assets/evalve-mark.svg';
+
+const steps = [
+  { title: 'Replay sessions', note: 'first as they are, then with each change' },
+  { title: 'Score them', note: 'over several Runs, against the target' },
+  { title: 'Study what failed', note: 'in the scored replays' },
+  { title: 'Propose one change', note: 'a new system prompt or another model' },
+];
 ---
-<figure class="flow" aria-label="Evalve's loop-based workflow: you create a Loop, Evalve replays sessions, evaluates them and creates the next Experiment by itself, and a passing Experiment opens a draft PR.">
-  <div class="you"><Icon name="user" /><b>Create a Loop</b><small>you pick the agent, sessions and evals</small></div>
+<figure class="flow" aria-label="Evalve's loop-based workflow: you pick the agent, sessions and evals, and your coding agent runs the Loop with Evalve. Then a cycle repeats: 1, replay the sessions, first as they are, then with each change. 2, score them over several Runs against the target. 3, study what failed. 4, propose one change, a new system prompt or another model. The cycle repeats until an Experiment passes or a limit runs out. You get a report, and the coding agent opens a draft PR if you asked for one.">
+  <div class="pill start"><Icon name="user" /><span><b>Start a Loop</b> <small>you pick the agent, sessions and evals, and your coding agent runs the Loop with Evalve</small></span></div>
   <span class="down" aria-hidden="true">↓</span>
 
-  <div class="evalve">
-    <div class="bar"><img src={mark.src} alt="" width="26" height="26" /><span>evalve</span></div>
-    <div class="loop">
-      <p class="head"><b>Loop</b><span>A series of Experiments with replays, each one an attempt to improve your agent.</span></p>
-      <div class="steps">
-        <div class="step"><Icon name="play" /><b>Replay sessions</b></div>
-        <div class="step"><Icon name="checks" /><b>Evaluates</b></div>
-        <div class="step"><Icon name="hammer" /><b>Creates Experiment</b></div>
-      </div>
-      <div class="back"><span class="label"><Icon name="repeat" />Repeats by itself</span></div>
-    </div>
+  <div class="loop">
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="num">{i + 1}</span>
+          <b>{s.title}</b>
+          <small>{s.note}</small>
+        </li>
+      ))}
+    </ol>
+    <div class="back" aria-hidden="true"></div>
+    <p class="again"><Icon name="repeat" />Back to step 1 until an Experiment passes or a limit runs out</p>
   </div>
 
-  <span class="down ok" aria-hidden="true"><i>Passing Experiment?</i>↓</span>
-  <div class="pr"><Icon name="pr" /><b>Opens a draft PR for you</b></div>
+  <span class="down ok" aria-hidden="true"><i>Loop ends</i>↓</span>
+  <div class="pill end"><Icon name="pr" /><span><b>You get a report</b> <small>and a draft PR from the coding agent, if you asked for one</small></span></div>
 </figure>
 
 <style>
-  .flow { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
-  .you, .pr, .step { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.95rem; background: var(--surface-background); border: 1px solid var(--border-border); border-radius: var(--radius-lg); color: var(--brand-primary); }
-  .you { flex-direction: column; gap: 0.15rem; border-color: var(--brand-accent); }
-  .you :global(svg) { color: var(--brand-accent); }
-  b { color: var(--text-foreground); font-size: var(--sl-text-sm); }
-  small { color: var(--text-muted-foreground); font-size: 0.72rem; }
-  .down { font-family: var(--font-mono); color: var(--brand-primary); font-size: 1.2rem; line-height: 1; }
-  .down i { font-style: normal; margin-right: 0.5rem; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .flow > * { margin: 0 !important; }
+  b { color: var(--text-foreground); font-size: var(--sl-text-sm); line-height: 1.3; }
+  small { color: var(--text-muted-foreground); font-size: 0.72rem; line-height: 1.35; }
+
+  .pill { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1.1rem; border-radius: 999px; background: var(--surface-background); border: 1px solid var(--border-border); color: var(--text-muted-foreground); }
+  .pill :global(svg) { flex: none; width: 18px; height: 18px; }
+  .pill small { margin-left: 0.25rem; }
+  .end { border-color: var(--status-success); color: var(--status-success); }
+  .down { font-family: var(--font-mono); color: var(--text-muted-foreground); font-size: 1.1rem; line-height: 1; }
   .down.ok { color: var(--status-success); }
-  .pr { border-color: var(--status-success); color: var(--status-success); }
+  .down i { font-style: normal; margin-right: 0.5rem; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
-  .evalve { width: 100%; border: 2px solid var(--brand-primary); border-radius: var(--radius-xl); overflow: hidden; }
-  .bar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.55rem; background: #2f5bea; color: #fff; font-family: var(--font-mono); font-weight: 500; font-size: 1.1rem; }
-  .loop { padding: 1rem; background: var(--surface-card); }
-  .head { display: grid; gap: 0.15rem; margin: 0 0 1rem; text-align: center; }
-  .head b { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-accent); }
-  .head span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
-  .step { position: relative; justify-content: center; }
-  /* Starlight adds a top margin between sibling blocks; the steps should line up. */
-  .steps > .step { margin: 0 !important; }
-  .steps .step:not(:last-child)::after { content: '→'; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; color: var(--brand-primary); font-size: 1.1rem; }
+  /* One row of four steps, with a track under it that runs from step 4 back to step 1. */
+  .loop { width: 100%; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .steps > li { margin: 0 !important; }
+  .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.7rem 0.6rem 0.75rem; text-align: center; border-radius: 1.25rem; border: 1.5px solid; }
+  .step { border-color: var(--brand-primary); background: color-mix(in srgb, var(--brand-primary) 10%, var(--surface-card)); }
+  .step:not(:last-child)::after { content: '→'; position: absolute; right: -1.2rem; top: 50%; translate: 0 -50%; color: var(--text-muted-foreground); }
+  .num { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-bottom: 0.15rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: #fff; background: var(--brand-primary); }
 
-  /* Return track: from Creates Experiment back round to Replay sessions. */
-  .back { position: relative; height: 2rem; margin: 0 16.6%; border: 2px solid var(--brand-primary); border-top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
-  .back::before { content: '▲'; position: absolute; left: -0.5rem; top: -0.55rem; font-size: 0.7rem; color: var(--brand-primary); }
-  .label { position: absolute; left: 50%; bottom: -0.8rem; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; background: var(--surface-card); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted-foreground); white-space: nowrap; }
-  .label :global(svg) { width: 14px; height: 14px; }
+  .back { position: relative; height: 1.1rem; margin: 0 12.5% !important; border: 2px solid var(--text-muted-foreground); border-top: 0; border-radius: 0 0 1rem 1rem; }
+  .back::before { content: '▲'; position: absolute; left: -0.47rem; top: -0.5rem; font-size: 0.65rem; color: var(--text-muted-foreground); }
+  .again { display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0.4rem 0 0 !important; font-size: 0.75rem; color: var(--text-muted-foreground); }
+  .again :global(svg) { width: 15px; height: 15px; }
 
-  @media (max-width: 40rem) {
-    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
-    .steps .step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.5rem; translate: -50% 0; }
-    .back { margin: 0 1rem; }
+  /* On narrow screens, two steps per row and no track. */
+  @media (max-width: 44rem) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .step::after { display: none; }
+    .back { display: none; }
+    .pill { border-radius: var(--radius-lg); }
   }
 </style>
