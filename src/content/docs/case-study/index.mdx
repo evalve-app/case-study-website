@@ -58,10 +58,10 @@ Here is a recorded StudyBot [session](../glossary/#session) that went wrong:
   </Fragment>
 </ChatSession>
 
-StudyBot got it wrong. It even says each loop gets its own `i`, then forgets that a few lines later.
+StudyBot got it wrong. It even says each iteration of the loop gets its own `i`, then forgets that a few lines later.
 
 :::note[Correct answer]
-It prints `[0, 1, 2]`. Each loop gets its own `i`, so each function remembers its own number.
+It prints `[0, 1, 2]`. Each iteration of the loop gets its own `i`, so each function remembers its own number.
 :::
 
 Our [eval](../glossary/#eval--evaluation) catches this. It's an [LLM-as-Judge](../glossary/#llm-as-judge), another AI that grades StudyBot's answers. To pass, the answer has to give the right values and explain why.
@@ -72,12 +72,12 @@ Then we asked StudyBot the same question again, and this time it passed. Same ag
 
 Normally, improving an agent's behavior means some version of this process:
 
-1. **Baseline:** Replay a set of agent sessions with a different configuration (like a system prompt change). This is an [Experiment](../glossary/#experiment).
-2. **Evaluate:** Evaluate the results and see which conversations passed and which failed.
-3. **Diagnose:** Guess why the agent failed.
-4. **Test:** Replay that set of agent sessions with a different configuration (like a prompt change), to test that guess.
-5. **Try again:** Repeat steps 2 to 4 until your evals validate a configuration.
-6. **Ship:** Implement those changes into your agent.
+1. **Create an Experiment:** Choose the change to test, like a system prompt edit. This is an [Experiment](../glossary/#experiment). The first time round there is no change: that replay is the baseline.
+2. **Replay:** Replay the set of agent sessions with that change.
+3. **Evaluate:** See which sessions passed and which failed.
+4. **Diagnose:** Guess why the agent failed, and decide what to change next.
+
+Repeat these steps until your evals pass. Then implement the winning change in your agent yourself.
 
 <ManualWorkflow />
 
@@ -112,10 +112,6 @@ That makes every attempt even more expensive.
 
 There are other tools that exist to help with parts of this work, such as Laminar Debugger, Promptfoo and Raindrop Simulations. Some of these solutions are open source, but none run the whole loop workflow. [Kitaru](../glossary/#kitaru) comes closest, and Evalve builds on it for its session replay, then takes it a step further by adding the loop that automates this manual process.
 
-:::note[TODO(?)]
-Add a classic Capstone case study comparison table?
-:::
-
 ---
 
 ### How Evalve solves it
@@ -129,12 +125,6 @@ Evalve runs each Experiment several times and uses the average score. That's bec
 Engineers no longer spend their time running each step.
 
 The team gets more shots on net, so the chance of finding a real improvement goes up.
-
-:::note[TODO(?)]
-Replace the text quote below with an image containing the quote?
-
-Attempted an image of the quote, not sure what you envisioned so feel free to remove/change
-:::
 
 <QuoteCard author="Wayne Gretzky">"You miss 100% of the shots you don't take."</QuoteCard>
 
@@ -187,7 +177,7 @@ Once deployed, the admin can manage it with a few commands:
 
 Developers then sign in through an invite link and connect their agents with an API key they create from the dashboard.
 
-And since Evalve is self-hosted, all of that runs in *your* AWS account. Your recorded sessions live on your own server and your secrets stay in your own AWS Secrets Manager.
+Since Evalve is self-hosted, the server, the database and the secrets are in *your* AWS account. The recorded sessions are stored there. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
 
 :::note[Looking for More?]
 Find out what's being deployed at: ([How Evalve Works < Architecture](../case-study/#architecture))
@@ -221,8 +211,6 @@ Evalve is *not* for you if:
 * you can't get an AWS account and someone to run the deployment
 
 Evalve is a good fit if your agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or you could solve it by hand in one round, the costs probably outweigh the benefit.
-
----
 
 ---
 

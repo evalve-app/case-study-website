@@ -36,9 +36,9 @@ const fmt = (s: number) => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, 
   </div>
   <p class="key">
     <span><i class="before"></i>Before (1 vCPU, 4 GiB for every Loop)</span>
-    <span><i class="after"></i>After (sized to the Loop)</span>
+    <span><i class="after"></i>After (the larger size shown)</span>
   </p>
-  <figcaption>Median end-to-end Loop time for StudyBot, three matched comparisons per row. AWS cost is the change per Loop for Fargate and public IPv4, not model spend. These are benchmark results for 13 to 21 sessions, not a promise for every Loop. Cohorts above 21 sessions were not tested.</figcaption>
+  <figcaption>Median end-to-end Loop time for StudyBot, three matched comparisons per row. AWS cost is the change per Loop for Fargate and public IPv4, not model spend. These are benchmark results for 13 to 21 sessions, not a promise for every Loop. The 13- and 20-session rows tested 2 vCPUs. Evalve now gives every cohort of 13 or more sessions 4 vCPUs. Cohorts above 21 sessions were not tested.</figcaption>
 </figure>
 
 <style>

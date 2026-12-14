@@ -10,7 +10,7 @@ const labels = ['C', '1', '2', '3', '4', '5'];
 const charts = agents.map((a) => ({
   name: a.name,
   line: a.scores.flatMap((d, j) => (d == null ? [] : [`${x(j)},${y(d)}`])).join(' '),
-  points: a.scores.map((d, j) => ({ d, j, cx: x(j), cy: y(d ?? 50) })),
+  points: a.scores.map((d, j) => ({ d, j, cx: x(j), cy: y(d ?? 0) })),
 }));
 ---
 <figure class="chart not-content">

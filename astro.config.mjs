@@ -10,7 +10,7 @@ export default defineConfig({
     '/case-study/terms-to-know': '/glossary/',
     '/case-study/what-is-evalve': '/case-study/#how-evalve-solves-it',
     '/case-study/problem-abstract': '/case-study/#the-problem',
-    '/case-study/philosophy': '/case-study/#philosophy',
+    '/case-study/philosophy': '/case-study/#the-4-guiding-principles',
     '/case-study/use-case': '/case-study/#is-evalve-for-you',
     '/case-study/not-for': '/case-study/#is-evalve-for-you',
     '/case-study/architecture': '/case-study/#architecture',
@@ -62,7 +62,7 @@ export default defineConfig({
             {
               label: 'How Evalve works',
               items: [
-                { label: 'Philosophy', link: '/case-study/#philosophy' },
+                { label: 'Philosophy', link: '/case-study/#the-4-guiding-principles' },
                 {
                   label: 'Architecture',
                   items: [
