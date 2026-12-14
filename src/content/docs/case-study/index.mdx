@@ -354,7 +354,7 @@ Evalve sizes the compute for each Loop to fit the cohort. A Loop with one sessio
 
 #### How the LLM-as-Judge Works
 
-Some qualities of an agent's response, like how clear an answer is, can't be checked with a simple rule. For those, an eval can use an [LLM-as-Judge](../glossary/#llm-as-judge): another model reads the response and grades it.
+Some qualities of an agent's response, like how clear an answer is, can't be checked with a simple rule. For those, an eval can use an [LLM-as-Judge](../glossary/#llm-as-judge).
 
 Each grade is another LLM call, so it adds to the cost of every replay. Evalve counts those calls against the Loop's budget like any other. If it doesn't know a judge's model or price, it uses a fixed estimate per grade instead.
 
