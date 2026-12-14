@@ -110,9 +110,10 @@
 /* Starlight's own page title duplicates the wordmark: keep it for screen readers only. */
 :root:has(.landing) .content-panel:has(#_top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
 
-/* Sidebar: narrower than Starlight's 18.75rem default, and can be hidden (see public/sidebar-toggle.js). */
-:root { --sl-sidebar-width: 14rem; }
-.sidebar-toggle, kbd.hotkey.sidebar-hint { display: none; }
+/* Sidebar: narrower than Starlight's 18.75rem default. It can be hidden, and resized by dragging its edge
+   (see public/sidebar-toggle.js, which sets --evalve-sidebar-width). The limits are only here. */
+:root { --sl-sidebar-width: clamp(12rem, var(--evalve-sidebar-width, 14rem), min(28rem, 50vw)); }
+.sidebar-toggle, kbd.hotkey.sidebar-hint, .sidebar-resizer { display: none; }
 /* Shortcut badges: the search box's pill, but smaller and dimmer so they stay in the background. */
 kbd.hotkey {
   display: inline-flex; align-items: center; gap: 0.2em; padding-inline: 0.3rem;
@@ -143,6 +144,23 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
   :root[data-sidebar-collapsed] .sidebar-toggle svg { rotate: 180deg; }
   :root[data-sidebar-collapsed][data-has-sidebar] { --sl-content-inline-start: 0rem; }
   :root[data-sidebar-collapsed] .sidebar-pane { display: none; }
+  /* Drag handle: a strip just outside the sidebar's edge, so it does not cover the sidebar's scrollbar.
+     Under the toggle button, so the button stays clickable. */
+  .sidebar-resizer {
+    display: block; position: fixed; z-index: 19;
+    top: var(--sl-nav-height); bottom: 0; left: var(--sl-sidebar-width);
+    width: 0.5rem; cursor: col-resize; touch-action: none;
+  }
+  .sidebar-resizer::after {
+    content: ''; position: absolute; inset-block: 0; left: -1px; width: 2px;
+    background: var(--brand-primary); opacity: 0; transition: opacity 0.15s;
+  }
+  .sidebar-resizer:hover::after, .sidebar-resizer:focus-visible::after,
+  :root[data-sidebar-resizing] .sidebar-resizer::after { opacity: 1; }
+  .sidebar-resizer:focus-visible { outline: none; }
+  :root[data-sidebar-collapsed] .sidebar-resizer { display: none; }
+  /* While dragging: keep the resize cursor everywhere and do not select text. */
+  :root[data-sidebar-resizing], :root[data-sidebar-resizing] * { cursor: col-resize; user-select: none; }
 }
 
 /* Team cards: round photo (same size as the initials avatar) and the profile links. */
