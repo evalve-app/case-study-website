@@ -260,16 +260,8 @@ We tested it on StudyBot. Our team reviewed 60 real StudyBot [sessions](../gloss
 
 We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
-:::note[What is the reliability score (pass^k)?]
-The reliability score, or pass^k, measures whether an agent gets a session right again and again, not just once. It's the chance that k tries at the same session would all pass.
-
-For StudyBot, we gave each session three tries and used k = 2, so we checked the tries two at a time. Three tries make three pairs: try 1 and 2, try 1 and 3, and try 2 and 3. A pair counts only if both of its tries passed, and the score is the share of pairs that count:
-
-- 3 passes: all 3 pairs count, so the score is 1.
-- 2 passes: 1 of the 3 pairs counts, so the score is ⅓.
-- 1 or 0 passes: no pair counts, so the score is 0.
-
-See [reliability score](../glossary/#reliability-score-passk) in the glossary.
+:::note[What is pass²?]
+It's our [reliability score](../glossary/#reliability-score-passk). Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
 :::
 
 ### Which coding agent drives best?
