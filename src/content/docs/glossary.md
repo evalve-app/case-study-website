@@ -1,6 +1,10 @@
 ---
 title: Glossary
 description: The terms used throughout the Evalve case study.
+prev: false
+next:
+  link: /case-study/
+  label: Case Study
 ---
 
 These are the terms used throughout the case study. Links in the case study point back here.
