@@ -63,7 +63,7 @@ A new deployment has no agents. Register yours from the repository it lives in. 
      --description '<one line about your agent>'
    ```
 
-   Replace `<command-that-runs-your-agent>` with the command that runs your agent, with its Kitaru wrapper, from this folder. Kitaru runs this command again each time it replays a session.
+   Replace `<command-that-runs-your-agent>` with the command that starts your agent from this folder. Kitaru runs this command again each time it replays a session.
 
 4. List your agents.
 
