@@ -339,7 +339,9 @@ The cherry-on-top features that aren't illustrated in the Loop steps, but are ma
 
 #### LLM Price Catalog
 
-Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call's token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
+Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. A Loop's spend counts the model calls your agent makes during each replay, plus the calls an [LLM-as-Judge](../glossary/#llm-as-judge) makes if your eval uses one. It doesn't include the coding agent that drives the Loop.
+
+Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call's token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
 
 The result is a spend number close to the real bill.
 
