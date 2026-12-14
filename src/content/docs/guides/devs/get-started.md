@@ -9,7 +9,7 @@ By the end of this guide you'll be signed in to the Evalve dashboard and have th
 
 Ask your admin for two things:
 
-* The Evalve dashboard address, which looks like `https://dashboard.<hostname>`.
+* The Evalve dashboard address, which looks like `https://dashboard.<kitaru-server-hostname>`.
 * Your invitation link.
 
 If you are also the admin, do [Deploy Evalve](../../admins/deploy-evalve/) and [Sign in and invite your team](../../admins/invite-your-team/) first.
@@ -27,7 +27,7 @@ If you are also the admin, do [Deploy Evalve](../../admins/deploy-evalve/) and [
    A new deployment has no agents, so the page is empty. You'll register yours in the next guide.
 
 :::note[Two dashboards]
-Your admin has two addresses. `https://dashboard.<hostname>` is the Evalve dashboard, where you work: agents, Loops, evaluators and your API keys. `https://<hostname>` is Kitaru's own dashboard, the Bundled dashboard, where admins invite people. You only need the first one.
+Your admin has two addresses. `https://dashboard.<kitaru-server-hostname>` is the Evalve dashboard, where you work: agents, Loops, evaluators and your API keys. `https://<kitaru-server-hostname>` is Kitaru's own dashboard, the Bundled dashboard, where admins invite people. You only need the first one.
 :::
 
 ## Check your tools
@@ -58,11 +58,25 @@ You'll use these in the later guides. Check each one now so a missing tool does 
    docker --version
    ```
 
-5. The Kitaru CLI, `kitaru`, in your agent's environment. It comes with the `kitaru[cli]` package that Kitaru's agent integration uses.
+5. The Kitaru CLI, `kitaru`, with Kitaru's skills and MCP tools. Your coding agent uses them to register your agent and to make cohorts and evaluators. Install them in your agent's repository, at the version of your Kitaru server. Ask your admin for the version.
 
    ```sh
-   kitaru --help
+   curl -fsSL https://kitaru.ai/install | bash -s -- --version <kitaru-version> --server https://<kitaru-server-hostname>
    ```
+
+   `<kitaru-server-hostname>` is the hostname of the Kitaru server that Evalve runs on. It is your Evalve dashboard address without `https://dashboard.`. For example, if your dashboard is at `https://dashboard.203-0-113-10.sslip.io`, use `203-0-113-10.sslip.io`. The installer adds `kitaru[cli,mcp,worker]` to your agent's project with `uv add`, then runs `kitaru setup`. That installs Kitaru's skills and adds a `kitaru` entry to `.mcp.json` for Claude Code. Run it again to upgrade. The [Kitaru installation guide](https://docs.zenml.io/kitaru/getting-started/installation) lists every option.
+
+   Check the install:
+
+   ```sh
+   kitaru doctor
+   ```
+
+   It checks the CLI and the skills. Its server connection and sign-in checks fail until you sign in, in [Connect your agent](../connect-your-agent/).
+
+   :::caution[To confirm]
+   How a dev finds the Kitaru server version before installing. `kitaru status` reports compatibility, but only after the CLI is installed and signed in.
+   :::
 
 6. A coding agent. The Evalve MCP's setup command writes a Claude Code configuration, so these guides use Claude Code.
 
@@ -77,7 +91,7 @@ You can sign in at the Evalve dashboard address and open **Agents**, and each to
 ## If something goes wrong
 
 * **Your invitation link expired, or the dashboard does not load.** Contact your admin with the address you tried. Leave passwords and invitation links out of the message.
-* **You cannot sign in.** Check that you are using `https://dashboard.<hostname>` and the password you set from the invitation link.
+* **You cannot sign in.** Check that you are using `https://dashboard.<kitaru-server-hostname>` and the password you set from the invitation link.
 
 ## Next
 

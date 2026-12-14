@@ -10,7 +10,7 @@ The Evalve MCP runs on your computer. Your coding agent starts it, and it talks 
 ## Before you start
 
 * An API key from [Connect your agent](../connect-your-agent/).
-* The Evalve server address, `https://<hostname>`.
+* The Evalve server address, `https://<kitaru-server-hostname>`.
 * Python 3.11.4 or newer and uv. See [Get started](../get-started/#check-your-tools).
 * Claude Code installed.
 
@@ -21,7 +21,7 @@ Run every command in this guide in the folder that holds your agent's `pyproject
 1. Read the version of your Evalve backend. This route needs no sign-in.
 
    ```sh
-   curl https://<hostname>/evalve/health
+   curl https://<kitaru-server-hostname>/evalve/health
    ```
 
    You'll see a reply with `version` and `image`, and `"database": "ok"` when the backend can reach its database. Note the `version`.
@@ -41,7 +41,7 @@ Run every command in this guide in the folder that holds your agent's `pyproject
 3. Write the Claude Code configuration.
 
    ```sh
-   uv run evalve-mcp setup --server https://<hostname>/evalve
+   uv run evalve-mcp setup --server https://<kitaru-server-hostname>/evalve
    ```
 
    This adds an `evalve` entry to `.mcp.json` in the current folder. It creates the file if it is missing and changes only the `evalve` entry. If the file is not valid JSON, the command stops and changes nothing. The entry holds no key, so it is safe to commit.

@@ -89,9 +89,9 @@ Some releases replace the EC2 server once. You'll see a short outage, and the ad
 
    Review the cost again before you confirm.
 
-A restore starts at a new `sslip.io` address with a new Elastic IP, and the dashboard is at `dashboard.<new-hostname>`. It reuses the saved Kitaru credentials, so the logins and API keys from before the restore still sign in. Tell devs the new address so they update `KITARU_API_URL`.
+A restore starts at a new `sslip.io` address with a new Elastic IP, and the dashboard is at `dashboard.<new-kitaru-server-hostname>`. It reuses the saved Kitaru credentials, so the logins and API keys from before the restore still sign in. Tell devs the new address so they update `KITARU_API_URL`.
 
-If you use your own domain, point the `A` records of `<hostname>` and `dashboard.<hostname>` at the new Elastic IP, then switch back with `evalve up --domain <hostname>` (see [Use your own domain](#use-your-own-domain)).
+If you use your own domain, point the `A` records of `<kitaru-server-hostname>` and `dashboard.<kitaru-server-hostname>` at the new Elastic IP, then switch back with `evalve up --domain <kitaru-server-hostname>` (see [Use your own domain](#use-your-own-domain)).
 
 If `down` or a restore is interrupted, run the same command again with the same options. Evalve blocks other lifecycle commands until it finishes.
 
@@ -115,19 +115,19 @@ By default Evalve uses an `sslip.io` address. To switch to a name you own, you n
 
 1. Find the deployment's Elastic IP. The default hostname spells the IP address with dashes, so `203-0-113-10.sslip.io` is `203.0.113.10`.
 
-2. Point the `A` records for `<hostname>` and `dashboard.<hostname>` at that IP address, and wait for DNS to resolve.
+2. Point the `A` records for `<kitaru-server-hostname>` and `dashboard.<kitaru-server-hostname>` at that IP address, and wait for DNS to resolve.
 
 3. Switch the deployment to your name.
 
    ```sh
-   evalve up --domain <hostname>
+   evalve up --domain <kitaru-server-hostname>
    ```
 
 `up` checks both names before it changes AWS. Changing the hostname replaces the EC2 server, so expect a short outage. The Elastic IP and the database stay. Tell devs the new address.
 
 ## Check that it worked
 
-* After `evalve start`, `https://dashboard.<hostname>` loads the sign-in page.
+* After `evalve start`, `https://dashboard.<kitaru-server-hostname>` loads the sign-in page.
 * After `evalve down`, the command printed a snapshot ID and a restore command.
 * After a restore, `evalve up` printed new addresses and the dashboard loads.
 

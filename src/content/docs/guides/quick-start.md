@@ -14,9 +14,14 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 
 ## Before you start
 
-* An AWS account you can create servers and databases in. Evalve costs about $36 a month to keep running at the sizes below, going by a November 10, 2026 estimate. See [what Evalve costs](../admins/before-you-install/#what-evalve-costs).
+* An AWS account you can create servers and databases in. If you're interested in costs see [what Evalve costs](../admins/before-you-install/#what-evalve-costs).
 * Python 3.11.4 or newer, Git, uv, the AWS CLI v2 (2.32.0 or newer) and Terraform 1.11 or newer. [Before you install](../admins/before-you-install/) shows how to install and check each one.
-* An agent whose code is in a Git repository. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, records its sessions through an adapter that you add to your code. Part 2 shows where. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers each framework.
+* For devs, the Kitaru CLI, `kitaru`, with Kitaru's skills and MCP tools, installed in your agent's repository at the version of the Kitaru server. [Get started](../devs/get-started/#check-your-tools) shows how to install and check it.
+
+:::note[TODO(?)]
+Should we include the below bullet for Kitaru recording? Or, is this something that we abstract out and assume the user can set this up if they wish. The assumption is that a user will likely import their traces, right?
+:::
+* An agent whose code is in a Git repository. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, records its sessions through an adapter that you add to your code. If you want to record sessions through Kitaru you'll need to have this set up first, otherwise you can import existing traces. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers how to set up this recordingeach framework.
 
 ## Part 1: Set up Evalve (admins)
 
@@ -53,66 +58,69 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 
    `--server-type` is the size of the EC2 server and `--database-class` is the size of the RDS (Relational Database Service) database. Both are required the first time. These sizes are examples.
 
+   :::note[TODO(?)]
+   Should we keep the caution not below or should be abstract this out and let the user troubleshoot this?
+   :::
+
    :::caution[Free plan accounts]
    AWS rejected the default seven-day database backup retention on a Free plan pilot account. If yours does too, add `--backup-retention-days 1` and run the command again.
    :::
 
 5. Enter your monthly cost estimate when `up` asks for it. The prompt is `Reviewed monthly AWS estimate in USD before credits:`.
 
-   For these sizes in `us-east-1`, the estimate was `36.27` on November 10, 2026. Check current rates with the [AWS Pricing Calculator](https://calculator.aws/).
+  :::note[TODO(?)]
+  Keep this cost estimate and/or the AWS Pricing Calucator link below?
+  :::
+   For these sizes, the estimate was $36.27 (on November 10, 2026). Check current rates with the [AWS Pricing Calculator](https://calculator.aws/).
 
-6. Read the account, region, resources and estimate that `up` prints. When you are happy, answer `y` to `Apply Evalve in account <account-id>?` and press Enter.
+6. Read the account, region, resources and estimate that `up` prints. Once confirmed, answer with `y` to apply Evalve to your AWS account.
 
 7. Wait for `up` to print two addresses. Copy both.
 
-   * `https://<hostname>` is the Bundled dashboard, Kitaru's own dashboard. Admins use it to invite people.
-   * `https://dashboard.<hostname>` is the Evalve dashboard, where devs work.
+   * `https://<kitaru-server-hostname>` is the Bundled dashboard, Kitaru's own dashboard. Admins use it to invite people.
+   * `https://dashboard.<kitaru-server-hostname>` is the Evalve dashboard, where devs work.
 
-8. Print the first login.
+8. Print the default login.
 
    ```sh
    evalve credentials
    ```
 
-   Add the same `--profile` and `--region` you used for `evalve up`. You'll see the `default` username and a bootstrap password. Open `https://<hostname>` and sign in with them.
+   You'll see the `default` username and a bootstrap password. Open `https://<kitaru-server-hostname>` and sign in with them.
 
 9. Invite a teammate in the Bundled dashboard.
 
-   * Open **Settings**, then **Members**.
+   * Navigate to **Settings > Members**.
    * Select **Create User** and enter a username.
    * Select **Invite User** and copy the invitation link.
 
    Send the teammate that link and the Evalve dashboard address.
 
-:::caution[To confirm]
-Whether a one-person team should keep using the `default` bootstrap login or create its own user first.
-:::
-
 ## Part 2: Connect your agent (devs)
 
 1. Open your invitation link and set your password.
 
-2. Sign in at the Evalve dashboard address from your admin, `https://dashboard.<hostname>`.
+2. Sign in at the Evalve dashboard address from your admin, `https://dashboard.<kitaru-server-hostname>`.
 
 3. Open **Settings**. Under **API keys**, enter a name in **Name of the new key** and select **Create key**.
 
 4. Select **Copy key**.
 
-   The dashboard shows the key once, so copy it before you leave the page.
+   The dashboard shows the key once, so copy it (ideally to somewhere private and secure) before you leave the page.
 
 5. In the terminal where you work on your agent, set the Evalve server address and your key.
 
    ```sh
-   export KITARU_API_URL=https://<hostname>
+   export KITARU_API_URL=https://<kitaru-server-hostname>
    export KITARU_API_KEY=<your-api-key>
    ```
 
-   `<hostname>` is the Evalve dashboard address without `dashboard.`.
+   `<kitaru-server-hostname>` is the Evalve dashboard address without `dashboard.`.
 
 6. Register your agent in Kitaru. Run these in your agent's folder, where the `kitaru` command is installed.
 
    ```sh
-   kitaru login https://<hostname>
+   kitaru login https://<kitaru-server-hostname>
    kitaru agent register <agent-name> \
      --command '<command-that-runs-your-agent>' \
      --working-dir "$PWD" \

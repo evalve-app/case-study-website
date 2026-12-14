@@ -10,7 +10,7 @@ A [Loop](../../../glossary/#loop) replays your recorded sessions against your ag
 ## Before you start
 
 * Your agent is registered in Kitaru, which [Connect your agent](../connect-your-agent/) covers. A build that pushes checks that the agent exists before it builds anything.
-* Your API key and the Evalve server address, `https://<hostname>`.
+* Your API key and the Evalve server address, `https://<kitaru-server-hostname>`.
 * Python 3.11.4 or newer, Git, uv, and Docker with its daemon running, or Podman. The build needs no AWS profile, AWS CLI or Terraform.
 * The agent repository, with every change committed. The image holds the current commit, so commit first.
 
@@ -68,7 +68,7 @@ Do this first to catch Dockerfile problems before anything leaves your computer.
 1. Set the server address.
 
    ```sh
-   export KITARU_API_URL=https://<hostname>
+   export KITARU_API_URL=https://<kitaru-server-hostname>
    ```
 
 2. Build and check the image.
@@ -94,7 +94,7 @@ Do this first to catch Dockerfile problems before anything leaves your computer.
 2. Set the server address and your key.
 
    ```sh
-   export KITARU_API_URL=https://<hostname>
+   export KITARU_API_URL=https://<kitaru-server-hostname>
    export KITARU_API_KEY=<your-api-key>
    ```
 
