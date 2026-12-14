@@ -7,7 +7,7 @@ By the end of this guide you'll be signed in to your new deployment and each dev
 
 ## Before you start
 
-* A finished deployment from [Deploy Evalve](../deploy-evalve/), with both addresses: `https://<hostname>` and `https://dashboard.<hostname>`.
+* A finished deployment from [Deploy Evalve](../deploy-evalve/), with both addresses: `https://<kitaru-server-hostname>` and `https://dashboard.<kitaru-server-hostname>`.
 * The same AWS profile and region you deployed with.
 
 ## Sign in
@@ -20,7 +20,7 @@ By the end of this guide you'll be signed in to your new deployment and each dev
 
    Add `--profile <your-aws-profile>` or `--region <aws-region>` if you used them for `evalve up`. You'll see the `default` username and a bootstrap password.
 
-2. Open `https://<hostname>` in your browser and sign in with those details. If you changed the password in Kitaru, use your current password instead.
+2. Open `https://<kitaru-server-hostname>` in your browser and sign in with those details. If you changed the password in Kitaru, use your current password instead.
 
    This is the Bundled dashboard, Kitaru's own dashboard. It is the only dashboard where you can invite members.
 
@@ -38,11 +38,11 @@ Repeat these steps for each person.
 
 5. Copy the invitation link.
 
-6. Send the dev the link and the Evalve dashboard address, `https://dashboard.<hostname>`. Include a link to the [Get started](../../devs/get-started/) guide. Send them directly, and keep invitation links and passwords out of shared logs and chats.
+6. Send the dev the link and the Evalve dashboard address, `https://dashboard.<kitaru-server-hostname>`. Include a link to the [Get started](../../devs/get-started/) guide. Send them directly, and keep invitation links and passwords out of shared logs and chats.
 
 ## Check that it worked
 
-Ask the dev to open the invitation link, set a password and sign in at `https://dashboard.<hostname>`. When they can, they have an account.
+Ask the dev to open the invitation link, set a password and sign in at `https://dashboard.<kitaru-server-hostname>`. When they can, they have an account.
 
 :::note[A new deployment is empty]
 Evalve does not create a demo agent. The **Agents** page stays empty until a dev registers an agent in Kitaru.
@@ -59,7 +59,7 @@ Whether a one-person team should create its own user instead of using the `defau
   :::caution[To confirm]
   How to send a new invitation link to a user that already exists.
   :::
-* **The dev cannot sign in at the Evalve dashboard.** Check that you sent `https://dashboard.<hostname>` and not `https://<hostname>`.
+* **The dev cannot sign in at the Evalve dashboard.** Check that you sent `https://dashboard.<kitaru-server-hostname>` and not `https://<kitaru-server-hostname>`.
 * **You lost the bootstrap password.** Run `evalve credentials` again with the same profile and region. If the password was changed in Kitaru since, that command does not show the new one. Sign in with the changed password, or ask whoever changed it.
 
 ## Next

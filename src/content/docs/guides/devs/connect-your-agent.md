@@ -10,7 +10,7 @@ By the end of this guide you'll have your agent registered in Kitaru and its fir
 * You are signed in to the Evalve dashboard. See [Get started](../get-started/).
 * Your agent's code is in a Git repository. [Kitaru](../../../glossary/#kitaru), the replay engine Evalve is built on, records your agent's sessions through an adapter that you add to your code. [Record your agent's sessions](#record-your-agents-sessions) below explains how, and links to the [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production).
 * The Kitaru CLI, `kitaru`, in your agent's environment.
-* The Evalve server address. It is the dashboard address without `dashboard.`, so `https://<hostname>`.
+* The Evalve server address. It is the dashboard address without `dashboard.`, so `https://<kitaru-server-hostname>`.
 
 ## Create an API key
 
@@ -31,11 +31,11 @@ An API key lets your agent and your coding agent sign in to the Evalve server as
 In the environment where your agent runs, and in the terminal where you run the `kitaru` commands below, set these two values.
 
 ```sh
-export KITARU_API_URL=https://<hostname>
+export KITARU_API_URL=https://<kitaru-server-hostname>
 export KITARU_API_KEY=<your-api-key>
 ```
 
-Replace `<hostname>` with your Evalve hostname and `<your-api-key>` with the key you copied.
+Replace `<kitaru-server-hostname>` with your Kitaru server's hostname, the Evalve dashboard address without `https://dashboard.`, and `<your-api-key>` with the key you copied.
 
 ## Register your agent in Kitaru
 
@@ -48,7 +48,7 @@ A new deployment has no agents. Register yours from the repository it lives in. 
 2. Sign in to the server.
 
    ```sh
-   kitaru login https://<hostname>
+   kitaru login https://<kitaru-server-hostname>
    ```
 
    A `kitaru login` expires. For long-running use, rely on the `KITARU_API_URL` and `KITARU_API_KEY` values you set above.
