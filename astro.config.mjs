@@ -45,6 +45,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],
       sidebar: [
+        { label: 'Glossary', slug: 'glossary' },
         // One page, with a sidebar link to each section. public/sidebar-sections.js highlights the one on screen.
         {
           label: 'Case Study',
@@ -95,7 +96,6 @@ export default defineConfig({
             },
           ],
         },
-        { label: 'Glossary', slug: 'glossary' },
         {
           label: 'Guides',
           items: [
