@@ -9,6 +9,7 @@ import ExperimentScores from '../../../components/results/ExperimentScores.astro
 import RunsGrid from '../../../components/results/RunsGrid.astro';
 import NewSessionResults from '../../../components/results/NewSessionResults.astro';
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
+import ComputeSizing from '../../../components/results/ComputeSizing.astro';
 import { Image } from 'astro:assets';
 import ChatSession from '../../../components/ChatSession.astro';
 import QuoteCard from '../../../components/QuoteCard.astro';
@@ -349,9 +350,7 @@ The result is a spend number close to the real bill.
 
 Evalve sizes the compute for each Loop to fit the cohort. A Loop with one session doesn't need the same machine as a Loop with 50. When a Loop starts, Evalve picks the CPU and memory for its task based on the size of the cohort. Small cohorts get a small task, and bigger ones get a bigger task that replays more sessions in parallel. This way, large Loops finish faster without overpaying on small ones.
 
-:::note[TODO]
-Add the task sizing numbers here (e.g. how much faster Loops finish at 3, 7 and 20 sessions), and an image of the loop optimization chart.
-:::
+<ComputeSizing />
 
 #### How the LLM-as-Judge Works
 
