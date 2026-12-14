@@ -1,0 +1,89 @@
+---
+// "Future work" drawn as a little treasure map: a road winds from "You are here"
+// past one map pin per idea, and ends at an X.
+const stops = [
+  { icon: '🔔', title: 'Loop alerts', text: 'Get Loop alerts in Slack and Discord.' },
+  { icon: '🖥️', title: 'Start Loops from the dashboard', text: 'A driving agent that lives on AWS, so you can start a Loop from the dashboard instead of your own coding agent.' },
+  { icon: '📦', title: 'Task sizing for larger cohorts', text: 'Extend Dynamic Compute past the 21 sessions we tested.' },
+  { icon: '🔀', title: 'GitHub app integration', text: 'Let Evalve open draft PRs itself. Today, your coding agent opens them with the GitHub CLI, so you have to be logged in.' },
+  { icon: '🎬', title: 'Evalve SDK', text: 'Record and replay sessions with our own SDK, replacing the Kitaru SDK.' },
+];
+// The road is one smooth wave: it crosses the middle at each pin and swings out halfway
+// between pins. Each row draws its own piece, and the pieces meet with matching slopes.
+const A = 18; // how far the road swings out from the middle
+const swing = (i: number) => (i % 2 ? -A : A); // side of the gap above stop i
+const wave = (i: number) => {
+  const s = swing(i);
+  return `M${32 + s} 0 C ${32 + s} 36, ${32 - s} 64, ${32 - s} 100`;
+};
+const startRoad = `M32 50 C 32 70, ${32 + A} 80, ${32 + A} 100`;
+const endRoad = `M${32 + swing(stops.length)} 0 C ${32 + swing(stops.length)} 20, 32 25, 32 45`;
+---
+<figure class="chart not-content roadmap">
+  <ol class="trail">
+    <li class="stop start">
+      <div class="path"><svg viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d={startRoad} /><path class="surface" d={startRoad} /><path class="lane" d={startRoad} /></svg></div>
+      <span class="pin here" aria-hidden="true"><span>📍</span></span>
+      <div class="card"><b>You are here</b><span>Evalve today: Loops, Experiments and draft PRs.</span></div>
+    </li>
+    {stops.map((s, i) => (
+      <li class={`stop ${i % 2 ? 'left' : 'right'}`}>
+        <div class="path"><svg viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d={wave(i)} /><path class="surface" d={wave(i)} /><path class="lane" d={wave(i)} /></svg></div>
+        <span class="pin" aria-hidden="true"><span>{i + 1}</span></span>
+        <div class="card"><b><span class="icon" aria-hidden="true">{s.icon}</span>{s.title}</b><span>{s.text}</span></div>
+      </li>
+    ))}
+    <li class="stop end" aria-hidden="true">
+      <div class="path"><svg viewBox="0 0 64 100" preserveAspectRatio="none"><path class="edge" d={endRoad} /><path class="surface" d={endRoad} /><path class="lane" d={endRoad} /></svg></div>
+      <span class="x">✕</span>
+    </li>
+  </ol>
+  <figcaption>Ideas for where Evalve goes next.</figcaption>
+</figure>
+
+<style>
+  .roadmap {
+    background-color: var(--surface-card);
+    background-image: radial-gradient(var(--tint-primary-30) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  .trail { list-style: none; margin: 0; padding: 0.5rem 0 0; }
+  .stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr); align-items: center; min-height: 7rem; margin: 0; }
+  .path { position: absolute; top: 0; bottom: 0; left: 50%; width: 4.5rem; transform: translateX(-50%); }
+  .path svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  /* The trail is a little road: a dark edge, a gray surface and a dashed yellow center line. */
+  .path path { fill: none; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
+  .path .edge { stroke: color-mix(in srgb, var(--text-muted-foreground) 70%, var(--surface-card)); stroke-width: 20; }
+  .path .surface { stroke: color-mix(in srgb, var(--text-muted-foreground) 40%, var(--surface-card)); stroke-width: 16; }
+  .path .lane { stroke: var(--status-warning); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: butt; }
+
+  /* Map pins: a teardrop with the number inside. */
+  .pin { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; background: var(--brand-primary); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 4px var(--surface-card), var(--shadow-sm); }
+  .pin > span { transform: rotate(45deg); color: var(--surface-card); font-weight: 800; font-size: var(--sl-text-sm); line-height: 1; }
+  .pin.here { background: var(--brand-accent); }
+  .pin.here > span { font-size: 1rem; }
+
+  .card { grid-row: 1; background: var(--surface-card); border: 2px solid var(--tint-primary-30); border-radius: var(--radius-xl); padding: 0.7rem 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease; }
+  .card b { font-size: var(--sl-text-base); display: inline-flex; align-items: center; gap: 0.4rem; }
+  .card > span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
+  .icon { font-size: 1.15em; }
+  .start .card { grid-column: 1; text-align: right; transform: rotate(-1.5deg); border-color: var(--brand-accent); }
+  .start .card b { justify-content: flex-end; }
+  .left .card { grid-column: 1; transform: rotate(-1.2deg); }
+  .right .card { grid-column: 3; transform: rotate(1.2deg); }
+  .card:hover { transform: rotate(0) translateY(-2px); }
+
+  .end { min-height: 4rem; }
+  .x { grid-column: 2; grid-row: 1; justify-self: center; align-self: end; position: relative; z-index: 1; color: var(--brand-accent); font-size: 2.2rem; font-weight: 900; line-height: 1; }
+
+  @media (max-width: 40rem) {
+    .path .edge { stroke-width: 16; }
+    .path .surface { stroke-width: 12; }
+    .stop { grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0 0.6rem; padding: 0.45rem 0; }
+    .path { left: 1.625rem; width: 3.25rem; }
+    .pin, .x { grid-column: 1; }
+    .start .card, .left .card, .right .card { grid-column: 2; text-align: left; transform: none; }
+    .start .card b { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
