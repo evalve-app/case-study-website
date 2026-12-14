@@ -9,6 +9,10 @@ export const agents = [
   { name: 'Luna 5.6', scores: [44.4, 44.4, 87.8, 85.6, 90.0], best: 4 },
 ] as { name: string; scores: (number | null)[]; best: number }[];
 
+// The six Runs of the winning Experiment on the Loop sessions: how many sessions passed in each.
+// Runs 1 to 3 qualify, Runs 4 to 6 confirm.
+export const winnerRuns = { sessions: 30, passed: [30, 30, 30, 30, 30, 30] };
+
 // How many of the 30 new sessions passed 0, 1, 2 and 3 of their three tries.
 export const passCounts = {
   control: [5, 10, 4, 11],

@@ -2,9 +2,23 @@
 // Held-out test: headline numbers, a bar per agent, and one square per new session.
 import { passCounts } from '../../data/results';
 
+const tries = 3;
+const sessions = passCounts.control.reduce((sum, n) => sum + n, 0);
+const answers = sessions * tries;
+// Mean pass², in percent: a session scores 1 with three passes, ⅓ with two and 0 otherwise.
+const score = (counts: number[]) => ((counts[3]! + counts[2]! / 3) / sessions) * 100;
+// Answers that passed: each session adds as many as its passes.
+const passed = (counts: number[]) => counts.reduce((sum, n, passes) => sum + n * passes, 0);
+const pct = (n: number) => n.toFixed(1);
+
+const control = score(passCounts.control);
+const winner = score(passCounts.experiment5);
+const controlPassed = passed(passCounts.control);
+const winnerPassed = passed(passCounts.experiment5);
+
 const bars = [
-  { name: 'Control', value: 41.1, color: 'var(--brand-accent)' },
-  { name: 'Experiment 5', value: 94.4, color: 'var(--brand-primary)' },
+  { name: 'Control', value: pct(control), color: 'var(--brand-accent)' },
+  { name: 'Experiment 5', value: pct(winner), color: 'var(--brand-primary)' },
 ];
 // Squares for 3, 2, 1 then 0 passes, so the full-pass sessions come first.
 const squares = (counts: number[]) => [3, 2, 1, 0].flatMap((p) => Array.from({ length: counts[p]! }, () => p));
@@ -15,9 +29,9 @@ const groups = [
 ---
 <figure class="chart not-content">
   <div class="headline">
-    <div><b style="color: var(--brand-accent)">41.1%</b><span>Control, on new sessions</span></div>
-    <div><b style="color: var(--brand-primary)">94.4%</b><span>Winner (Experiment 5), on new sessions</span></div>
-    <div><b>+53.3</b><span>points better</span></div>
+    <div><b style="color: var(--brand-accent)">{pct(control)}%</b><span>Control, on new sessions</span></div>
+    <div><b style="color: var(--brand-primary)">{pct(winner)}%</b><span>Winner (Experiment 5), on new sessions</span></div>
+    <div><b>+{pct(winner - control)}</b><span>points better</span></div>
   </div>
   <div class="bars">
     {bars.map((b) => (
@@ -28,14 +42,14 @@ const groups = [
       </div>
     ))}
   </div>
-  <figcaption>Mean reliability score (pass²) on the 30 new sessions, three tries each. Individual answers passed: 51/90 (56.7%) for the control and 87/90 (96.7%) for Experiment 5.</figcaption>
+  <figcaption>Mean reliability score (pass²) on the {sessions} new sessions, three tries each. Individual answers passed: {controlPassed}/{answers} ({pct((controlPassed / answers) * 100)}%) for the control and {winnerPassed}/{answers} ({pct((winnerPassed / answers) * 100)}%) for Experiment 5.</figcaption>
 </figure>
 
 <figure class="chart not-content">
   <div class="squares">
     {groups.map((g) => (
       <div>
-        <h5>{g.name}: {g.counts[3]} of 30 new sessions passed all 3</h5>
+        <h5>{g.name}: {g.counts[3]} of {sessions} new sessions passed all 3</h5>
         <div class="dots">
           {squares(g.counts).map((p) => <i class={`lv${p}`} title={`${g.name}: ${p} of 3 tries passed`}></i>)}
         </div>

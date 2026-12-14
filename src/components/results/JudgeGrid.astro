@@ -3,8 +3,8 @@
 import { judge } from '../../data/results';
 
 const answers = Array.from({ length: judge.answers }, (_, i) => i);
-// The answers were graded shuffled, so the one disagreement just sits in the middle of the grid.
-const missAt = Math.floor(judge.answers / 2) + 3;
+// The answers were graded shuffled, so a square's place means nothing. The one disagreement goes last.
+const missAt = judge.answers - 1;
 ---
 <figure class="chart not-content">
   <div class="dots">
@@ -19,7 +19,7 @@ const missAt = Math.floor(judge.answers / 2) + 3;
     <span><i class="hit"></i>Judge agreed with us ({judge.agreed})</span>
     <span><i class="miss"></i>Disagreed (1, an answer to Q{judge.missed})</span>
   </p>
-  <figcaption>One square per answer. The answers were shuffled, so their order doesn't mean anything.</figcaption>
+  <figcaption>One square per answer, with the one disagreement last.</figcaption>
 </figure>
 
 <style>
