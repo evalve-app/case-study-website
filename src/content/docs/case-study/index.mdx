@@ -14,7 +14,6 @@ import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import Decision from '../../../components/Decision.astro';
 import DetailList from '../../../components/DetailList.astro';
 import AgentCompare from '../../../components/results/AgentCompare.astro';
-import ExperimentScores from '../../../components/results/ExperimentScores.astro';
 import RunsGrid from '../../../components/results/RunsGrid.astro';
 import NewSessionResults from '../../../components/results/NewSessionResults.astro';
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
@@ -411,35 +410,25 @@ Your agent has to reach its model provider over the internet. Doing that from a 
 
 ## Proving it Works
 
-*"Okay, but does Evalve actually find a better agent?"*
-
-We tested it on StudyBot. Our team reviewed 60 real StudyBot [sessions](../glossary/#session) on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
+We tested it on StudyBot. Our team reviewed 60 real StudyBot sessions on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
 
 We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
 :::note[What is pass²?]
-It's our [reliability score](../glossary/#reliability-score-passk). Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
+It's our reliability score. Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
 :::
 
 ### Which coding agent drives best?
 
-A [Loop](../glossary/#loop) needs a coding agent to suggest each change. We ran the same Loop four times with four different coding agents. Same 30 Loop sessions, same judge, same $5 budget and the same 99% target.
+A Loop needs a coding agent to suggest each change. We tested five coding agents on the same 30 Loop sessions with the same judge and 99% target.
 
 <AgentCompare />
 
-Opus finished highest, at 100% with Experiment 5. That's the winner we confirm and then test on new sessions below. Astra made the biggest jump (+63.3 points), but it started lower.
-
-#### Score after each Experiment
-
-<ExperimentScores />
-
-:::note[Why are some Experiments blank?]
-Sol and Astra's fourth Experiments tried to use tools (`search_lessons`, `get_code_example`) that StudyBot never called in the original sessions. Replay can only hand back tool results that were recorded, so those replays stopped before StudyBot could answer.
-:::
+Opus and Neon both reached 100%. Luna finished next at 96.7%, followed by Astra at 94.4% and Sol at 93.3%. We confirmed Opus’s Experiment 5 and tested it on new sessions below.
 
 ### Confirming the winner
 
-One great score could still be luck. So before calling Experiment 5 a winner, it had to pass again, and again: three [Runs](../glossary/#run) to qualify, then three more to confirm.
+One great score could still be luck. Experiment 5 had to qualify across three Runs, then confirm the result across three more. Each Run replayed all 30 Loop sessions.
 
 <RunsGrid />
 
@@ -447,33 +436,33 @@ On the Loop sessions, that's 62.2 points above the control's 37.8%.
 
 ### Testing on new sessions
 
-100% is a great score, but the Loop sessions are the ones Experiment 5 was built around. The real test is how it does on sessions it has never seen.
+Experiment 5 was Opus’s fifth attempt to improve StudyBot. It produced the winning version, which scored 100% on the sessions the Loop used to find it. We then tested that version on the sessions held out from the Loop.
 
 :::note[Why keep half the sessions aside?]
 If you only test on the sessions the Loop worked on, a change can look great just because it targeted those exact cases. The new sessions check that the fix works across a broad range of sessions, not just the ones the Loop worked on.
 :::
 
-We replayed the 30 new sessions with StudyBot as it was (the [control](../glossary/#control)) and with Evalve's winner, Experiment 5. Each one got three tries per session.
+We replayed the 30 new sessions with the original StudyBot and the version with Opus’s changes. Each version got three tries per session.
 
 <NewSessionResults />
 
-Why 94.4% and not 96.7%? On the new sessions, Experiment 5 passed 87 of its 90 answers (28, 30 and 29 per Run). The reliability score is stricter: it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
+On the new sessions, the winning version passed 87 of its 90 answers (96.7%), with 28, 30 and 29 passes across the three Runs. Its reliability score was 94.4% because it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
 
-Nobody on our team wrote Experiment 5. The Opus Loop worked its way there on its own, over five Experiments, for $4.64.
+Nobody on our team wrote the winning changes. Opus proposed them over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
 
-Each Experiment changes one thing and builds on the best one so far. By Experiment 5, those steps added up to two differences from the original StudyBot. It runs on the stronger `gpt-5.4` instead of `gpt-4o-mini`. And it has extended StudyBot's trace-first instructions, so StudyBot walks through the code before it answers, even on simple yes-or-no questions.
+Each Experiment tests one change. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
 
 Together, those changes more than doubled StudyBot's reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
 
-The control was a coin flip on a lot of sessions. Experiment 5 passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
+Original StudyBot was a coin flip on a lot of sessions. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
 
 ### Can we trust the judge?
 
-Every score in this case study comes from an automated [LLM-as-Judge](../glossary/#llm-as-judge): another LLM that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against human grading by our team.
+Every score in this case study comes from an automated LLM-as-judge that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against human grading by our team.
 
 #### How we checked
 
-1. The [control](../glossary/#control) agent and Experiment 5 each answered the original 60 questions again.
+1. The original StudyBot and the winning version each answered the original 60 questions again.
 2. We shuffled the 120 answers and hid which agent wrote each one, so no one could favor either agent.
 3. The team graded all 120 answers by hand.
 4. Each question got one verdict. A question fails if either of its two answers failed.
@@ -496,7 +485,7 @@ The cherry-on-top features that aren't illustrated in the Loop steps, but are ma
 
 #### LLM Price Catalog
 
-Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. A Loop's spend counts the model calls your agent makes during each replay, plus the calls an [LLM-as-Judge](../glossary/#llm-as-judge) makes if your eval uses one. It doesn't include the coding agent that drives the Loop.
+Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. A Loop's spend counts the model calls your agent makes during each replay, plus the calls an LLM-as-judge makes if your eval uses one. It doesn't include the coding agent that drives the Loop.
 
 Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call's token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
 
@@ -504,15 +493,9 @@ The result is a spend number close to the real bill.
 
 #### Dynamic Compute
 
-Evalve sizes the compute for each Loop to fit the cohort. A Loop with one session doesn't need the same machine as a Loop with 50. When a Loop starts, Evalve picks the CPU and memory for its task based on the size of the cohort. Small cohorts get a small task, and bigger ones get a bigger task that replays more sessions in parallel. This way, large Loops finish faster without overpaying on small ones.
+When a Loop starts, Evalve counts the sessions in the cohort and uses that number to choose how much CPU and memory to allocate. Small cohorts can run with fewer resources. Larger cohorts get more capacity so they can replay more sessions in parallel.
 
 <ComputeSizing />
-
-#### How the LLM-as-Judge Works
-
-Some qualities of an agent's response, like how clear an answer is, can't be checked with a simple rule. For those, an eval can use an [LLM-as-Judge](../glossary/#llm-as-judge).
-
-Each grade is another LLM call, so it adds to the cost of every replay. Evalve counts those calls against the Loop's budget like any other. If it doesn't know a judge's model or price, it uses a fixed estimate per grade instead.
 
 ### Future work
 
@@ -522,7 +505,7 @@ Evalve is just getting started. Here's where we're headed next.
 
 ## Try Evalve
 
-Ready to run it yourself? The [Quick Start](../guides/quick-start/) guide walks through it.
+The [Quick Start](../guides/quick-start/) guide walks you through running Evalve.
 
 ## Appendix
 

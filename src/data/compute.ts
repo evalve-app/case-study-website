@@ -11,7 +11,7 @@ export const tiers = [
 // Times are median end-to-end seconds; each row is three matched comparisons.
 // cost is the change in AWS cost per Loop (Fargate and public IPv4), not model spend.
 export const speedups = [
-  { sessions: 13, cpu: '1 → 2 vCPUs', before: 357, after: 235, saved: 34.2, cost: '+0.065¢' },
-  { sessions: 20, cpu: '1 → 2 vCPUs', before: 728, after: 340, saved: 53.3, cost: '−0.252¢' },
-  { sessions: 21, cpu: '1 → 4 vCPUs', before: 825, after: 228, saved: 72.4, cost: '−0.098¢' },
+  { sessions: 13, afterCpu: 2, before: 357, after: 235, saved: 34.2, cost: '+0.065¢' },
+  { sessions: 20, afterCpu: 2, before: 728, after: 340, saved: 53.3, cost: '−0.252¢' },
+  { sessions: 21, afterCpu: 4, before: 825, after: 228, saved: 72.4, cost: '−0.098¢' },
 ];

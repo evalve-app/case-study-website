@@ -2,23 +2,17 @@
 // Held-out test: headline numbers, a bar per agent, and one square per new session.
 import { passCounts } from '../../data/results';
 
-const tries = 3;
 const sessions = passCounts.control.reduce((sum, n) => sum + n, 0);
-const answers = sessions * tries;
 // Mean pass², in percent: a session scores 1 with three passes, ⅓ with two and 0 otherwise.
 const score = (counts: number[]) => ((counts[3]! + counts[2]! / 3) / sessions) * 100;
-// Answers that passed: each session adds as many as its passes.
-const passed = (counts: number[]) => counts.reduce((sum, n, passes) => sum + n * passes, 0);
 const pct = (n: number) => n.toFixed(1);
 
 const control = score(passCounts.control);
 const winner = score(passCounts.experiment5);
-const controlPassed = passed(passCounts.control);
-const winnerPassed = passed(passCounts.experiment5);
 
 const bars = [
-  { name: 'Control', value: pct(control), color: 'var(--brand-accent)' },
-  { name: 'Experiment 5', value: pct(winner), color: 'var(--brand-primary)' },
+  { name: 'Original StudyBot', value: pct(control), color: 'var(--brand-accent)' },
+  { name: 'StudyBot with the winning changes', value: pct(winner), color: 'var(--brand-primary)' },
 ];
 // Squares for 3, 2, 1 then 0 passes, so the full-pass sessions come first.
 const squares = (counts: number[]) => [3, 2, 1, 0].flatMap((p) => Array.from({ length: counts[p]! }, () => p));
@@ -28,9 +22,11 @@ const groups = [
 ];
 ---
 <figure class="chart not-content">
+  <h4>StudyBot on {sessions} sessions held out from the Loop</h4>
   <div class="headline">
-    <div><b style="color: var(--brand-accent)">{pct(control)}%</b><span>Control, on new sessions</span></div>
-    <div><b style="color: var(--brand-primary)">{pct(winner)}%</b><span>Winner (Experiment 5), on new sessions</span></div>
+    {bars.map(({ color, name, value }) => (
+      <div><b style={`color: ${color}`}>{value}%</b><span>{name}</span></div>
+    ))}
     <div><b>+{pct(winner - control)}</b><span>points better</span></div>
   </div>
   <div class="bars">
@@ -42,7 +38,6 @@ const groups = [
       </div>
     ))}
   </div>
-  <figcaption>Mean reliability score (pass²) on the {sessions} new sessions, three tries each. Individual answers passed: {controlPassed}/{answers} ({pct((controlPassed / answers) * 100)}%) for the control and {winnerPassed}/{answers} ({pct((winnerPassed / answers) * 100)}%) for Experiment 5.</figcaption>
 </figure>
 
 <figure class="chart not-content">
@@ -66,11 +61,12 @@ const groups = [
 </figure>
 
 <style>
+  h4 { margin: 0 0 0.9rem; font-size: var(--sl-text-base); font-weight: 600; }
   .headline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
   .headline div { border-left: 3px solid var(--border-border); padding-left: 0.75rem; }
   .headline b { display: block; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
   .headline span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
-  .barrow { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
+  .barrow { display: grid; grid-template-columns: minmax(7.5rem, 30%) minmax(0, 1fr) 4rem; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
   .lab { font-size: var(--sl-text-sm); }
   .track { height: 1.9rem; background: var(--surface-muted); border-radius: var(--radius-sm); }
   .fill { height: 100%; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transform-origin: left; animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -82,7 +78,8 @@ const groups = [
   .dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; max-width: 19rem; }
   @media (max-width: 36rem) {
     .headline { grid-template-columns: 1fr; }
-    .barrow { grid-template-columns: 5.25rem minmax(0, 1fr) 3.5rem; }
+    .barrow { grid-template-columns: minmax(0, 1fr) 3.5rem; row-gap: 0.2rem; }
+    .barrow .lab { grid-column: 1 / -1; }
     .squares { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) { .fill { animation: none; } }

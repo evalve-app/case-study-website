@@ -1,14 +1,17 @@
 ---
 // Dumbbell chart: each coding agent's control score and its best Experiment, on one 0-100% track.
-import { agents } from '../../data/results';
+import { agents, neonComparison } from '../../data/results';
 
-const rows = agents.map((a) => ({ name: a.name, control: a.scores[0]!, best: a.scores[a.best]!, exp: a.best }));
+const rows = [
+  ...agents.map((agent) => ({ name: agent.name, control: agent.scores[0]!, best: agent.scores[agent.best]! })),
+  neonComparison,
+].sort((a, b) => b.best - a.best);
 const ticks = [0, 25, 50, 75, 100];
 ---
-<figure class="chart not-content">
+<figure class="chart not-content" aria-label="Coding agent score comparison">
   <p class="key">
-    <span><i style="background: var(--brand-accent)"></i>Control</span>
-    <span><i style="background: var(--brand-primary)"></i>Best result</span>
+    <span><i style="background: var(--brand-accent)"></i>Starting score</span>
+    <span><i style="background: var(--brand-primary)"></i>Best score</span>
   </p>
   {rows.map((r) => (
     <div class="dbrow">
@@ -16,15 +19,14 @@ const ticks = [0, 25, 50, 75, 100];
       <div class="track">
         <div class="axis"></div>
         <div class="span" style={`left: ${r.control}%; width: ${r.best - r.control}%`}></div>
-        <i class="pt control" style={`left: ${r.control}%`} title={`${r.name} control: ${r.control}%`}></i>
-        <i class="pt best" style={`left: ${r.best}%`} title={`${r.name} best, Experiment ${r.exp}: ${r.best}% (+${(r.best - r.control).toFixed(1)} pts)`}></i>
+        <i class="pt control" style={`left: ${r.control}%`} title={`${r.name} starting score: ${r.control}%`}></i>
+        <i class="pt best" style={`left: ${r.best}%`} title={`${r.name} best score: ${r.best}% (+${(r.best - r.control).toFixed(1)} pts)`}></i>
         <span class="val" style={`left: ${r.control}%`}>{r.control}%</span>
         <span class="val strong" style={`left: ${r.best}%`}>{r.best}%</span>
       </div>
     </div>
   ))}
   <div class="dbrow ticks"><span></span><div class="track">{ticks.map((t) => <span style={`left: ${t}%`}>{t}%</span>)}</div></div>
-  <figcaption>Mean reliability score (pass²) on the 30 Loop sessions. Each Loop replayed its own control, so the starting points differ.</figcaption>
 </figure>
 
 <style>
