@@ -1,0 +1,117 @@
+---
+// The Loop as a cycle: four steps around a ring, clockwise from top left, with the stop rule underneath.
+// The ring is SVG; the labels are HTML so they stay readable on small screens. Colours come from theme tokens.
+const steps = [
+  { title: 'Replay the cohort', note: 'Replay the same recorded sessions.', angle: 225 },
+  { title: 'Score the Experiment', note: 'Compare the score with the Target.', angle: 315 },
+  { title: 'Review failures', note: 'Read the eval feedback.', angle: 45 },
+  { title: 'Propose one change', note: 'Edit the prompt or switch models.', angle: 135, accent: true },
+];
+
+const C = 120, R = 100, GAP = 9;
+const pt = (deg: number, r = R) => {
+  const a = (deg * Math.PI) / 180;
+  return [+(C + r * Math.cos(a)).toFixed(2), +(C + r * Math.sin(a)).toFixed(2)];
+};
+// One clockwise arc between each pair of neighbouring dots, stopping short of both.
+const arcs = steps.map((s, i) => {
+  const [x1, y1] = pt(s.angle + GAP);
+  const [x2, y2] = pt(s.angle + 90 - GAP);
+  return `M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}`;
+});
+// Short connector from each dot out to the edge where its label sits.
+const connectors = steps.map((s) => {
+  const [x, y] = pt(s.angle);
+  const left = x < C;
+  return { x1: x, y1: y, x2: left ? -40 : 280, y2: y - 6 };
+});
+---
+<figure class="cycle" aria-label="The Loop, a cycle of four steps. 1, replay the cohort: replay the same recorded sessions. 2, score the Experiment: compare the score with the Target. 3, review failures: read the eval feedback. 4, propose one change: edit the prompt or switch models. Then back to step 1. Stop when Evalve confirms a winner or reaches a limit.">
+  <div class="ring-row">
+    <div class="side left">
+      {[steps[0], steps[3]].map((s) => <p class="step"><b>{s.title}</b><small>{s.note}</small></p>)}
+    </div>
+
+    <div class="ring">
+      <svg viewBox="-40 0 320 240" aria-hidden="true">
+        <defs>
+          <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+          </marker>
+        </defs>
+        {connectors.map((l) => <line class="connector" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />)}
+        <circle class="disc" cx={C} cy={C} r={R} />
+        {arcs.map((d) => <path class="arc" d={d} marker-end="url(#loop-arrow)" />)}
+        {steps.map((s) => {
+          const [x, y] = pt(s.angle);
+          return <circle class:list={['dot', { accent: s.accent }]} cx={x} cy={y} r="6.5" />;
+        })}
+        <g class="cards" transform="translate(93 72)">
+          <rect class="card back" x="14" y="0" width="38" height="28" rx="4" />
+          <rect class="card mid" x="7" y="5" width="38" height="28" rx="4" />
+          <rect class="card front" x="0" y="10" width="38" height="28" rx="4" />
+          <path class="line strong" d="M6 18 H24" />
+          <path class="line" d="M6 24 H30 M6 30 H22" />
+        </g>
+        <text class="title" x={C} y="146" text-anchor="middle">The Loop</text>
+      </svg>
+    </div>
+
+    <div class="side right">
+      {[steps[1], steps[2]].map((s) => <p class="step"><b>{s.title}</b><small>{s.note}</small></p>)}
+    </div>
+  </div>
+
+  <!-- Narrow screens: the ring alone is too small for side labels, so the steps are listed under it. -->
+  <ol class="list">
+    {steps.map((s) => <li class:list={{ accent: s.accent }}><b>{s.title}</b> <small>{s.note}</small></li>)}
+  </ol>
+
+  <p class="stop"><span class="pip" aria-hidden="true"></span>Stop when Evalve confirms a winner or reaches a limit.</p>
+</figure>
+
+<style>
+  .cycle { margin: 1.5rem 0; padding: 1.25rem 1.25rem 1rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .cycle > * { margin: 0 !important; }
+  b { display: block; color: var(--text-foreground); font-size: var(--sl-text-sm); line-height: 1.3; }
+  small { color: var(--text-muted-foreground); font-size: 0.75rem; line-height: 1.35; }
+
+  /* Ring in the middle; labels in the side columns, lined up with the dots (at about 20% and 80% of the ring's height). */
+  .ring-row { display: grid; grid-template-columns: 1fr minmax(0, 18rem) 1fr; align-items: stretch; }
+  .ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .side { display: flex; flex-direction: column; justify-content: space-between; padding: 7% 0 9%; }
+  .side .step { margin: 0 !important; line-height: 1.35; }
+  .side small { display: block; margin-top: 0.15rem; }
+  .left { text-align: right; padding-right: 0.5rem; }
+  .right { text-align: left; padding-left: 0.5rem; }
+
+  .disc { fill: var(--surface-muted); }
+  .arc { fill: none; stroke: var(--brand-primary); stroke-width: 2.5; stroke-linecap: round; }
+  .arrowhead { fill: var(--brand-primary); }
+  .connector { stroke: var(--border-border); stroke-width: 1.2; }
+  .dot { fill: var(--brand-primary); }
+  .dot.accent { fill: var(--brand-accent); }
+  .title { fill: var(--text-foreground); font-size: 22px; font-weight: 700; font-family: inherit; }
+
+  .card { stroke: color-mix(in srgb, var(--brand-primary) 45%, transparent); stroke-width: 1; }
+  .card.back { fill: color-mix(in srgb, var(--brand-primary) 18%, var(--surface-card)); stroke: none; }
+  .card.mid { fill: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-card)); }
+  .card.front { fill: var(--surface-card); }
+  .line { fill: none; stroke: color-mix(in srgb, var(--brand-primary) 55%, transparent); stroke-width: 2; stroke-linecap: round; }
+  .line.strong { stroke: var(--brand-primary); }
+
+  .list { display: none; }
+
+  .stop { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem !important; padding-top: 0.85rem; border-top: 1px solid var(--border-border); font-size: 0.8rem; color: var(--text-muted-foreground); }
+  .pip { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--brand-accent); }
+
+  /* Narrow screens: ring on top (no connectors), numbered steps below. */
+  @media (max-width: 44rem) {
+    .ring-row { grid-template-columns: minmax(0, 15rem); justify-content: center; }
+    .side, .connector { display: none; }
+    .list { display: grid; gap: 0.6rem; margin-top: 1rem !important; padding-left: 1.4rem; }
+    .list li::marker { color: var(--brand-primary); font-weight: 600; }
+    .list li.accent::marker { color: var(--brand-accent); }
+    .list b { display: inline; }
+  }
+</style>
