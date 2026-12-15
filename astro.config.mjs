@@ -15,7 +15,7 @@ export default defineConfig({
     '/case-study/not-for': '/case-study/#is-evalve-for-you',
     '/case-study/architecture': '/case-study/#architecture',
     '/case-study/design-decisions': '/case-study/#architecture',
-    '/case-study/existing-solutions': '/case-study/#other-tools',
+    '/case-study/existing-solutions': '/case-study/#the-problem',
     '/case-study/roadmap': '/case-study/#future-work',
   },
   integrations: [
