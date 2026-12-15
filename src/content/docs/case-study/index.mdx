@@ -128,12 +128,12 @@ StudyBot can give different answers to the same question. One good result might 
 
 <LoopCycle />
 
-Suppose you want StudyBot to answer closure questions more reliably. You give Evalve a [cohort](../glossary/#cohort), a group of recorded sessions like the closures one above, and choose the evals that check whether StudyBot's answers are correct. Here's how a [Loop](../glossary/#loop) would go, one step at a time:
+Suppose you want StudyBot to answer closure questions more reliably. You give Evalve a cohort, a group of recorded sessions like the closures one above, and choose the evals that check whether StudyBot's answers are correct. Here's how a Loop would go, one step at a time:
 
-1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
+1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
 2. **Score:** Evalve combines the session results into one score for the Experiment.
    * For each session, Evalve measures how consistently it passes across Runs.
-   * The average of those scores across all the evaluated sessions is the [reliability score](../glossary/#reliability-score-passk).
+   * The average of those scores across all the evaluated sessions is the reliability score.
    We use pass^k, the metric introduced in the τ-bench paper, to calculate reliability score.
 3. **Target:** Next comes the target, the score a winner has to reach. By default, a winner has to close 75% of the gap between the control score and 100%.
 4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment. Evalve replays and scores the sessions with that change.
