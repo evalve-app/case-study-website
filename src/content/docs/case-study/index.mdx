@@ -21,8 +21,8 @@ import { Image } from 'astro:assets';
 import ChatSession from '../../../components/ChatSession.astro';
 import QuoteCard from '../../../components/QuoteCard.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
-import EvalveWorkflow from '../../../components/workflow/EvalveWorkflow.astro';
 import LoopStrip from '../../../components/workflow/LoopStrip.astro';
+import LoopCycle from '../../../components/workflow/LoopCycle.astro';
 import minerMeme from '../../../assets/miner meme.jpg';
 
 Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
@@ -122,37 +122,32 @@ There are other tools that exist to help with parts of this work, such as Lamina
 
 ### How Evalve solves it
 
-Evalve follows the same steps, but no one runs them by hand:
+Evalve automates the manual improvement workflow described above. We call this automated process a Loop.
 
-<EvalveWorkflow />
+StudyBot can give different answers to the same question. One good result might be luck, so Evalve replays the same sessions several times for each proposed prompt or model change. The Experiment that produced more consistent passing results has a higher Reliability Score. 
 
-Evalve runs each Experiment several times and uses the average score. That's because StudyBot can answer differently each time, so one Run might score 80% and the next 60%. One score could just be luck. The average is much harder to fool.
+<LoopCycle />
 
-Engineers no longer spend their time running each step.
+Suppose you want StudyBot to answer closure questions more reliably. You give Evalve a [cohort](../glossary/#cohort), a group of recorded sessions like the closures one above, and choose the evals that check whether StudyBot's answers are correct. Here's how a [Loop](../glossary/#loop) would go, one step at a time:
 
-The team gets more shots on net, so the chance of finding a real improvement goes up.
-
-<QuoteCard author="Wayne Gretzky">"You miss 100% of the shots you don't take."</QuoteCard>
-
-*"Okay, but what does that actually look like?"*
-
-Say you want StudyBot to stop getting closure questions wrong. You give Evalve a [cohort](../glossary/#cohort) of recorded sessions, like the closures one above, plus the evals that check if each answer is right. Here's how a [Loop](../glossary/#loop) would go, one step at a time:
+1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
+2. **Score:** Evalve combines the session results into one score for the Experiment.
+   * For each session, Evalve measures how consistently it passes across Runs.
+   * The average of those scores across all the evaluated sessions is the [reliability score](../glossary/#reliability-score-passk).
+   We use pass^k, the metric introduced in the τ-bench paper, to calculate reliability score.
+3. **Target:** Next comes the target, the score a winner has to reach. By default, a winner has to close 75% of the gap between the control score and 100%.
+4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment. Evalve replays and scores the sessions with that change.
+   * The coding agent might notice that StudyBot gives an answer before tracing the code. It adds a line to StudyBot’s system prompt: “Trace the code before giving your answer.”
+5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
+6. **Confirm:** When an Experiment reaches the target, Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
+7. **Stop:** The Loop ends once Evalve confirms a winning Experiment. If the Loop hits a limit on the number of Experiments, cost, or time first, Evalve stops and keeps a record of the best Experiment and everything it tried.
+8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
 
 <LoopStrip />
 
-1. **Baseline:** Evalve first replays all the sessions with StudyBot as it is today. This is the control. One replay of every session in the cohort is a [Run](../glossary/#run), and Evalve does several Runs.
-2. **Score:** Evalve scores the Runs in two parts.
-   * Each session gets a [reliability score](../glossary/#reliability-score-passk) for how reliably it passes across those Runs.
-   * The average of those scores over all the sessions is the [Experiment](../glossary/#experiment)'s score.
-3. **Target:** Next comes the target, the score a winner has to reach. By default, a winner has to close 75% of the gap between the control and a perfect score.
-4. **Propose and test:** Your coding agent studies what failed and proposes one change per Experiment, so you know what caused any difference. For Experiment 1, it might notice that StudyBot answers before tracing the code, and add a line telling it to walk through the code first. Evalve replays and scores the sessions with that change.
-5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
-6. **Confirm:** One good score could still be luck, so Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop stops because StudyBot reaches the target. Had no Experiment passed, it would have stopped anyway when it hit the limit on Experiments, cost or time, and kept a record of the best Experiment and everything it tried.
-8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
-
 We ran a real Loop like this on StudyBot. See how it went in [Proving it Works](#proving-it-works).
 
+{/* Hidden for now: "How a Loop runs" subsection.
 #### How a Loop runs
 
 A developer picks an agent, a collection of real [sessions](../glossary/#session), and the [evals](../glossary/#eval--evaluation) that define what *"good"* agent behavior looks like.
@@ -164,14 +159,11 @@ The developer can follow along on the Evalve dashboard. Either way, they end up 
 Click through the diagram to follow one Loop from the control to the final report.
 
 <ArchMap views={['loop']} />
+*/}
 
 ### Deploying Evalve
 
-*"Sounds great, but where does this all live?"*
-
-In a nutshell, Evalve provides an easy deployment to AWS, which includes the replay-based eval engine ([Kitaru](../glossary/#kitaru)), a dashboard and Evalve's Loop backend server.
-
-It all runs on one server, with a database and storage beside it. The Loops run separately.
+Evalve provides an easy deployment to AWS. 
 
 The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
 
