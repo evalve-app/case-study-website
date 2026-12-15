@@ -1,0 +1,22 @@
+---
+// A list where each item has a dark lead line and a muted detail under it. Leave a blank line between the two:
+//
+//   <DetailList>
+//
+//   1. **The lead** says the main point.
+//
+//      The detail goes here.
+//
+//   </DetailList>
+---
+<div class="detail-list"><slot /></div>
+
+<style>
+  .detail-list { margin-top: 1rem; }
+  .detail-list :global(li) { margin-top: 0.85rem; padding-inline-start: 0.25rem; color: var(--text-foreground); }
+  .detail-list :global(li:first-child) { margin-top: 0; }
+  .detail-list :global(li::marker) { color: var(--text-muted-foreground); }
+  .detail-list :global(ol > li::marker) { font-family: var(--font-mono); font-size: 0.75em; }
+  .detail-list :global(li > p) { margin: 0; }
+  .detail-list :global(li > p + p) { margin-top: 0.15rem; color: var(--text-muted-foreground); }
+</style>

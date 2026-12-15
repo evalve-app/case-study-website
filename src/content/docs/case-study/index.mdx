@@ -10,6 +10,9 @@ next:
 ---
 
 import ArchMap from '../../../components/archmap/ArchMap.astro';
+import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
+import Decision from '../../../components/Decision.astro';
+import DetailList from '../../../components/DetailList.astro';
 import AgentCompare from '../../../components/results/AgentCompare.astro';
 import ExperimentScores from '../../../components/results/ExperimentScores.astro';
 import RunsGrid from '../../../components/results/RunsGrid.astro';
@@ -163,7 +166,7 @@ The developer can follow along on the Evalve dashboard. Either way, they end up 
 
 Click through the diagram to follow one Loop from the control to the final report.
 
-<ArchMap views={['loop']} />
+<ArchMap />
 
 ### Deploying Evalve
 
@@ -244,9 +247,191 @@ Agents give different answers to the same question, so one good result proves li
 
 ### Architecture
 
-Evalve is four pieces: where people work, the Evalve server, the data stores, and the Loop tasks that run the agent. Every diagram below is the same system, with different parts highlighted. Click a step to light up the boxes it talks about.
+Evalve has four parts, and all of them except the clients live in *your* AWS account:
 
-<ArchMap />
+<DetailList>
+
+- **Two clients:** the Evalve [MCP](../glossary/#mcp) and the Evalve dashboard.
+
+  The MCP runs on a developer's laptop and hands their coding agent the tools to start a [Loop](../glossary/#loop), propose changes and read results. The dashboard is a web app where you set up a Loop and watch it go.
+
+- **One EC2 instance:** a virtual server running three services.
+
+  Those are Caddy, the Kitaru server and the Evalve backend.
+
+- **Two data stores:** Amazon RDS and Amazon ECR.
+
+  RDS holds the databases, and ECR holds the agent images.
+
+- **Fargate containers:** where your sessions get replayed.
+
+  They only exist while a Loop needs them.
+
+</DetailList>
+
+We'll take it one piece at a time: setting it up, packaging your agent, then running a Loop. Want to see everything at once? The [full system map](#full-system-map) is in the appendix.
+
+#### Setup and deployment
+
+It starts with one command. Your AWS or sys admin runs `evalve up`, and the Evalve CLI builds everything you see inside the AWS account below.
+
+<ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. The coding agent and the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
+
+<DetailList>
+
+1. **The Evalve CLI** runs on the admin's laptop.
+
+   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. Need to pause it, tear it down or bring it back? Same CLI.
+
+2. **The two clients** connect over HTTPS.
+
+   Your coding agent goes through the Evalve MCP, and the dashboard opens in any browser.
+
+3. **The EC2 instance** runs the three services.
+
+   Caddy is the front door, and the only one open to the internet. It serves the dashboard and sends every other request to the right place: the Kitaru server for sessions, replays and evals, or the Evalve backend for a Loop's state and rules.
+
+4. **Amazon RDS** holds two PostgreSQL databases.
+
+   One is for Kitaru, the other is for Evalve.
+
+5. **Fargate** runs one container for each running Loop.
+
+   It's built from your agent image in ECR *(more on that image next)*.
+
+</DetailList>
+
+<Decision
+  question="Why put three services on one EC2 instance?"
+  instead="A separate server, or an always-on Fargate service, for the Evalve backend."
+  cost="All the eggs are in one basket. If the instance goes down, the dashboard, Kitaru and every Loop wait for it to come back."
+>
+
+Evalve is built for a small team, and its backend mostly answers short requests. That's not enough work to justify paying for a second server and the networking between them. With the example sizes in our guide, the whole deployment costs [about $36 a month](../guides/admins/before-you-install/#what-evalve-costs) before any Loops run.
+
+</Decision>
+
+<Decision
+  question="Why two databases on one RDS instance?"
+  instead="Adding tables to Kitaru's database, running a second RDS instance, or keeping a SQLite file on the server."
+  cost="Both databases share one instance in one Availability Zone, so if it goes down, they go down together."
+>
+
+Kitaru's database belongs to Kitaru. An upgrade can change it, and any Loop data we kept in there could get changed or lost along the way. So Evalve gets its own database.
+
+Keeping both on one RDS instance means one bill, and one snapshot that brings them both back to the same moment.
+
+</Decision>
+
+#### Agent image
+
+Replaying a session means actually running your agent again, this time in AWS. To get it there, your agent is packed into a container image: its code and everything it needs to run, in one package that behaves the same anywhere.
+
+That image is built from your **agent repository**, the Git repo that holds your agent's code *(that's the agent you're improving, like StudyBot, not your coding agent)*.
+
+The price of admission is a Dockerfile that starts from Kitaru's worker image, because that's where the program that runs replays comes from. It can sit right beside a Dockerfile you already have. Evalve only uses this image for replays, so your production deployment stays exactly as it is.
+
+<ArchDiagram name="image-build" label="On the developer's laptop, the Evalve MCP builds an agent image from the agent repository. It gets a push credential from the Evalve backend, pushes the image to Amazon ECR, and registers the image digest as a new agent version in the Kitaru server." />
+
+<DetailList>
+
+1. **The agent repository** holds everything the image is built from.
+
+   That's your agent's code, the Dockerfile and the locked dependencies.
+
+2. **The Evalve MCP builds the image** on the developer's laptop, when their coding agent asks for it.
+
+   It builds from your latest commit, so commit your changes first or they'll be left out. It also adds the Supervisor, a small Evalve program that starts the workers.
+
+3. **The MCP pushes the image to ECR.**
+
+   The Evalve backend hands it a temporary credential that can push images, but can't delete them.
+
+4. **The MCP registers a new agent version in Kitaru.**
+
+   It's saved with the Git commit and the image's digest *(a unique fingerprint of what's inside)*. When a Loop runs, it runs that exact image.
+
+</DetailList>
+
+<Decision
+  question="Why build on the developer's laptop?"
+  instead="Building images in a CI pipeline."
+  cost="Every developer needs Docker or Podman. And if you're on an ARM Mac, builds are slow, because your laptop has to emulate the x86 processor the image is made for."
+>
+
+It's the least to set up. Developers only need their Kitaru API key, not an AWS login, and your team has no build service to run or pay for.
+
+</Decision>
+
+<Decision
+  question="Why tie each agent version to one exact image?"
+  instead="Downloading and installing the agent's source code each time a container starts."
+  cost="Change your agent's code and you need a new build. Same goes for upgrading the Kitaru server."
+>
+
+If the code shifts between replays, you can't tell whether your change helped or the code did. So every replay in a Loop runs the same image.
+
+An Experiment only changes the system prompt or the model, and Evalve swaps that in when the replay runs. No rebuild needed.
+
+</Decision>
+
+#### Runtime
+
+Now for the fun part. When a Loop starts, the Evalve backend starts a container from your agent image on Fargate, an AWS service that runs containers without a server for you to manage. This is where your sessions get replayed and scored.
+
+<ArchDiagram name="runtime" label="The Evalve backend starts a Fargate container from the agent image in Amazon ECR. Inside it, a Supervisor starts one worker for each Replay. Workers claim Replays from the Kitaru server, run the agent on a saved session, score the result with evaluators and report back. The agent and any LLM-as-Judge call model providers outside AWS." />
+
+<DetailList>
+
+1. **The Evalve backend starts the container.**
+
+   The container pulls your agent image from ECR.
+
+2. **Workers claim their Replays from Kitaru.**
+
+   The Supervisor starts one worker for each Replay, with up to 10 going at the same time.
+
+3. **Each worker replays one saved session** through your agent.
+
+   The Experiment's prompt or model change is applied first. Then your agent calls its model provider, just like it would in production.
+
+4. **Evaluators score the result.**
+
+   If the eval is an LLM-as-Judge, that's another call to a model provider. The worker reports back to Kitaru, and the Evalve backend collects the results to score the Experiment.
+
+</DetailList>
+
+<Decision
+  question="Why Fargate?"
+  instead="Running replays on the EC2 instance, or installing the agent from source in AWS CodeBuild."
+  cost="You wait for a container to start. In our end-to-end test, that took 29 to 52 seconds."
+>
+
+Replays come in bursts. A server big enough for them would spend most of its life doing nothing, and you'd pay for it anyway. With Fargate you only pay while a container is running, and Evalve can [size each one to the cohort](#dynamic-compute).
+
+It also keeps your agent's code off the EC2 instance, which can read the deployment's secrets.
+
+</Decision>
+
+<Decision
+  question="Why one container per Loop?"
+  instead="Starting a new container for every Experiment."
+  cost="You pay for up to 15 minutes of idle time while the container waits for the next Experiment. Replays also share the container. They're kept apart so they don't mess with each other's results, but that isn't a security boundary."
+>
+
+Every Experiment in a Loop uses the same image, so why wait for a new container each time? One container can handle them all, and you only sit through the startup once. If it waits too long for the next Experiment, it shuts down, and the Loop starts a new one when it needs it.
+
+</Decision>
+
+<Decision
+  question="Why a public subnet?"
+  instead="A private subnet that reaches the internet through a NAT gateway."
+  cost="Each container gets a public IP address, though its security group blocks all incoming connections."
+>
+
+Your agent has to reach its model provider over the internet. Doing that from a private subnet takes a NAT gateway, at about $33 a month. That would nearly double the bill for a small deployment.
+
+</Decision>
 
 ## Proving it Works
 
@@ -362,3 +547,39 @@ Evalve is just getting started. Here's where we're headed next.
 ## Try Evalve
 
 Ready to run it yourself? The [Quick Start](../guides/quick-start/) guide walks through it.
+
+## Appendix
+
+### Full system map
+
+Here it is: the three [Architecture](#architecture) diagrams in one picture, plus the details they leave out, like logs, secrets and everything outside AWS.
+
+<ArchDiagram name="full-map" label="Every component of Evalve. The developer's laptop has a browser, a coding agent with the Evalve MCP, git and Docker or Podman. The sys admin's laptop has the Evalve CLI. The team's AWS account has an EC2 instance with Caddy, the dashboard files, the Kitaru server and the Evalve backend, plus Fargate containers, two databases in Amazon RDS, Secrets Manager, ECR, CloudWatch Logs and S3. Outside AWS are the release downloads, the LLM price catalog, the model providers and GitHub. The list below describes how they connect." />
+
+<DetailList>
+
+1. **The developer's laptop** is where you start Loops, follow along and build your agent image.
+
+   When a Loop passes, your coding agent can open a draft PR *(if you opted in)*, using your own GitHub login.
+
+2. **The AWS or sys admin's laptop** runs the Evalve CLI.
+
+   The CLI sets up the deployment and looks after it.
+
+3. **The EC2 instance** takes every request through Caddy, even the ones from the Fargate containers.
+
+   When the Evalve backend calls Kitaru, it does it as the person who made the request, so it doesn't need a Kitaru key of its own.
+
+4. **Fargate containers** do the replaying.
+
+   They claim Replays, run your agent and the evaluators, and send their logs to CloudWatch.
+
+5. **The other AWS services** hold everything that has to outlive a container or the EC2 instance.
+
+   That means databases and their snapshots in RDS, agent images in ECR, keys and passwords in Secrets Manager, logs in CloudWatch, and the deployment's Terraform state in S3.
+
+6. **Outside AWS** is everything Evalve talks to but doesn't run.
+
+   That's the places it downloads Evalve and Kitaru releases from, the catalog of LLM prices, the model providers and GitHub.
+
+</DetailList>

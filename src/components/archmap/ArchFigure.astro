@@ -1,0 +1,21 @@
+---
+// One diagram drawn in full, with its colour legend. ArchDiagram.astro and ArchMap.astro both use it.
+import type { Layout } from './types';
+import { render } from './render';
+
+interface Props {
+  layout: Layout;
+  /** What the diagram shows, for screen readers. */
+  label: string;
+}
+const { layout, label } = Astro.props;
+---
+<figure class="am-figure">
+  <div class="am-scroll">
+    <svg viewBox={`0 0 ${layout.box[0]} ${layout.box[1]}`} style={`min-width:${layout.minw}px`} role="img" aria-label={label} set:html={render(layout)} />
+  </div>
+  <p class="am-hint">Scroll sideways to see the whole diagram.</p>
+  <div class="am-legend">
+    <span><i class="by-ev"></i>Evalve</span><span><i class="by-ki"></i>Kitaru</span><span><i></i>AWS, third-party, or a person</span><span>Arrows point from the caller to what it calls.</span>
+  </div>
+</figure>
