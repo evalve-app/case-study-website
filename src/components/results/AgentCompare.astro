@@ -1,59 +1,46 @@
 ---
+// Dumbbell chart: each coding agent's control score and its best Experiment, on one 0-100% track.
 import { agents, neonComparison } from '../../data/results';
 
 const rows = [
   ...agents.map((agent) => ({ name: agent.name, control: agent.scores[0]!, best: agent.scores[agent.best]! })),
   neonComparison,
 ].sort((a, b) => b.best - a.best);
-const formatGain = new Intl.NumberFormat('en-US', {
-  signDisplay: 'exceptZero',
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-}).format;
+const ticks = [0, 25, 50, 75, 100];
 ---
-<figure class="chart not-content">
-  <table aria-label="Coding agent score comparison">
-    <thead>
-      <tr>
-        <th scope="col">Coding agent</th>
-        <th scope="col">Starting score</th>
-        <th scope="col">Best score</th>
-        <th scope="col">Gain</th>
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map(({ name, control, best }) => (
-        <tr>
-          <th scope="row">{name}</th>
-          <td>{control}%</td>
-          <td><strong>{best}%</strong></td>
-          <td>{formatGain(best - control)} pts</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+<figure class="chart not-content" aria-label="Coding agent score comparison">
+  <p class="key">
+    <span><i style="background: var(--brand-accent)"></i>Starting score</span>
+    <span><i style="background: var(--brand-primary)"></i>Best score</span>
+  </p>
+  {rows.map((r) => (
+    <div class="dbrow">
+      <span class="lab">{r.name}</span>
+      <div class="track">
+        <div class="axis"></div>
+        <div class="span" style={`left: ${r.control}%; width: ${r.best - r.control}%`}></div>
+        <i class="pt control" style={`left: ${r.control}%`} title={`${r.name} starting score: ${r.control}%`}></i>
+        <i class="pt best" style={`left: ${r.best}%`} title={`${r.name} best score: ${r.best}% (+${(r.best - r.control).toFixed(1)} pts)`}></i>
+        <span class="val" style={`left: ${r.control}%`}>{r.control}%</span>
+        <span class="val strong" style={`left: ${r.best}%`}>{r.best}%</span>
+      </div>
+    </div>
+  ))}
+  <div class="dbrow ticks"><span></span><div class="track">{ticks.map((t) => <span style={`left: ${t}%`}>{t}%</span>)}</div></div>
 </figure>
 
 <style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--sl-text-sm);
-    text-align: right;
-  }
-
-  th, td {
-    padding: 0.55rem clamp(0.2rem, 1.25vw, 0.75rem);
-    border-bottom: 1px solid var(--border-border);
-  }
-
-  th:first-child {
-    padding-inline-start: 0;
-    text-align: left;
-  }
-
-  th:last-child, td:last-child { padding-inline-end: 0; }
-  thead th { color: var(--text-muted-foreground); vertical-align: bottom; }
-  tbody th { font-weight: 500; }
-  td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dbrow { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 2.9rem; }
+  .lab { font-size: var(--sl-text-sm); font-weight: 500; color: var(--text-foreground); }
+  .track { position: relative; height: 100%; margin-inline: 0.5rem; }
+  .axis { position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--border-border); }
+  .span { position: absolute; margin: 0; top: calc(50% - 1px); height: 2px; background: var(--border-input); }
+  .pt { position: absolute; top: 50%; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; border-radius: var(--radius-full); border: 2px solid var(--surface-card); }
+  .control { background: var(--brand-accent); }
+  .best { background: var(--brand-primary); }
+  .val { position: absolute; margin: 0; top: calc(50% - 1.7rem); transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted-foreground); white-space: nowrap; }
+  .val.strong { color: var(--text-foreground); font-weight: 500; }
+  .ticks { height: 1rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted-foreground); }
+  .ticks .track span { position: absolute; margin: 0; transform: translateX(-50%); }
+  @media (max-width: 32rem) { .dbrow { grid-template-columns: 4.5rem minmax(0, 1fr); } .lab { font-size: 0.75rem; } }
 </style>
