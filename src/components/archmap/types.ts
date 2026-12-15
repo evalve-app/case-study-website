@@ -5,11 +5,11 @@ export type Node = {
 };
 export type Edge = { d: string; st: string; l?: [number, number, string, 's' | 'm' | 'e', boolean?]; two?: boolean; dash?: boolean };
 export type View = {
-  id: string; tab: string; title: string; purpose: string;
+  id: string; title: string; purpose: string;
   box: [number, number]; minw: number;
   z: Zone[]; n: Node[]; e: Edge[]; badges?: [number, number, number][];
-  steps: string[]; why: string; who?: [string, string, string][];
+  steps: string[]; why: string;
 };
 
-// What a `<name>.layout.ts` file holds: the drawing. The words come from `<name>.md`.
-export type Layout = Pick<View, 'id' | 'tab' | 'box' | 'minw' | 'z' | 'n' | 'e' | 'badges'>;
+// What a `<name>.layout.ts` file holds: the drawing, without the words.
+export type Layout = Pick<View, 'id' | 'box' | 'minw' | 'z' | 'n' | 'e' | 'badges'>;

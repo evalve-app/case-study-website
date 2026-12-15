@@ -1,0 +1,20 @@
+---
+// A static architecture diagram: nothing to click, everything visible.
+//
+//   <ArchDiagram name="runtime" label="What the diagram shows, for screen readers." />
+//
+// The drawing is in diagrams/<name>/<name>.layout.ts. The numbers on it match the numbered list
+// under the diagram in case-study/index.mdx, so change the two together.
+import './archmap.css';
+import ArchFigure from './ArchFigure.astro';
+import { diagrams } from './diagrams';
+
+interface Props {
+  name: keyof typeof diagrams;
+  label: string;
+}
+const { name, label } = Astro.props;
+---
+<div class="archmap not-content" id={`map-${name}`}>
+  <ArchFigure layout={diagrams[name]} label={label} />
+</div>

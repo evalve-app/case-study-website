@@ -1,4 +1,4 @@
-import type { Node, View, Zone } from './types';
+import type { Layout, Node, Zone } from './types';
 
 export const esc = (s: string) => {
   const t = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -44,7 +44,7 @@ function node(n: Node) {
   return `<g class="${cls}" data-st="${n.st}">${shape}${text}</g>`;
 }
 
-export function render(v: View) {
+export function render(v: Layout) {
   const halo = (x: number, y: number) => {
     let best: Zone | null = null, area = Infinity;
     for (const z of v.z) if (x > z.x && x < z.x + z.w && y > z.y - 14 && y < z.y + z.h && z.w * z.h < area) { area = z.w * z.h; best = z; }
