@@ -5,7 +5,7 @@ import type { Layout } from '../../types';
 // if you add, remove or reorder a step in loop.md, update the `st` numbers here to match.
 // The "AWS infra" zone has no `st`: it frames everything running in AWS and never dims.
 export default {
-  id: 'loop', tab: 'Loop',
+  id: 'loop',
   box: [832, 712], minw: 640,
   z: [
     { x: 276, y: 12, w: 544, h: 688, t: 'AWS infra', v: 'i', st: '' },
