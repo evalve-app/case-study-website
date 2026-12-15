@@ -17,87 +17,67 @@ import NewSessionResults from '../../../components/results/NewSessionResults.ast
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import ComputeSizing from '../../../components/results/ComputeSizing.astro';
 import Roadmap from '../../../components/roadmap/Roadmap.astro';
-import { Image } from 'astro:assets';
 import ChatSession from '../../../components/ChatSession.astro';
 import QuoteCard from '../../../components/QuoteCard.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import EvalveWorkflow from '../../../components/workflow/EvalveWorkflow.astro';
 import LoopStrip from '../../../components/workflow/LoopStrip.astro';
-import minerMeme from '../../../assets/miner meme.jpg';
 
-Evalve is a self-hosted automatic AI [agent](../glossary/#agent) improvement tool for teams. Improving an agent is slow, manual work, so Evalve runs that improvement loop for you.
+AI agents can be confidently wrong. Ask the same question again, and the very same agent might get it right. That’s what makes them hard to improve. When you change something and get a better answer, you still have to see whether it holds up the next time someone asks.
 
-Point Evalve at an agent and a set of recorded [sessions](../glossary/#session) and Evalve gets to work improving that agent!
-
-Evalve replays the sessions and judges each replay with your [evals](../glossary/#eval--evaluation). Next, it makes one change to the agent (such as a prompt edit), replays the same sessions with that change, and judges the new replays. It repeats this, one change at a time, until the agent reaches the target success criteria or a stopping limit.
-
-If Evalve finds a change that reaches the success criteria, it can open a draft pull request with the winning changes.
+Evalve is a self-hosted tool that runs those tests for you. It tries one change at a time and checks whether the agent gets better across a range of real interactions.
 
 ## Why Evalve
 
-Throughout this page we'll follow one agent, **StudyBot**, from a problem to fix.
-
 ### The Problem
 
-Devs build AI [agents](../glossary/#agent): programs that answer customers, write code or carry out tasks on their own.
+Devs build AI agents, programs that answer customers, write code or carry out tasks on their own. At some point, they have to decide whether those agents are good enough for people to rely on. That depends on where the agents make mistakes and what happens when they do.
 
-StudyBot is one of them: a chat assistant that tutors students in JavaScript. It helps students learn concepts, debug their code and work through exercises.
+StudyBot is one of them. It’s a chat assistant that tutors students in JavaScript. It helps students learn concepts, debug their code and work through exercises. If StudyBot gives a convincing explanation that’s wrong, a student can walk away thinking they understood the code.
 
-Now, building an agent is no problem. Improving it is the slow, manual work: spot what went wrong, guess at a fix, test it, and start again if it didn't help.
+A **recorded session** captures what happened during an interaction, including what the user asked and how the agent responded. Here’s a StudyBot session that went wrong.
 
-Here is a recorded StudyBot [session](../glossary/#session) that went wrong:
-
-<ChatSession verdict="Fail" caption="Shortened from the recorded session. StudyBot's words are quoted exactly.">
+<ChatSession verdict="Fail">
   <Fragment slot="student">
 
-  In `const list=[]; for(let i=0;i<3;i++) { list.push(()=>i); } console.log(list.map(fn=>fn()));` what prints and why?
+  What does this loop print, and why?
 
   </Fragment>
   <Fragment slot="agent">
 
-  ...The key here is that `i` is declared with `let`, so a new block-scoped instance of `i` is created for each iteration of the loop...
-
-  ...Since `i` has a value of `3` when they are invoked, they all return `3`...
+  …a new block-scoped instance of `i` is created for each iteration of the loop…
 
   The final output printed by `console.log` is: `[3, 3, 3]`
 
   </Fragment>
 </ChatSession>
 
-StudyBot got it wrong. It even says each iteration of the loop gets its own `i`, then forgets that a few lines later.
+StudyBot correctly explained that each trip through the loop gets its own `i`, then said the code logs `[3, 3, 3]`. It actually logs `[0, 1, 2]`. To see how often StudyBot gets questions like this wrong, we need a way to grade its answers across many sessions.
 
-:::note[Correct answer]
-It prints `[0, 1, 2]`. Each iteration of the loop gets its own `i`, so each function remembers its own number.
-:::
+An **eval** is a test you write to check whether an agent’s response meets your criteria. For StudyBot, our eval uses another large language model to read the student’s question and StudyBot’s answer, then decide whether the answer passes. We call that model an **LLM-as-judge**. To pass, StudyBot had to give the right output and explain why the code produces it.
 
-Our [eval](../glossary/#eval--evaluation) catches this. It's an [LLM-as-Judge](../glossary/#llm-as-judge), another AI that grades StudyBot's answers. To pass, the answer has to give the right values and explain why.
-
-Then we asked StudyBot the same question again, and this time it passed. Same agent, same question, different answer. So one passing session doesn't mean the problem is fixed.
+We graded a second answer to the same question with the same eval. This time, StudyBot passed, even though we hadn’t changed anything. To tell whether an edit helps, we need to replay the same sessions several times with each version and compare how often they pass.
 
 #### Today's replay-based eval workflow
 
-Normally, improving an agent's behavior means some version of this process:
+Here’s what an engineer does each time they want to test a change by hand.
 
-1. **Create an Experiment:** Choose the change to test, like a system prompt edit. This is an [Experiment](../glossary/#experiment). The first time round there is no change: that replay is the baseline.
-2. **Replay:** Replay the set of agent sessions with that change.
-3. **Evaluate:** See which sessions passed and which failed.
-4. **Diagnose:** Guess why the agent failed, and decide what to change next.
+1. **Create an Experiment.** An Experiment tests a change, like an edit to the system prompt. Start by measuring the agent as it is today so you have a baseline to compare against.
+2. **Replay.** Feed the recorded inputs back to the agent with the change in place and collect its new responses.
+3. **Evaluate.** Run your evals on the new responses to see which sessions passed and which failed.
+4. **Diagnose.** Guess why the agent failed, and decide what to change next.
 
-Repeat these steps until your evals pass. Then implement the winning change in your agent yourself.
+After each round, the engineer has to look through the failures and decide whether to keep the change, revise it, or try something else. Every new idea means replaying the same sessions, grading the answers, and reviewing the results again. The work adds up with each round, and it can take a while to find a fix you trust.
 
 <ManualWorkflow />
 
 For our StudyBot, an engineer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. 
 
-They read through the results: most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn't need. 
+They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need.
 
 They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
 
 They do this check again, because a pass on one replay might just be luck.
-
-Each pass through that loop is an afternoon, and nobody knows if the next iteration is going to be that winning change.
-
-<Image src={minerMeme} alt="Meme of a miner digging toward a wall with diamonds on the other side, labelled 'passing system prompt'." />
 
 #### What's Wrong With That Workflow?
 
@@ -113,10 +93,6 @@ That makes every attempt even more expensive.
 
 * Teams get fewer attempts at improving an agent
 * Many give up early or ship a *"looks good enough"* agent
-
-#### Other Tools
-
-There are other tools that exist to help with parts of this work, such as Laminar Debugger, Promptfoo and Raindrop Simulations. Some of these solutions are open source, but none run the whole loop workflow. [Kitaru](../glossary/#kitaru) comes closest, and Evalve builds on it for its session replay, then takes it a step further by adding the loop that automates this manual process.
 
 ---
 
