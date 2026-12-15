@@ -68,12 +68,9 @@ export default defineConfig({
                   label: 'Architecture',
                   items: [
                     { label: 'Overview', link: '/case-study/#architecture' },
-                    // Each opens that step of the map (see ArchMap.astro).
-                    { label: '1. System', link: '/case-study/#map-system' },
-                    { label: '2. Deployment', link: '/case-study/#map-deployment' },
-                    { label: '3. Image build', link: '/case-study/#map-image-build' },
-                    { label: '4. Runtime', link: '/case-study/#map-runtime' },
-                    { label: '5. Full map', link: '/case-study/#map-full-map' },
+                    { label: 'Setup and deployment', link: '/case-study/#setup-and-deployment' },
+                    { label: 'Agent image', link: '/case-study/#agent-image' },
+                    { label: 'Runtime', link: '/case-study/#runtime' },
                   ],
                 },
               ],
@@ -93,6 +90,10 @@ export default defineConfig({
                 { label: 'Bonus features', link: '/case-study/#bonus-features' },
                 { label: 'Future work', link: '/case-study/#future-work' },
               ],
+            },
+            {
+              label: 'Appendix',
+              items: [{ label: 'Full system map', link: '/case-study/#full-system-map' }],
             },
           ],
         },

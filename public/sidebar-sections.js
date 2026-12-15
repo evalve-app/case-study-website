@@ -1,15 +1,13 @@
 // The case study is one page, and the sidebar links to its sections by #anchor.
 // Starlight only marks a sidebar link as current by page, so this marks the section on screen instead.
 (() => {
-  const links = [...document.querySelectorAll('#starlight__sidebar a[href*="#"]')].filter((a) => !a.hash.startsWith('#map-'));
+  const links = [...document.querySelectorAll('#starlight__sidebar a[href*="#"]')];
   if (!links.length) return;
   const byId = new Map();
   for (const a of links) {
     const url = new URL(a.href, location.href);
     if (url.pathname !== location.pathname) continue;
     const id = decodeURIComponent(url.hash.slice(1));
-    // Links to map steps (#map-...) open a step instead of marking where you are.
-    if (id.startsWith('map-')) continue;
     const el = document.getElementById(id);
     if (el) byId.set(el, a);
   }

@@ -1,0 +1,41 @@
+---
+// A design decision: the question, why we chose what we did, what we turned down, and what it costs.
+//
+//   <Decision question="Why Fargate?" instead="Running replays on the EC2 instance." cost="Slower starts.">
+//   The reason, as normal Markdown.
+//   </Decision>
+interface Props {
+  question: string;
+  instead: string;
+  cost: string;
+}
+const { question, instead, cost } = Astro.props;
+---
+<aside class="decision" aria-label={`Design decision: ${question}`}>
+  <p class="label">Design decision</p>
+  <p class="question">{question}</p>
+  <div class="reason"><slot /></div>
+  <dl>
+    <div><dt>Instead of</dt><dd>{instead}</dd></div>
+    <div><dt>Tradeoff</dt><dd>{cost}</dd></div>
+  </dl>
+</aside>
+
+<style>
+  .decision {
+    margin-block: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border-border);
+    border-left: 4px solid var(--brand-accent);
+    border-radius: 0.5rem;
+  }
+  .decision p, .decision dl, .decision dd, .decision dl > div { margin: 0; }
+  .decision .question { margin-top: 0.15rem; font-size: var(--sl-text-lg); font-weight: 600; color: var(--text-foreground); }
+  .reason { margin-top: 0.4rem; }
+  .decision dl { display: grid; gap: 0.4rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-border); font-size: var(--sl-text-sm); }
+  .decision dl > div { display: grid; grid-template-columns: 6rem 1fr; gap: 0.75rem; }
+  .decision dt { font-weight: 600; color: var(--text-foreground); }
+  .decision dd { padding: 0; color: var(--text-secondary-foreground); }
+  @media (max-width: 30rem) { .decision dl > div { grid-template-columns: 1fr; gap: 0; } }
+</style>
