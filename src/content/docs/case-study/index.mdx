@@ -107,7 +107,7 @@ StudyBot can answer the same question differently each time. It can get a questi
 
 <LoopCycle />
 
-Say you want StudyBot to answer questions more reliably. For this loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct. A Loop then goes like this:
+Say you want StudyBot to answer questions more reliably. For this Loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct. A Loop then goes like this:
 1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
 2. **Score:** Evalve combines the session results into one score for the Experiment.
    * For each session, Evalve measures how consistently it passes across Runs.
@@ -200,12 +200,12 @@ Evalve is a good fit if your agent keeps making the same kind of mistake, and a 
 
 ### How Evalve uses Kitaru
 
-Evalve is built on Kitaru, which is an open-source tool for recording, replaying, and evaluating AI agent sessions. 
+Evalve is built on Kitaru, an open-source replay-based eval engine for recording, replaying, and evaluating AI agent sessions.
 Evalve uses those replays to test changes automatically and check whether each one really improves the agent.
 
 The Kitaru server is part of the Evalve deployment. To get StudyBot ready for a Loop, we registered it with Kitaru and wrapped its code with a Kitaru adapter. The adapter records StudyBot’s live sessions and lets Evalve replay StudyBot with an Experiment’s change applied.
 
-For Kitaru setup, use getting started guide: [Connect your agent](https://evalve.app/guides/devs/connect-your-agent/).
+For Kitaru setup, use the getting started guide: [Connect your agent](https://evalve.app/guides/devs/connect-your-agent/).
 
 ---
 
