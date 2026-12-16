@@ -18,10 +18,7 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 * Python 3.11.4 or newer, Git, uv, the AWS CLI v2 (2.32.0 or newer) and Terraform 1.11 or newer. [Before you install](../admins/before-you-install/) shows how to install and check each one.
 * For devs, the Kitaru CLI, `kitaru`, with Kitaru's skills and MCP tools, installed in your agent's repository at the version of the Kitaru server. [Get started](../devs/get-started/#check-your-tools) shows how to install and check it.
 
-:::note[TODO(?)]
-Should we include the below bullet for Kitaru recording? Or, is this something that we abstract out and assume the user can set this up if they wish. The assumption is that a user will likely import their traces, right?
-:::
-* An agent whose code is in a Git repository. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, records its sessions through an adapter that you add to your code. If you want to record sessions through Kitaru you'll need to have this set up first, otherwise you can import existing traces. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers how to set up this recording for each framework.
+* An agent whose code is in a Git repository and that you can wrap with a Kitaru adapter. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, replays your agent through that adapter, so Loops need one. Kitaru has adapters for PydanticAI, LangGraph, the OpenAI Agents SDK, Mastra and the Vercel AI SDK, and you can write a custom one for another framework. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers each framework.
 
 ## Part 1: Set up Evalve (admins)
 
@@ -77,8 +74,8 @@ Should we include the below bullet for Kitaru recording? Or, is this something t
 
 7. Wait for `up` to print two addresses. Copy both.
 
-   * `https://<kitaru-server-hostname>` is the Bundled dashboard, Kitaru's own dashboard. Admins use it to invite people.
-   * `https://dashboard.<kitaru-server-hostname>` is the Evalve dashboard, where devs work.
+   * `https://<server-hostname>` is the Bundled dashboard, Kitaru's own dashboard. Admins use it to invite people.
+   * `https://dashboard.<server-hostname>` is the Evalve dashboard, where devs work.
 
 8. Print the default login.
 
@@ -86,7 +83,7 @@ Should we include the below bullet for Kitaru recording? Or, is this something t
    evalve credentials
    ```
 
-   You'll see the `default` username and password. Open `https://<kitaru-server-hostname>` and sign in with them.
+   You'll see the `default` username and password. Open `https://<server-hostname>` and sign in with them.
 
 9. Invite a teammate in the Bundled dashboard.
 
@@ -100,7 +97,7 @@ Should we include the below bullet for Kitaru recording? Or, is this something t
 
 1. Open your invitation link and set your password.
 
-2. Sign in at the Evalve dashboard address from your admin, `https://dashboard.<kitaru-server-hostname>`.
+2. Sign in at the Evalve dashboard address from your admin, `https://dashboard.<server-hostname>`.
 
 3. Open **Settings**. Under **API keys**, enter a name in **Name of the new key** and select **Create key**.
 
@@ -111,16 +108,16 @@ Should we include the below bullet for Kitaru recording? Or, is this something t
 5. In the terminal where you work on your agent, set the Evalve server address and your key.
 
    ```sh
-   export KITARU_API_URL=https://<kitaru-server-hostname>
+   export KITARU_API_URL=https://<server-hostname>
    export KITARU_API_KEY=<your-api-key>
    ```
 
-   `<kitaru-server-hostname>` is the Evalve dashboard address without `dashboard.`.
+   `<server-hostname>` is the Evalve dashboard address without `dashboard.`.
 
 6. Register your agent in Kitaru. Run these in your agent's folder, where the `kitaru` command is installed.
 
    ```sh
-   kitaru login https://<kitaru-server-hostname>
+   kitaru login https://<server-hostname>
    kitaru agent register <agent-name> \
      --command '<command-that-runs-your-agent>' \
      --working-dir "$PWD" \
@@ -132,16 +129,20 @@ Should we include the below bullet for Kitaru recording? Or, is this something t
     `kitaru agent list` prints your agent's ID. Replace `<command-that-runs-your-agent>` with the command that starts your agent from this folder. Kitaru runs it again each time it replays a session. [Connect your agent](../devs/connect-your-agent/) shows the other way to register, with a prompt for your coding agent.
 
 
-7. Get your sessions into Kitaru. There are two ways to get sessions in:
+7. Add a Kitaru adapter to your agent. Wrap your agent with the Kitaru adapter for your framework and pass the wrapper the agent ID from step 6. Kitaru replays sessions by running the command from step 6, so that command needs to start the wrapped agent.
 
-   * **Import your traces.** If you already use a tracing tool such as Langfuse or LangSmith, import those traces. Your agent's code does not change.
-   * **Record with Kitaru.** Wrap your agent with the Kitaru adapter for your framework and pass the wrapper the agent ID from step 6. Kitaru replays sessions by running the command from step 6, so that command needs to start the wrapped agent. Then do a test recording by running your agent once with a made-up input, so you have a session to look at when you [check that it worked](#check-that-it-worked).
+   Loops need this step, even if you import your sessions. The adapter applies the changes a Loop tries, such as a new system prompt or model, and answers tool calls from the recording. [Add a Kitaru adapter](../devs/connect-your-agent/#add-a-kitaru-adapter) has the details.
 
-   [Record your agent's sessions](../devs/connect-your-agent/#record-your-agents-sessions) has the details for both.
+8. Get your sessions into Kitaru. Use either way, or both:
+
+   * **Record.** Run your agent once with a made-up input, so you have a session to look at when you [check that it worked](#check-that-it-worked).
+   * **Import your traces.** If you already use a tracing tool such as Langfuse or LangSmith, import those traces to bring in your history. To start a Loop from the dashboard, your sessions must belong to the agent version the Loop runs, because it estimates its cost from them.
+
+   [Get your sessions into Evalve](../devs/connect-your-agent/#get-your-sessions-into-evalve) has the details for both.
 
 ## Check that it worked
 
-After step 7, your sessions now appear in the Evalve dashboard.
+After step 8, your sessions now appear in the Evalve dashboard.
 
 To check this, open **Agents**, select your agent, select the **Sessions** tab and select a session.
 
