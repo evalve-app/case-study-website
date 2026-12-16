@@ -223,12 +223,12 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
 .chart i.lv3 { background: var(--brand-primary); }
 .chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
 
-/* Background figures (src/components/background, ChatSession): one colour per idea, the same in every figure.
+/* Figures (src/components): one colour per idea, the same in every figure of the case study.
    Only blues, greys and the orange accent. Orange is kept for failures. Each --fig-*-on is the text colour on that fill. */
 :root {
   --fig-session: color-mix(in srgb, var(--brand-primary) 45%, #0f172a); /* sessions, and the people in them */
   --fig-session-on: #ffffff;
-  --fig-agent: var(--text-archived-text);
+  --fig-agent: var(--text-archived-text); /* the agent, and its starting score */
   --fig-agent-on: #ffffff;
   --fig-answer: var(--chart-4);
   --fig-answer-on: #0f172a;

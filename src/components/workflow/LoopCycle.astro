@@ -85,17 +85,17 @@ const connectors = steps.map((s) => {
   .left { text-align: right; padding-right: 0.5rem; }
   .right { text-align: left; padding-left: 0.5rem; }
 
-  .disc { fill: var(--surface-muted); }
+  .disc { fill: color-mix(in srgb, var(--fig-answer) 22%, var(--surface-card)); }
   .arc { fill: none; stroke: var(--brand-primary); stroke-width: 2.5; stroke-linecap: round; }
   .arrowhead { fill: var(--brand-primary); }
-  .connector { stroke: var(--border-border); stroke-width: 1.2; }
+  .connector { stroke: var(--status-archived); stroke-width: 1.2; }
   .dot { fill: var(--brand-primary); }
-  .dot.accent { fill: var(--brand-accent); }
+  .dot.accent { fill: var(--fig-session); }
   .title { fill: var(--text-foreground); font-size: 22px; font-weight: 700; font-family: inherit; }
 
-  .card { stroke: color-mix(in srgb, var(--brand-primary) 45%, transparent); stroke-width: 1; }
-  .card.back { fill: color-mix(in srgb, var(--brand-primary) 18%, var(--surface-card)); stroke: none; }
-  .card.mid { fill: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-card)); }
+  .card { stroke: var(--brand-primary); stroke-width: 1.25; }
+  .card.back { fill: color-mix(in srgb, var(--brand-primary) 60%, var(--surface-card)); }
+  .card.mid { fill: color-mix(in srgb, var(--brand-primary) 30%, var(--surface-card)); }
   .card.front { fill: var(--surface-card); }
   .line { fill: none; stroke: color-mix(in srgb, var(--brand-primary) 55%, transparent); stroke-width: 2; stroke-linecap: round; }
   .line.strong { stroke: var(--brand-primary); }
@@ -103,7 +103,7 @@ const connectors = steps.map((s) => {
   .list { display: none; }
 
   .stop { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem !important; padding-top: 0.85rem; border-top: 1px solid var(--border-border); font-size: 0.8rem; color: var(--text-muted-foreground); }
-  .pip { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--brand-accent); }
+  .pip { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--text-foreground); }
 
   /* Narrow screens: ring on top (no connectors), numbered steps below. */
   @media (max-width: 44rem) {
@@ -111,7 +111,7 @@ const connectors = steps.map((s) => {
     .side, .connector { display: none; }
     .list { display: grid; gap: 0.6rem; margin-top: 1rem !important; padding-left: 1.4rem; }
     .list li::marker { color: var(--brand-primary); font-weight: 600; }
-    .list li.accent::marker { color: var(--brand-accent); }
+    .list li.accent::marker { color: var(--fig-session); }
     .list b { display: inline; }
   }
 </style>

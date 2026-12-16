@@ -10,7 +10,7 @@ const ticks = [0, 25, 50, 75, 100];
 ---
 <figure class="chart not-content" aria-label="Coding agent score comparison">
   <p class="key">
-    <span><i style="background: var(--brand-accent)"></i>Starting score</span>
+    <span><i style="background: var(--fig-agent)"></i>Starting score</span>
     <span><i style="background: var(--brand-primary)"></i>Best score</span>
   </p>
   {rows.map((r) => (
@@ -33,10 +33,10 @@ const ticks = [0, 25, 50, 75, 100];
   .dbrow { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.75rem; height: 2.9rem; }
   .lab { font-size: var(--sl-text-sm); font-weight: 500; color: var(--text-foreground); }
   .track { position: relative; height: 100%; margin-inline: 0.5rem; }
-  .axis { position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--border-border); }
-  .span { position: absolute; margin: 0; top: calc(50% - 1px); height: 2px; background: var(--border-input); }
+  .axis { position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed var(--border-input); }
+  .span { position: absolute; margin: 0; top: calc(50% - 1px); height: 2px; background: var(--status-archived); }
   .pt { position: absolute; top: 50%; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; border-radius: var(--radius-full); border: 2px solid var(--surface-card); }
-  .control { background: var(--brand-accent); }
+  .control { background: var(--fig-agent); }
   .best { background: var(--brand-primary); }
   .val { position: absolute; margin: 0; top: calc(50% - 1.7rem); transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted-foreground); white-space: nowrap; }
   .val.strong { color: var(--text-foreground); font-weight: 500; }
