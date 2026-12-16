@@ -19,7 +19,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
 
   <section>
-    <p class="label team-label">// Team</p>
+    <div class="cta team-label">
+      <a class="btn primary" href={`${base}/team/`}>Meet the Team</a>
+    </div>
     <TeamCards />
   </section>
 

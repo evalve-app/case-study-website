@@ -164,12 +164,14 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
 }
 
 /* Team cards: round photo (same size as the initials avatar) and the profile links. */
-.landing .team-label { margin-block-end: 1.5rem; }
+.landing .team-label { margin-block: 0 1.5rem; }
 .member .avatar { width: 6rem; height: 6rem; }
 img.avatar { object-fit: cover; }
 .card .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.75rem; }
-.card .links a.tag { text-decoration: none; }
-.card .links a.tag:hover { border-color: var(--brand-primary); }
+.card .links { gap: 0.75rem; }
+/* The icons are drawn in currentColor, so they follow the light or dark theme. */
+.card .links a.icon-link { display: inline-flex; font-size: 1.5rem; color: var(--text-secondary-foreground); }
+.card .links a.icon-link:hover { color: var(--brand-primary); }
 .card.member { text-align: center; }
 
 /* Theme-specific images: show only the one matching Starlight's active theme. */
