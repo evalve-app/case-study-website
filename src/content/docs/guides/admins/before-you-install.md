@@ -26,7 +26,7 @@ Evalve runs in your own AWS account, so AWS bills you. This estimate is for a Li
 | Three Secrets Manager secrets and their reads | $1.86 |
 | **Baseline** | **$36.27** |
 
-S3 requests and stored state, kept snapshots, taxes and data transfer can add to this. Loops add their own cost while they run. Rates change, so check current ones with the [AWS Pricing Calculator](https://calculator.aws/).
+S3 requests and stored state, kept snapshots, taxes and data transfer can add to this. Rates change, so check current ones with the [AWS Pricing Calculator](https://calculator.aws/).
 
 ## Install the tools
 
@@ -38,19 +38,19 @@ S3 requests and stored state, kept snapshots, taxes and data transfer can add to
 
    You'll see `Python 3.11.4` or a higher version.
 
-2. Install Git. Check it:
+2. Make sure Git is installed with:
 
    ```sh
    git --version
    ```
 
-3. Install uv by following the [uv installation guide](https://docs.astral.sh/uv/). Check it:
+3. Install uv by following the [uv installation guide](https://docs.astral.sh/uv/). Check it with:
 
    ```sh
    uv --version
    ```
 
-4. Install the AWS CLI v2, version 2.32.0 or newer, by following the [AWS installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). The `aws login` command in the next section needs 2.32.0 or newer. Check it:
+4. Install the AWS CLI v2, version 2.32.0 or newer, by following the [AWS installation guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). The `aws login` command in the next section needs 2.32.0 or newer. Check it with:
 
    ```sh
    aws --version
@@ -58,20 +58,20 @@ S3 requests and stored state, kept snapshots, taxes and data transfer can add to
 
    You'll see `aws-cli/2.32.0` or a higher version.
 
-5. Install Terraform 1.11 or newer in the 1.x series. On macOS, use Homebrew:
+5. Install Terraform 1.11 or newer. On macOS, use Homebrew:
 
    ```sh
    brew tap hashicorp/tap
    brew install hashicorp/tap/terraform
    ```
 
-   For other systems, follow the [HashiCorp installation guide](https://developer.hashicorp.com/terraform/install) and make sure `terraform` is on your `PATH`. Check it:
+   For other systems, follow the [HashiCorp installation guide](https://developer.hashicorp.com/terraform/install) and make sure `terraform` is on your `PATH`. Check it with:
 
    ```sh
    terraform version
    ```
 
-   You'll see a version that starts with `1.` and is 1.11 or higher.
+   You'll see a version that is `1.11` or higher.
 
 ## Sign in to AWS
 
@@ -108,7 +108,7 @@ You have all of these:
 * `python3 --version` prints 3.11.4 or higher.
 * `git --version` and `uv --version` print a version.
 * `aws --version` prints 2.32.0 or higher.
-* `terraform version` prints 1.11 or higher in the 1.x series.
+* `terraform version` prints 1.11 or higher, but below 2.0.
 * The account ID command prints the account you expect.
 
 ## Permissions
@@ -118,14 +118,10 @@ Your AWS profile needs permission to create the resources `evalve up` lists befo
 * `ecr:DescribeRepositories` and `ecr:CreateRepository` for `evalve up`. `evalve down` needs `ecr:DescribeRepositories`.
 * `ecs:ListTasks`, `ecs:StopTask` and `ecs:DescribeTasks` for `evalve stop` and `evalve down`.
 
-:::caution[To confirm]
-The full list of AWS permissions a profile needs to deploy Evalve.
-:::
-
 ## If something goes wrong
 
 * **`Install aws and put it on PATH before running Evalve.`** (or the same message for `terraform`). Install the tool and open a new terminal so it is on your `PATH`.
-* **`Install Terraform 1.11 or newer in the 1.x series before running up.`** Install a newer Terraform 1.x.
+* **`Install Terraform 1.11 or newer in the 1.x series before running up.`** Install Terraform 1.11 or newer, but not 2.0 or later.
 
 ## Next
 

@@ -18,9 +18,9 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
    git clone https://github.com/evalve-app/evalve-deploy.git
    ```
 
-   If you clone over SSH, use `git@github.com:evalve-app/evalve-deploy.git`.
+   If you clone over SSH, use `git clone git@github.com:evalve-app/evalve-deploy.git`.
 
-2. Open the folder.
+2. Navigate to the folder.
 
    ```sh
    cd evalve-deploy
@@ -62,7 +62,7 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
 
 3. Enter your monthly cost estimate in USD, before credits, at the `Reviewed monthly AWS estimate in USD before credits:` prompt.
 
-   To skip the prompt, pass `--monthly-estimate <usd>` in step 2. For the example sizes in `us-east-1`, the estimate was `36.27` on November 10, 2026.
+   To skip the prompt, pass `--monthly-estimate <usd>` in step 2. For the example sizes in `us-east-1`, the estimate was `36.27` (on November 10, 2026).
 
 4. Read what `up` prints. It shows the AWS profile, account and region, the server and database sizes, the backup retention, the endpoint, and which Evalve backend it will deploy. Check that the account is the one you meant.
 
@@ -72,10 +72,14 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
 
 7. Copy the two addresses that `up` prints at the end.
 
-   * `https://<kitaru-server-hostname>` is the Bundled dashboard.
-   * `https://dashboard.<kitaru-server-hostname>` is the Evalve dashboard.
+   * `https://<server-hostname>` is the Bundled dashboard.
+   * `https://dashboard.<server-hostname>` is the Evalve dashboard.
 
    The Bundled dashboard is Kitaru's own dashboard. It is where you invite people. The Evalve dashboard is where devs work.
+
+:::note[What is Kitaru?]
+[Kitaru](../../../glossary/#kitaru) is the session-replay engine that Evalve is built on top of. It takes agent sessions, replays them with or without experiments and can apply evaluators to the outputs of those replays.
+:::
 
 :::note[What `evalve up` creates]
 A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a PostgreSQL database, an Elastic IP, secrets in AWS Secrets Manager, the S3 state bucket, and a private ECR (Elastic Container Registry) repository named `evalve-agent-images` for agent images. It also adds a security group for Loop tasks. See [Architecture](../../../case-study/#architecture) for how the pieces fit.
@@ -83,18 +87,16 @@ A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a
 
 ## Check that it worked
 
-Open `https://dashboard.<kitaru-server-hostname>`. You'll see the Evalve sign-in page. `up` waits for the dashboard to answer and fails if it does not.
+Open `https://dashboard.<server-hostname>`. You'll see the Evalve sign-in page. `up` waits for the dashboard to answer and fails if it does not.
 
 Next you sign in and invite your team. A new deployment has no agents and no demo data. The **Agents** page stays empty until a dev registers an agent in Kitaru.
 
 ## If something goes wrong
 
-* **`For the first deployment, pass --server-type and --database-class.`** Add both flags to the command.
 * **`up` stopped or you pressed Ctrl+C.** Run the same command with the same options again. Change any setting that AWS rejected.
 * **AWS rejects the backup retention.** `up` keeps database backups for seven days by default. A Free plan pilot account rejected that. Add `--backup-retention-days 1`.
 * **Terraform could not save its state to S3.** `evalve` prints the path of a local recovery file and blocks the next operation on that computer. Reconcile the recovery file with the S3 backend, then run the command again.
 * **The backend does not come up.** `up` ends with an error that points to `journalctl -u evalve-backend`. Kitaru and the dashboard keep running. Fix the cause and run `evalve up` again.
-* **Two people run commands at once.** Run Evalve commands from one computer at a time. Evalve takes a lock, and Terraform locks its state in S3.
 
 Later runs of `evalve up` read the sizes, hostname and backup retention from the saved state, so you do not repeat them.
 
