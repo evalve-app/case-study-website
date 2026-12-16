@@ -33,15 +33,15 @@ const trend = (before: number, after: number) => (after > before ? 'better' : af
   .grid { margin: 1.5rem 0; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; }
   table { display: table; width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); line-height: 1.35; }
   th, td { padding: 0.7rem 1rem; text-align: left; vertical-align: middle; }
-  thead th { background: var(--fig-result); color: var(--fig-on); font-weight: 600; }
+  thead th { background: var(--fig-result); color: var(--fig-result-on); font-weight: 600; }
   tbody th { font-weight: 500; }
   tr + tr :is(th, td), tbody tr:first-child :is(th, td) { border-top: 1px solid var(--border-border); }
   .tries { display: inline-flex; gap: 0.3rem; }
   .note { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; }
-  .better { color: var(--text-success-text); background: var(--tint-success-15); }
-  .worse { color: var(--text-warning-text); background: var(--tint-warning-30); }
-  .failing { color: var(--text-destructive-text); background: var(--tint-destructive-15); }
-  .same { color: var(--text-secondary-foreground); background: var(--surface-secondary); }
+  .better { color: var(--fig-pass-on); background: var(--fig-pass); }
+  .worse { color: var(--text-foreground); background: color-mix(in srgb, var(--fig-fail) 35%, var(--surface-card)); }
+  .failing { color: var(--fig-fail-on); background: var(--fig-fail); }
+  .same { color: var(--text-foreground); background: var(--surface-sidebar-accent); }
   @media (max-width: 40rem) {
     th, td { padding: 0.6rem 0.4rem; font-size: var(--sl-text-xs); }
     .note { padding-inline: 0.4rem; border-radius: var(--radius-md); }

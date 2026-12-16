@@ -32,16 +32,17 @@ const { rows } = Astro.props;
 <style>
   .review { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); }
   table { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 0.6rem; margin: -0.6rem 0; font-size: var(--sl-text-sm); line-height: 1.45; }
-  .said { --c: var(--fig-answer); }
-  .human { --c: var(--fig-session); }
-  .test { --c: var(--fig-eval); }
+  .said { --c: var(--fig-answer); --on: var(--fig-answer-on); }
+  .human { --c: var(--fig-session); --on: var(--fig-session-on); }
+  .test { --c: var(--fig-eval); --on: var(--fig-eval-on); }
   th, td { position: relative; padding: 0.7rem 0.8rem; text-align: left; vertical-align: middle; border: 0 solid var(--surface-card); }
+  td.said { background-color: color-mix(in srgb, var(--c) 35%, var(--surface-card)); }
   /* The gaps between columns hold the arrows. */
   .human { width: 37%; border-inline-width: 1.6rem; }
   .who { display: none; }
-  th, td { background: color-mix(in srgb, var(--c) 14%, var(--surface-card)); background-clip: padding-box; border-radius: var(--radius-lg); }
+  th, td { background: color-mix(in srgb, var(--c) 18%, var(--surface-card)); background-clip: padding-box; border-radius: var(--radius-lg); }
   .human { border-radius: calc(var(--radius-lg) + 1.6rem) / var(--radius-lg); }
-  th { padding-block: 0.5rem; font-weight: 600; color: var(--fig-on); background-color: var(--c); }
+  th { padding-block: 0.5rem; font-weight: 600; color: var(--on); background-color: var(--c); }
   th span { display: flex; align-items: center; gap: 0.45rem; }
   th :global(svg) { flex: none; width: 18px; height: 18px; }
   td.human::before, td.human::after { content: '→' / ''; position: absolute; top: 50%; translate: 0 -50%; width: 1.6rem; text-align: center; font-size: 1.1rem; line-height: 1; color: var(--text-secondary-foreground); }

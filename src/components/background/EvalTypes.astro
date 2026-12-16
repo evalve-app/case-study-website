@@ -22,7 +22,7 @@ const { answer, groups } = Astro.props;
         <p class="kind"><b>{name}</b><span>{note}</span></p>
         <div class="types">
           {types.map((t) => (
-            <div class="type" style={`--c:var(--fig-${t.human ? 'session' : 'eval'})`}>
+            <div class="type" style={`--c:var(--fig-${t.human ? 'session' : 'eval'});--on:var(--fig-${t.human ? 'session' : 'eval'}-on)`}>
               <p class="name"><Icon name={t.icon} /><b>{t.name}</b></p>
               <p class="verdict"><Mark pass={t.pass} /><span>{t.verdict}</span></p>
               <p><b>Good for</b>{t.goodFor}</p>
@@ -38,7 +38,7 @@ const { answer, groups } = Astro.props;
 <style>
   .kinds { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); font-size: var(--sl-text-sm); line-height: 1.45; }
   p { margin: 0; }
-  .answer { width: fit-content; max-width: 100%; margin-inline: auto; padding: 0.7rem 0.9rem; border-radius: 0.9rem; border-bottom-left-radius: 0.25rem; background: color-mix(in srgb, var(--fig-answer) 16%, var(--surface-card)); }
+  .answer { width: fit-content; max-width: 100%; margin-inline: auto; padding: 0.7rem 0.9rem; border-radius: 0.9rem; border-bottom-left-radius: 0.25rem; background: color-mix(in srgb, var(--fig-answer) 35%, var(--surface-card)); }
   .answer :global(code) { font-family: var(--font-mono); font-size: 0.9em; }
   .groups { display: flex; gap: 0.75rem; margin-top: 1rem; }
   /* A group with two types is twice as wide, so every type gets the same width. */
@@ -49,7 +49,7 @@ const { answer, groups } = Astro.props;
   .type { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 0.75rem 0.75rem; border: 1.5px solid var(--c); border-radius: var(--radius-md); background: var(--surface-card); overflow: hidden; }
   .type > p:not(.name, .verdict) { font-size: var(--sl-text-xs); }
   .type > p:not(.name, .verdict) b { display: block; color: var(--c); font-weight: 600; }
-  .name { display: flex; align-items: center; gap: 0.5rem; margin-inline: -0.75rem; padding: 0.5rem 0.75rem; color: var(--fig-on); background: var(--c); }
+  .name { display: flex; align-items: center; gap: 0.5rem; margin-inline: -0.75rem; padding: 0.5rem 0.75rem; color: var(--on); background: var(--c); }
   .verdict { display: flex; align-items: center; gap: 0.5rem; }
   @media (max-width: 40rem) {
     .groups { flex-direction: column; }

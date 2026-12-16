@@ -216,20 +216,30 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
 .chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
 
 /* Background figures (src/components/background, ChatSession): one colour per idea, the same in every figure.
-   Green and red are kept for pass and fail. --fig-on is the text colour on top of a solid --fig-* fill. */
+   Only blues, greys and the orange accent. Orange is kept for failures. Each --fig-*-on is the text colour on that fill. */
 :root {
-  --fig-session: #2f5bea; /* sessions, and the people in them */
-  --fig-agent: #c2410c;
-  --fig-answer: #0f766e;
-  --fig-eval: #7c3aed;
-  --fig-result: #334155;
-  --fig-on: #ffffff;
+  --fig-session: color-mix(in srgb, var(--brand-primary) 45%, #0f172a); /* sessions, and the people in them */
+  --fig-session-on: #ffffff;
+  --fig-agent: var(--text-archived-text);
+  --fig-agent-on: #ffffff;
+  --fig-answer: var(--chart-4);
+  --fig-answer-on: #0f172a;
+  --fig-eval: var(--brand-primary);
+  --fig-eval-on: var(--text-primary-foreground);
+  --fig-result: #0f172a;
+  --fig-result-on: #ffffff;
+  --fig-pass: var(--brand-primary);
+  --fig-pass-on: var(--text-primary-foreground);
+  --fig-fail: var(--brand-accent);
+  --fig-fail-on: #0f172a;
 }
 :root[data-theme='dark'] {
-  --fig-session: #7fa2ff;
-  --fig-agent: #ff9a52;
-  --fig-answer: #2dd4bf;
-  --fig-eval: #b79cff;
-  --fig-result: #cbd5e1;
-  --fig-on: #0f172a;
+  --fig-session: var(--chart-4);
+  --fig-session-on: #0f172a;
+  --fig-agent: var(--status-archived);
+  --fig-agent-on: #0f172a;
+  --fig-answer: var(--brand-chevron-back);
+  --fig-answer-on: #ffffff;
+  --fig-result: #475569;
+  --fig-result-on: #ffffff;
 }
