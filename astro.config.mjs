@@ -64,6 +64,7 @@ export default defineConfig({
               label: 'How Evalve works',
               items: [
                 { label: 'Philosophy', link: '/case-study/#the-4-guiding-principles' },
+                { label: 'How Evalve uses Kitaru', link: '/case-study/#how-evalve-uses-kitaru' },
                 {
                   label: 'Architecture',
                   items: [
