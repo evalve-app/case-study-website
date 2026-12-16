@@ -1,533 +1,199 @@
 ---
-title: Case Study
+title: Overview
 description: How Evalve takes an AI agent from failing to passing by running the improvement loop for you.
-prev:
-  link: /case-study/#bonus-features
-  label: Bonus features
-next:
-  link: /guides/quick-start/
-  label: Quick Start
+head:
+  # Sends old links like /case-study/#runtime to the page that section is on now.
+  - tag: script
+    attrs:
+      src: /case-study-anchors.js
 ---
 
-import ArchMap from '../../../components/archmap/ArchMap.astro';
-import GuidingPrinciples from '../../../components/GuidingPrinciples.astro';
-import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
-import Decision from '../../../components/Decision.astro';
-import DetailList from '../../../components/DetailList.astro';
-import AgentCompare from '../../../components/results/AgentCompare.astro';
-import RunsGrid from '../../../components/results/RunsGrid.astro';
-import NewSessionResults from '../../../components/results/NewSessionResults.astro';
-import JudgeGrid from '../../../components/results/JudgeGrid.astro';
-import ComputeSizing from '../../../components/results/ComputeSizing.astro';
-import Roadmap from '../../../components/roadmap/Roadmap.astro';
 import ChatSession from '../../../components/ChatSession.astro';
-import QuoteCard from '../../../components/QuoteCard.astro';
-import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
-import LoopStrip from '../../../components/workflow/LoopStrip.astro';
-import LoopCycle from '../../../components/workflow/LoopCycle.astro';
+import EvalCheck from '../../../components/background/EvalCheck.astro';
+import EvalTypes from '../../../components/background/EvalTypes.astro';
+import FlowStrip from '../../../components/background/FlowStrip.astro';
+import PromptChange from '../../../components/background/PromptChange.astro';
+import PassGrid from '../../../components/background/PassGrid.astro';
+import HumanReview from '../../../components/background/HumanReview.astro';
+import OutputCompare from '../../../components/background/OutputCompare.astro';
 
 AI agents can be confidently wrong. Ask the same question again, and the very same agent might get it right. That’s what makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more often. You also have to check that it still handles the requests it was already good at.
 
 Evalve is a self-hosted tool that runs those tests for you. It tries one change at a time and checks whether the agent gets better across a range of real interactions.
 
-## Why Evalve
+Developers build AI agents, programs that answer customers, write code or carry out tasks on their own. Before people rely on an agent, its developers need to know where it makes mistakes.
 
-### The Problem
+StudyBot is a chat assistant that tutors students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](./proving-it-works/).
 
-Devs build AI agents, programs that answer customers, write code or carry out tasks on their own. At some point, they have to decide whether those agents are good enough for people to rely on. That depends on where the agents make mistakes and what happens when they do.
+## Sessions
 
-StudyBot is one of them. It’s a chat assistant that tutors students in JavaScript. It helps students learn concepts, debug their code and work through exercises. If StudyBot gives a convincing explanation that’s wrong, a student can walk away thinking they understood the code.
+A **recorded session** captures an interaction, including what the user asked and how the agent responded. In this one, a student asks StudyBot about a loop.
 
-A **recorded session** captures what happened during an interaction, including what the user asked and how the agent responded. Here’s a StudyBot session that went wrong.
-
-<ChatSession verdict="Fail">
+<ChatSession title="Example StudyBot session">
   <Fragment slot="student">
 
-  What does this loop print, and why?
+  What does this code log, and why?
+
+  ```js
+  const fns = [];
+  for (let i = 0; i < 3; i++) {
+    fns.push(() => i);
+  }
+  console.log(fns.map((fn) => fn()));
+  ```
 
   </Fragment>
   <Fragment slot="agent">
 
-  …a new block-scoped instance of `i` is created for each iteration of the loop…
-
-  The final output printed by `console.log` is: `[3, 3, 3]`
+  It logs `[3, 3, 3]`, because all three functions share one `i`.
 
   </Fragment>
 </ChatSession>
 
-StudyBot correctly explained that each trip through the loop gets its own `i`, then said the code logs `[3, 3, 3]`. It actually logs `[0, 1, 2]`. To see how often StudyBot gets questions like this wrong, we need a way to grade its answers across many sessions.
+StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. Here’s that session as a diagram, which we’ll add to as we go.
+
+<FlowStrip
+  frame="Recorded session"
+  steps={[
+    { icon: 'user', name: 'Student’s question', note: 'What does this code log?' },
+    { icon: 'bot', name: 'StudyBot' },
+    { icon: 'chat', name: 'Answer', note: 'It logs [3, 3, 3]' },
+  ]}
+/>
+
+## Evals
+
+An **eval** is a test you write to check whether an agent’s response meets your criteria.
+
+<FlowStrip steps={[
+  { icon: 'record', name: 'Recorded session', note: 'question and answer' },
+  { icon: 'checks', name: 'Eval', note: 'checks the answer', isNew: true },
+  { icon: 'verdict', name: 'Pass or fail', isNew: true },
+]} />
+
+The simplest eval is a rule in code. It’s **deterministic**, so the same answer always gets the same verdict. This one looks for the right output.
+
+<EvalCheck
+  name="Code rule"
+  rule="The answer must contain <code>[0, 1, 2]</code>"
+  answers={[
+    { answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', pass: false, note: 'The right output is missing.' },
+    { answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.', pass: true, note: 'The right output is there, but the reason is still wrong.' },
+  ]}
+/>
+
+The second answer passes, but its reason is still wrong. We only know that because a person read it.
+
+That’s why **human review** comes first. Reading sessions yourself shows you the ways your agent fails, called its **failure modes**. Those tell you which evals to write.
+
+<HumanReview rows={[
+  { answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', failure: 'The output is wrong', evalName: 'Code rule', check: 'The answer must contain <code>[0, 1, 2]</code>' },
+  { answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.', failure: 'The output is right, but the reason is wrong', evalName: 'LLM-as-judge', check: 'The output and the reason must both be right' },
+  { answer: 'Before we get to your loop, let’s go over what an array is…', failure: 'It explains things the student didn’t ask about', evalName: 'LLM-as-judge', check: 'The answer must stick to the question' },
+]} />
+
+A person can’t read every answer, though. An **LLM-as-judge** is another large language model that grades answers against the criteria you give it. This one checks the reason too.
+
+<EvalCheck
+  name="LLM-as-judge"
+  rule="The output and the reason must both be right"
+  answers={[
+    {
+      answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.',
+      checks: [
+        { name: 'Output', pass: true, note: 'right' },
+        { name: 'Reason', pass: false, note: 'each function gets its own i' },
+      ],
+      pass: false,
+      note: 'The answer fails',
+    },
+  ]}
+/>
+
+Judges are **non-deterministic**. They can give the same answer a different verdict the next time. Here’s how each type of eval grades that second answer.
+
+<EvalTypes
+  answer="It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>."
+  groups={[
+    {
+      name: 'Deterministic',
+      note: 'Same answer, same verdict',
+      types: [
+        { icon: 'code', name: 'Code rule', pass: true, verdict: 'Output found', goodFor: 'Exact checks, like an output or a format', limit: 'Can’t tell if the reason is right' },
+      ],
+    },
+    {
+      name: 'Non-deterministic',
+      note: 'The verdict can change',
+      types: [
+        { icon: 'spark', name: 'LLM-as-judge', pass: false, verdict: 'Wrong reason', goodFor: 'Reading lots of explanations quickly', limit: 'Can misjudge an answer' },
+        { icon: 'user', name: 'Human judge', pass: false, verdict: 'Wrong reason', goodFor: 'Finding new failure modes and deciding what a good answer is', limit: 'Slow, and people can disagree', human: true },
+      ],
+    },
+  ]}
+/>
+
+Evals only catch the failures you thought to test for, so keep reading sessions to find new ones. People also check the judge itself, as [we did with StudyBot’s](./proving-it-works/#can-we-trust-the-judge).
+
+## Replay evals
+
+Now we want to fix that answer. To **replay** a session, we ask a changed version of the agent the same question. A **replay eval** grades the new answer.
+
+<FlowStrip steps={[
+  { icon: 'user', name: 'Same question', note: 'from the session' },
+  { icon: 'bot', name: 'Changed StudyBot', isNew: true },
+  { icon: 'chat', name: 'New answer', isNew: true },
+  { icon: 'checks', name: 'Same eval' },
+  { icon: 'verdict', name: 'Pass or fail' },
+]} />
+
+Here, the change is one new line in StudyBot’s system prompt.
+
+<PromptChange
+  line="Trace the code before giving your answer."
+  before={{ answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', pass: false }}
+  after={{ answer: 'It logs <code>[0, 1, 2]</code>, because each trip through the loop gets its own <code>i</code>.', pass: true }}
+/>
 
-An **eval** is a test you write to check whether an agent’s response meets your criteria. For StudyBot, our eval uses another large language model to read the student’s question and StudyBot’s answer, then decide whether the answer passes. We call that model an **LLM-as-judge**. To pass, StudyBot had to give the right output and explain why the code produces it.
+It passes, but an agent can answer differently each time. So we replay the session three times with each prompt.
 
-We graded a second answer to the same question with the same eval. This time, StudyBot passed, even though we hadn’t changed anything. To tell whether an edit helps, we need to replay the same sessions several times with each version and compare how often they pass.
+<PassGrid rows={[
+  { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
+]} />
 
-#### Today's replay-based eval workflow
+The original prompt passed once too, so one pass could be luck. Three out of three is a better sign.
 
-Here’s what an engineer does each time they want to test a change by hand.
+## Experiments
 
-1. **Create an Experiment.** An Experiment tests a change, like an edit to the system prompt. Start by measuring the agent as it is today so you have a baseline to compare against.
-2. **Replay.** Feed the recorded inputs back to the agent with the change in place and collect its new responses.
-3. **Evaluate.** Run your evals on the new responses to see which sessions passed and which failed.
-4. **Diagnose.** Guess why the agent failed, and decide what to change next.
+A change that fixes one question can break another. An **Experiment** tests one change on a group of recorded sessions, usually several times each.
 
-After each round, the engineer has to look through the failures and decide whether to keep the change, revise it, or try something else. Every new idea means replaying the same sessions, grading the answers, and reviewing the results again. The work adds up with each round, and it can take a while to find a fix you trust.
+<FlowStrip steps={[
+  { icon: 'repeat', name: '4 sessions', note: '3 tries each', isNew: true },
+  { icon: 'bot', name: 'Changed StudyBot' },
+  { icon: 'chat', name: '12 new answers', isNew: true },
+  { icon: 'checks', name: 'Same eval' },
+  { icon: 'grid', name: 'Grid of results', isNew: true },
+]} />
 
-<ManualWorkflow />
+Here’s the same grid with three more sessions.
 
-For our StudyBot, an engineer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. 
+<PassGrid rows={[
+  { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
+  { session: 'this keyword', original: [true, true, true], changed: [true, true, true], note: 'Same' },
+  { session: 'Copying objects', original: [true, true, true], changed: [true, false, true], note: 'Slightly worse' },
+  { session: 'Promises', original: [false, false, false], changed: [false, false, false], note: 'Still failing' },
+]} />
 
-They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need.
+Promises still fail every time. To **diagnose** why, we open a failed answer and look for the mistake.
 
-They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
+<OutputCompare said={['C', 'A', 'B']} actual={['C', 'B', 'A']}>
 
-They do this check again, because a pass on one replay might just be luck.
+```js
+setTimeout(() => console.log('A'), 0);
+Promise.resolve().then(() => console.log('B'));
+console.log('C');
+```
 
-#### What's Wrong With That Workflow?
+</OutputCompare>
 
-Even then, after all that manual labor you may still not find something that works (ouch).
-
-Each trip around this loop takes an engineer's time and focus.
-
-As mentioned before, each Experiment should be repeated before the results can be trusted too.
-
-That makes every attempt even more expensive.
-
-***The results:***
-
-* Teams get fewer attempts at improving an agent
-* Many give up early or ship a *"looks good enough"* agent
-
----
-
-### How Evalve solves it
-
-Evalve automates the manual workflow above. It proposes a change, tests it on recorded sessions, and uses the results to decide what to try next. We call this automated process a Loop.
-
-StudyBot can answer the same question differently each time. It can get a question right once and miss it the next time. To check whether a change holds up, Evalve replays the same sessions several times for each proposed prompt or model change. The Experiment that produced more consistent passing results has a higher Reliability Score. 
-
-<LoopCycle />
-
-Say you want StudyBot to answer questions more reliably. For this Loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct. A Loop then goes like this:
-1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
-2. **Score:** Evalve combines the session results into one score for the Experiment.
-   * For each session, Evalve measures how consistently it passes across Runs.
-   * The average of those scores across all the evaluated sessions is the reliability score.
-   We use pass^k, the metric introduced in the τ-bench paper, to calculate reliability score.
-3. **Target:** The target is the score a winner has to reach. By default, a winner has to close 75% of the gap between the control score and 100%.
-4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment. Evalve replays and scores the sessions with that change.
-   * The coding agent might notice that StudyBot gives an answer before tracing the code. It adds a line to StudyBot’s system prompt: “Trace the code before giving your answer.”
-5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
-6. **Confirm:** When an Experiment reaches the target, Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop ends once Evalve confirms a winning Experiment. If the Loop hits a limit on the number of Experiments, cost, or time first, Evalve stops and keeps a record of the best Experiment and everything it tried.
-8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
-
-<LoopStrip />
-
-We ran a real Loop like this on StudyBot. See how it went in [Proving it Works](#proving-it-works).
-
-{/* Hidden for now: "How a Loop runs" subsection.
-#### How a Loop runs
-
-A developer picks an agent, a collection of real [sessions](../glossary/#session), and the [evals](../glossary/#eval--evaluation) that define what *"good"* agent behavior looks like.
-
-Their coding agent starts a [Loop](../glossary/#loop) through the Evalve [MCP](../glossary/#mcp) (Model Context Protocol).
-
-The developer can follow along on the Evalve dashboard. Either way, they end up with a clear result: a winner and an optional draft PR *(or a best Experiment and a record of what was tried)*.
-
-Click through the diagram to follow one Loop from the control to the final report.
-
-<ArchMap />
-*/}
-
-### Deploying Evalve
-
-Evalve provides an easy deployment to AWS. 
-
-The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
-
-Once deployed, the admin can manage it with a few commands:
-
-- `evalve stop` stops the server (the EC2 instance) while no one is using it, and `evalve start` starts it again. An elastic IP keeps its address the same, so the dashboard URLs still work.
-- `evalve down` saves a snapshot and removes the running parts. Your agent images stay.
-- `evalve up --restore` brings everything back from that snapshot.
-
-Developers then sign in through an invite link and connect their agents with an API key they create from the dashboard.
-
-Since Evalve is self-hosted, the server, the database and the secrets are in *your* AWS account. The recorded sessions are stored there. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
-
-:::note[Looking for More?]
-Find out what's being deployed at: ([How Evalve Works < Architecture](../case-study/#architecture))
-:::
-
----
-
-### Is Evalve for you?
-
-Every tool has trade offs, and Evalve is no different. A **trade off** is the cost that comes attached to a given benefit.
-
-#### Trade offs
-
-Each row is a benefit Evalve gives you and the cost that comes with it.
-
-| Benefit | Cost |
-| --- | --- |
-| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
-| **Automation after your team's taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
-| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
-| **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
-
-#### Is this you?
-
-Evalve is *not* for you if:
-
-* you need to debug why one session failed
-* you don't have evals you trust yet
-* you need a deployment built for production scale or compliance
-* you can't get an AWS account and someone to run the deployment
-
-Evalve is a good fit if your agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or you could solve it by hand in one round, the costs probably outweigh the benefit.
-
----
-
-## How Evalve works
-
-<h3 id="the-4-guiding-principles">Evalve’s Guiding Principles</h3>
-
-<GuidingPrinciples />
-
----
-
-### How Evalve uses Kitaru
-
-Evalve is built on Kitaru, an open-source replay-based eval engine. Kitaru records, replays, and evaluates AI agent sessions.
-Evalve uses the replays to test changes automatically and check whether each one really improves the agent.
-
-The Kitaru server is part of the Evalve deployment. To get StudyBot ready for a Loop, we registered it with Kitaru and wrapped its code with a Kitaru adapter. The adapter records StudyBot’s live sessions and lets Evalve replay StudyBot with an Experiment’s change applied.
-
-For Kitaru setup, use the getting started guide: [Connect your agent](https://evalve.app/guides/devs/connect-your-agent/).
-
----
-
-### Architecture
-
-Evalve has four parts, and all of them except the clients live in *your* AWS account:
-
-<DetailList>
-
-- **Two clients:** the Evalve [MCP](../glossary/#mcp) and the Evalve dashboard.
-
-  The MCP runs on a developer's laptop and hands their coding agent the tools to start a [Loop](../glossary/#loop), propose changes and read results. The dashboard is a web app where you set up a Loop and watch it go.
-
-- **One EC2 instance:** a virtual server running three services.
-
-  Those are Caddy, the Kitaru server and the Evalve backend.
-
-- **Two data stores:** Amazon RDS and Amazon ECR.
-
-  RDS holds the databases, and ECR holds the agent images.
-
-- **Fargate containers:** where your sessions get replayed.
-
-  They only exist while a Loop needs them.
-
-</DetailList>
-
-We'll take it one piece at a time: setting it up, packaging your agent, then running a Loop. Want to see everything at once? The [full system map](#full-system-map) is in the appendix.
-
-#### Setup and deployment
-
-It starts with one command. Your AWS or sys admin runs `evalve up`, and the Evalve CLI builds everything you see inside the AWS account below.
-
-<ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. The coding agent and the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
-
-<DetailList>
-
-1. **The Evalve CLI** runs on the admin's laptop.
-
-   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. Need to pause it, tear it down or bring it back? Same CLI.
-
-2. **The two clients** connect over HTTPS.
-
-   Your coding agent goes through the Evalve MCP, and the dashboard opens in any browser.
-
-3. **The EC2 instance** runs the three services.
-
-   Caddy is the front door, and the only one open to the internet. It serves the dashboard and sends every other request to the right place: the Kitaru server for sessions, replays and evals, or the Evalve backend for a Loop's state and rules.
-
-4. **Amazon RDS** holds two PostgreSQL databases.
-
-   One is for Kitaru, the other is for Evalve.
-
-5. **Fargate** runs one container for each running Loop.
-
-   It's built from your agent image in ECR *(more on that image next)*.
-
-</DetailList>
-
-<Decision
-  question="Why put three services on one EC2 instance?"
-  instead="A separate server, or an always-on Fargate service, for the Evalve backend."
-  cost="All the eggs are in one basket. If the instance goes down, the dashboard, Kitaru and every Loop wait for it to come back."
->
-
-Evalve is built for a small team, and its backend mostly answers short requests. That's not enough work to justify paying for a second server and the networking between them. With the example sizes in our guide, the whole deployment costs [about $36 a month](../guides/admins/before-you-install/#what-evalve-costs) before any Loops run.
-
-</Decision>
-
-<Decision
-  question="Why two databases on one RDS instance?"
-  instead="Adding tables to Kitaru's database, running a second RDS instance, or keeping a SQLite file on the server."
-  cost="Both databases share one instance in one Availability Zone, so if it goes down, they go down together."
->
-
-Kitaru's database belongs to Kitaru. An upgrade can change it, and any Loop data we kept in there could get changed or lost along the way. So Evalve gets its own database.
-
-Keeping both on one RDS instance means one bill, and one snapshot that brings them both back to the same moment.
-
-</Decision>
-
-#### Agent image
-
-Replaying a session means actually running your agent again, this time in AWS. To get it there, your agent is packed into a container image: its code and everything it needs to run, in one package that behaves the same anywhere.
-
-That image is built from your **agent repository**, the Git repo that holds your agent's code *(that's the agent you're improving, like StudyBot, not your coding agent)*.
-
-The price of admission is a Dockerfile that starts from Kitaru's worker image, because that's where the program that runs replays comes from. It can sit right beside a Dockerfile you already have. Evalve only uses this image for replays, so your production deployment stays exactly as it is.
-
-<ArchDiagram name="image-build" label="On the developer's laptop, the Evalve MCP builds an agent image from the agent repository. It gets a push credential from the Evalve backend, pushes the image to Amazon ECR, and registers the image digest as a new agent version in the Kitaru server." />
-
-<DetailList>
-
-1. **The agent repository** holds everything the image is built from.
-
-   That's your agent's code, the Dockerfile and the locked dependencies.
-
-2. **The Evalve MCP builds the image** on the developer's laptop, when their coding agent asks for it.
-
-   It builds from your latest commit, so commit your changes first or they'll be left out. It also adds the Supervisor, a small Evalve program that starts the workers.
-
-3. **The MCP pushes the image to ECR.**
-
-   The Evalve backend hands it a temporary credential that can push images, but can't delete them.
-
-4. **The MCP registers a new agent version in Kitaru.**
-
-   It's saved with the Git commit and the image's digest *(a unique fingerprint of what's inside)*. When a Loop runs, it runs that exact image.
-
-</DetailList>
-
-<Decision
-  question="Why build on the developer's laptop?"
-  instead="Building images in a CI pipeline."
-  cost="Every developer needs Docker or Podman. And if you're on an ARM Mac, builds are slow, because your laptop has to emulate the x86 processor the image is made for."
->
-
-It's the least to set up. Developers only need their Kitaru API key, not an AWS login, and your team has no build service to run or pay for.
-
-</Decision>
-
-<Decision
-  question="Why tie each agent version to one exact image?"
-  instead="Downloading and installing the agent's source code each time a container starts."
-  cost="Change your agent's code and you need a new build. Same goes for upgrading the Kitaru server."
->
-
-If the code shifts between replays, you can't tell whether your change helped or the code did. So every replay in a Loop runs the same image.
-
-An Experiment only changes the system prompt or the model, and Evalve swaps that in when the replay runs. No rebuild needed.
-
-</Decision>
-
-#### Runtime
-
-Now for the fun part. When a Loop starts, the Evalve backend starts a container from your agent image on Fargate, an AWS service that runs containers without a server for you to manage. This is where your sessions get replayed and scored.
-
-<ArchDiagram name="runtime" label="The Evalve backend starts a Fargate container from the agent image in Amazon ECR. Inside it, a Supervisor starts one worker for each Replay. Workers claim Replays from the Kitaru server, run the agent on a saved session, score the result with evaluators and report back. The agent and any LLM-as-Judge call model providers outside AWS." />
-
-<DetailList>
-
-1. **The Evalve backend starts the container.**
-
-   The container pulls your agent image from ECR.
-
-2. **Workers claim their Replays from Kitaru.**
-
-   The Supervisor starts one worker for each Replay, with up to 10 going at the same time.
-
-3. **Each worker replays one saved session** through your agent.
-
-   The Experiment's prompt or model change is applied first. Then your agent calls its model provider, just like it would in production.
-
-4. **Evaluators score the result.**
-
-   If the eval is an LLM-as-Judge, that's another call to a model provider. The worker reports back to Kitaru, and the Evalve backend collects the results to score the Experiment.
-
-</DetailList>
-
-<Decision
-  question="Why Fargate?"
-  instead="Running replays on the EC2 instance, or installing the agent from source in AWS CodeBuild."
-  cost="You wait for a container to start. In our end-to-end test, that took 29 to 52 seconds."
->
-
-Replays come in bursts. A server big enough for them would spend most of its life doing nothing, and you'd pay for it anyway. With Fargate you only pay while a container is running, and Evalve can [size each one to the cohort](#dynamic-compute).
-
-It also keeps your agent's code off the EC2 instance, which can read the deployment's secrets.
-
-</Decision>
-
-<Decision
-  question="Why one container per Loop?"
-  instead="Starting a new container for every Experiment."
-  cost="You pay for up to 15 minutes of idle time while the container waits for the next Experiment. Replays also share the container. They're kept apart so they don't mess with each other's results, but that isn't a security boundary."
->
-
-Every Experiment in a Loop uses the same image, so why wait for a new container each time? One container can handle them all, and you only sit through the startup once. If it waits too long for the next Experiment, it shuts down, and the Loop starts a new one when it needs it.
-
-</Decision>
-
-<Decision
-  question="Why a public subnet?"
-  instead="A private subnet that reaches the internet through a NAT gateway."
-  cost="Each container gets a public IP address, though its security group blocks all incoming connections."
->
-
-Your agent has to reach its model provider over the internet. Doing that from a private subnet takes a NAT gateway, at about $33 a month. That would nearly double the bill for a small deployment.
-
-</Decision>
-
-## Proving it Works
-
-We tested it on StudyBot. Our team reviewed 60 real StudyBot sessions on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
-
-We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
-
-:::note[What is pass²?]
-It's our reliability score. Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
-:::
-
-### Which coding agent drives best?
-
-A Loop needs a coding agent to suggest each change. We tested five coding agents on the same 30 Loop sessions with the same judge and 99% target.
-
-<AgentCompare />
-
-Opus and Neon both reached 100%. Luna finished next at 96.7%, followed by Astra at 94.4% and Sol at 93.3%. We confirmed Opus’s Experiment 5 and tested it on new sessions below.
-
-### Confirming the winner
-
-One great score could still be luck. Experiment 5 had to qualify across three Runs, then confirm the result across three more. Each Run replayed all 30 Loop sessions.
-
-<RunsGrid />
-
-On the Loop sessions, that's 62.2 points above the control's 37.8%.
-
-### Testing on new sessions
-
-Experiment 5 was Opus’s fifth attempt to improve StudyBot. It produced the winning version, which scored 100% on the sessions the Loop used to find it. We then tested that version on the sessions held out from the Loop.
-
-:::note[Why keep half the sessions aside?]
-If you only test on the sessions the Loop worked on, a change can look great just because it targeted those exact cases. The new sessions check that the fix works across a broad range of sessions, not just the ones the Loop worked on.
-:::
-
-We replayed the 30 new sessions with the original StudyBot and the version with Opus’s changes. Each version got three tries per session.
-
-<NewSessionResults />
-
-On the new sessions, the winning version passed 87 of its 90 answers (96.7%), with 28, 30 and 29 passes across the three Runs. Its reliability score was 94.4% because it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
-
-Nobody on our team wrote the winning changes. Opus proposed them over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
-
-Each Experiment tests one change. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
-
-Together, those changes more than doubled StudyBot's reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
-
-Original StudyBot was a coin flip on a lot of sessions. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
-
-### Can we trust the judge?
-
-Every score in this case study comes from an automated LLM-as-judge that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against human grading by our team.
-
-#### How we checked
-
-1. The original StudyBot and the winning version each answered the original 60 questions again.
-2. We shuffled the 120 answers and hid which agent wrote each one, so no one could favor either agent.
-3. The team graded all 120 answers by hand.
-4. Each question got one verdict. A question fails if either of its two answers failed.
-
-#### What we found
-
-The judge matched our grading on **119 of 120 answers (99.2%)**. The one disagreement was **Q48**, a question about microtask ordering. The judge was stricter than we were about some of the wording in the answer.
-
-<JudgeGrid />
-
-:::note[What these results don't show]
-This is one agent, one benchmark and 60 sessions. On new sessions, we only tested the model change and the prompt change together, so we can't say how much each one helped. And the judge check used new answers to questions we already knew, so it doesn't show how the judge does on brand-new questions.
-:::
-
-## Going further
-
-### Bonus features
-
-The cherry-on-top features that aren't illustrated in the Loop steps, but are major parts of the Evalve experience.
-
-#### LLM Price Catalog
-
-Loops have cost limits, but a limit is only useful if Evalve knows what's being spent. A Loop's spend counts the model calls your agent makes during each replay, plus the calls an LLM-as-judge makes if your eval uses one. It doesn't include the coding agent that drives the Loop.
-
-Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call's token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
-
-The result is a spend number close to the real bill.
-
-#### Dynamic Compute
-
-When a Loop starts, Evalve counts the sessions in the cohort and uses that number to choose how much CPU and memory to allocate. Small cohorts can run with fewer resources. Larger cohorts get more capacity so they can replay more sessions in parallel.
-
-<ComputeSizing />
-
-### Future work
-
-Evalve is just getting started. Here's where we're headed next.
-
-<Roadmap />
-
-## Try Evalve
-
-The [Quick Start](../guides/quick-start/) guide walks you through running Evalve.
-
-## Appendix
-
-### Full system map
-
-Here it is: the three [Architecture](#architecture) diagrams in one picture, plus the details they leave out, like logs, secrets and everything outside AWS.
-
-<ArchDiagram name="full-map" label="Every component of Evalve. The developer's laptop has a browser, a coding agent with the Evalve MCP, git and Docker or Podman. The sys admin's laptop has the Evalve CLI. The team's AWS account has an EC2 instance with Caddy, the dashboard files, the Kitaru server and the Evalve backend, plus Fargate containers, two databases in Amazon RDS, Secrets Manager, ECR, CloudWatch Logs and S3. Outside AWS are the release downloads, the LLM price catalog, the model providers and GitHub. The list below describes how they connect." />
-
-<DetailList>
-
-1. **The developer's laptop** is where you start Loops, follow along and build your agent image.
-
-   When a Loop passes, your coding agent can open a draft PR *(if you opted in)*, using your own GitHub login.
-
-2. **The AWS or sys admin's laptop** runs the Evalve CLI.
-
-   The CLI sets up the deployment and looks after it.
-
-3. **The EC2 instance** takes every request through Caddy, even the ones from the Fargate containers.
-
-   When the Evalve backend calls Kitaru, it does it as the person who made the request, so it doesn't need a Kitaru key of its own.
-
-4. **Fargate containers** do the replaying.
-
-   They claim Replays, run your agent and the evaluators, and send their logs to CloudWatch.
-
-5. **The other AWS services** hold everything that has to outlive a container or the EC2 instance.
-
-   That means databases and their snapshots in RDS, agent images in ECR, keys and passwords in Secrets Manager, logs in CloudWatch, and the deployment's Terraform state in S3.
-
-6. **Outside AWS** is everything Evalve talks to but doesn't run.
-
-   That's the places it downloads Evalve and Kitaru releases from, the catalog of LLM prices, the model providers and GitHub.
-
-</DetailList>
+StudyBot ran the timer before the promise, but JavaScript runs the promise first. That gives us an idea for the next Experiment.

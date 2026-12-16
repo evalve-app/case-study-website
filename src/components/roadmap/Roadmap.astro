@@ -50,30 +50,30 @@ const endRoad = `M${32 + swing(stops.length)} 0 C ${32 + swing(stops.length)} 20
   .stop { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr); align-items: center; min-height: 7rem; margin: 0; }
   .path { position: absolute; top: 0; bottom: 0; left: 50%; width: 4.5rem; transform: translateX(-50%); }
   .path svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  /* The trail is a little road: a dark edge, a gray surface and a dashed yellow center line. */
+  /* The trail is a little road: a dark edge, a gray surface and a dashed center line. */
   .path path { fill: none; stroke-linecap: butt; vector-effect: non-scaling-stroke; }
-  .path .edge { stroke: color-mix(in srgb, var(--text-muted-foreground) 70%, var(--surface-card)); stroke-width: 20; }
-  .path .surface { stroke: color-mix(in srgb, var(--text-muted-foreground) 40%, var(--surface-card)); stroke-width: 16; }
-  .path .lane { stroke: var(--status-warning); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: butt; }
+  .path .edge { stroke: var(--text-muted-foreground); stroke-width: 20; }
+  .path .surface { stroke: color-mix(in srgb, var(--text-muted-foreground) 65%, var(--surface-card)); stroke-width: 16; }
+  .path .lane { stroke: var(--surface-card); stroke-width: 2; stroke-dasharray: 8 8; stroke-linecap: butt; }
 
   /* Map pins: a teardrop with the number inside. */
   .pin { grid-column: 2; grid-row: 1; justify-self: center; position: relative; z-index: 1; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; background: var(--brand-primary); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 4px var(--surface-card), var(--shadow-sm); }
   .pin > span { transform: rotate(45deg); color: var(--surface-card); font-weight: 800; font-size: var(--sl-text-sm); line-height: 1; }
-  .pin.here { background: var(--brand-accent); }
+  .pin.here { background: var(--fig-session); }
   .pin.here > span { font-size: 1rem; }
 
-  .card { grid-row: 1; background: var(--surface-card); border: 2px solid var(--tint-primary-30); border-radius: var(--radius-xl); padding: 0.7rem 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease; }
+  .card { grid-row: 1; background: var(--surface-card); border: 2px solid var(--brand-primary); border-radius: var(--radius-xl); padding: 0.7rem 0.95rem; display: flex; flex-direction: column; gap: 0.25rem; box-shadow: var(--shadow-sm); transition: transform 0.2s ease; }
   .card b { font-size: var(--sl-text-base); display: inline-flex; align-items: center; gap: 0.4rem; }
   .card > span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
   .icon { font-size: 1.15em; }
-  .start .card { grid-column: 1; text-align: right; transform: rotate(-1.5deg); border-color: var(--brand-accent); }
+  .start .card { grid-column: 1; text-align: right; transform: rotate(-1.5deg); border-color: var(--fig-session); }
   .start .card b { justify-content: flex-end; }
   .left .card { grid-column: 1; transform: rotate(-1.2deg); }
   .right .card { grid-column: 3; transform: rotate(1.2deg); }
   .card:hover { transform: rotate(0) translateY(-2px); }
 
   .end { min-height: 4rem; }
-  .x { grid-column: 2; grid-row: 1; justify-self: center; align-self: end; position: relative; z-index: 1; color: var(--brand-accent); font-size: 2.2rem; font-weight: 900; line-height: 1; }
+  .x { grid-column: 2; grid-row: 1; justify-self: center; align-self: end; position: relative; z-index: 1; color: var(--text-foreground); font-size: 2.2rem; font-weight: 900; line-height: 1; }
 
   @media (max-width: 40rem) {
     .path .edge { stroke-width: 16; }

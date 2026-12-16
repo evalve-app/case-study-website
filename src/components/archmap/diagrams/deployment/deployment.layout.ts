@@ -1,6 +1,6 @@
 import type { Layout } from '../../types';
 
-// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/index.mdx.
+// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/architecture.mdx.
 export default {
   id: 'deployment',
   box: [908, 504], minw: 680,
@@ -34,7 +34,7 @@ export default {
     { d: 'M561,200V156', st: '' },
     { d: 'M636,124H706', st: '' },
     { d: 'M636,232H706', st: '' },
-    { d: 'M561,264V350', st: '', l: [569, 305, 'starts and stops', 's'] },
+    { d: 'M561,264V350', st: '', l: [569, 301, 'starts and stops', 's'] },
     { d: 'M636,375H706', st: '', l: [671, 367, 'pulls', 'm'] },
   ],
   badges: [[28, 54, 1], [28, 214, 2], [28, 310, 2], [320, 64, 3], [690, 64, 4], [320, 316, 5]],

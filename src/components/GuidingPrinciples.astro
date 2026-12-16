@@ -97,20 +97,19 @@ const principles = [
     place-items: center;
     min-height: 6.5rem;
     padding: 0.75rem;
-    background-color: var(--surface-accent);
-    background-image: radial-gradient(var(--border-input) 1px, transparent 1px);
+    background-color: color-mix(in srgb, var(--fig-answer) 22%, var(--surface-card));
+    background-image: radial-gradient(color-mix(in srgb, var(--fig-answer) 60%, var(--surface-card)) 1px, transparent 1px);
     background-size: 0.75rem 0.75rem;
     border-bottom: 1px solid var(--border-border);
     color: var(--brand-primary);
   }
 
-  .criteria { background-color: color-mix(in srgb, var(--brand-accent) 9%, var(--surface-card)); }
   .sequence { display: flex; align-items: center; gap: clamp(0.25rem, 1vw, 0.6rem); max-width: 100%; }
   .connector { flex: none; font-size: 1.15rem; line-height: 1; }
 
   .node, .checklist, .matrix, .replays {
     background: var(--surface-card);
-    border: 1px solid var(--border-input);
+    border: 1.5px solid var(--brand-primary);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-xs);
   }
@@ -124,13 +123,14 @@ const principles = [
   }
 
   .person {
-    background: color-mix(in srgb, var(--brand-accent) 13%, var(--surface-card));
-    color: var(--brand-accent);
+    background: var(--fig-session);
+    border-color: var(--fig-session);
+    color: var(--fig-session-on);
   }
 
   .checklist { display: grid; gap: 0.15rem; padding: 0.35rem 0.55rem; }
   .checklist span { display: flex; align-items: center; gap: 0.32rem; font-size: 0.65rem; line-height: 1; }
-  .checklist span::after { content: ''; width: 2.6rem; height: 0.18rem; background: var(--border-input); border-radius: var(--radius-full); }
+  .checklist span::after { content: ''; width: 2.6rem; height: 0.18rem; background: var(--status-archived); border-radius: var(--radius-full); }
   .checklist span:nth-child(2)::after { width: 1.9rem; }
 
   .active { background: var(--brand-primary); color: var(--text-primary-foreground); }
@@ -140,16 +140,16 @@ const principles = [
     position: absolute;
     inset: 100% 1.15rem auto;
     height: 0.6rem;
-    border: 1px dashed var(--brand-primary);
+    border: 1.5px dashed var(--brand-primary);
     border-top: 0;
     border-radius: 0 0 var(--radius-md) var(--radius-md);
   }
 
   .matrix { display: grid; grid-template-columns: repeat(3, 0.55rem); gap: 0.2rem; padding: 0.35rem; }
-  .matrix i { height: 0.55rem; border-radius: 2px; background: var(--tint-primary-15); }
+  .matrix i { height: 0.55rem; border-radius: 2px; background: var(--tint-primary-30); }
   .matrix i.active { background: var(--brand-primary); }
   .replays { display: flex; gap: 0.2rem; padding: 0.3rem; }
-  .replays i { display: grid; place-items: center; width: 0.95rem; height: 1.15rem; border-radius: 2px; background: var(--tint-primary-15); font-size: 0.65rem; font-style: normal; }
+  .replays i { display: grid; place-items: center; width: 0.95rem; height: 1.15rem; border-radius: 2px; background: var(--tint-primary-30); color: var(--text-foreground); font-size: 0.65rem; font-style: normal; }
   .confirmed i { background: var(--brand-primary); color: var(--text-primary-foreground); }
 
   .copy { padding: 0.85rem 1rem 1rem; }

@@ -73,5 +73,5 @@ A draft PR changes the system prompt only. If the winner changed the model, the 
 
 ## Next
 
-* [Case study: Proving it works](../../../case-study/#proving-it-works) shows how Evalve's results were checked.
+* [Case study: Proving it works](../../../case-study/proving-it-works/) shows how Evalve's results were checked.
 * [Run and maintain Evalve](../../admins/run-and-maintain/) if you manage the deployment.

@@ -1,0 +1,42 @@
+---
+// One line added to the system prompt, and the same question answered before and after.
+import Mark from './Mark.astro';
+
+interface Side { answer: string; pass: boolean }
+interface Props { line: string; before: Side; after: Side }
+const { line, before, after } = Astro.props;
+const sides = [{ label: 'Original prompt', ...before }, { label: 'Changed prompt', ...after }];
+---
+<figure class="change not-content">
+  <div class="line">
+    <span class="what">Added to the system prompt</span>
+    <p><span aria-hidden="true">+ </span>{line}</p>
+  </div>
+  <div class="sides">
+    {sides.map(({ label, answer, pass }) => (
+      <div class:list={['side', pass ? 'pass' : 'fail']}>
+        <p class="head"><b>{label}</b><Mark pass={pass} /></p>
+        <p set:html={answer} />
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .change { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); font-size: var(--sl-text-sm); line-height: 1.55; }
+  p { margin: 0; }
+  .what { font-size: var(--sl-text-xs); font-weight: 600; }
+  .line { padding: 0.6rem 0.9rem; border-radius: var(--radius-lg); color: var(--fig-agent-on); background: var(--fig-agent); }
+  .line p { font-family: var(--font-mono); }
+  .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1rem; }
+  .side { position: relative; padding: 0.8rem 0.9rem; border: 1.5px solid var(--c); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 14%, var(--surface-card)); }
+  .pass { --c: var(--fig-pass); }
+  .fail { --c: var(--fig-fail); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .side + .side::before { content: '→'; position: absolute; left: -1.5rem; top: 50%; translate: 0 -50%; color: var(--text-secondary-foreground); font-size: 1.1rem; }
+  .change :global(code) { font-family: var(--font-mono); font-size: 0.9em; }
+  @media (max-width: 40rem) {
+    .sides { grid-template-columns: 1fr; }
+    .side + .side::before { content: '↓'; left: 50%; top: -1rem; translate: -50% -50%; }
+  }
+</style>

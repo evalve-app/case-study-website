@@ -75,21 +75,21 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
    * `https://<server-hostname>` is the Bundled dashboard.
    * `https://dashboard.<server-hostname>` is the Evalve dashboard.
 
-   The Bundled dashboard is Kitaru's own dashboard. It is where you invite people. The Evalve dashboard is where devs work.
+   The Bundled dashboard is Kitaru's own dashboard. It is where you invite people. The Evalve dashboard is where developers work.
 
 :::note[What is Kitaru?]
 [Kitaru](../../../glossary/#kitaru) is the session-replay engine that Evalve is built on top of. It takes agent sessions, replays them with or without experiments and can apply evaluators to the outputs of those replays.
 :::
 
 :::note[What `evalve up` creates]
-A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a PostgreSQL database, an Elastic IP, secrets in AWS Secrets Manager, the S3 state bucket, and a private ECR (Elastic Container Registry) repository named `evalve-agent-images` for agent images. It also adds a security group for Loop tasks. See [Architecture](../../../case-study/#architecture) for how the pieces fit.
+A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a PostgreSQL database, an Elastic IP, secrets in AWS Secrets Manager, the S3 state bucket, and a private ECR (Elastic Container Registry) repository named `evalve-agent-images` for agent images. It also adds a security group for Loop tasks. See [Architecture](../../../case-study/architecture/) for how the pieces fit.
 :::
 
 ## Check that it worked
 
 Open `https://dashboard.<server-hostname>`. You'll see the Evalve sign-in page. `up` waits for the dashboard to answer and fails if it does not.
 
-Next you sign in and invite your team. A new deployment has no agents and no demo data. The **Agents** page stays empty until a dev registers an agent in Kitaru.
+Next you sign in and invite your team. A new deployment has no agents and no demo data. The **Agents** page stays empty until a developer registers an agent in Kitaru.
 
 ## If something goes wrong
 

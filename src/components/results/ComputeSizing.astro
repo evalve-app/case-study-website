@@ -39,7 +39,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, 
 <style>
   h5 { margin: 0 0 0.6rem; font-size: var(--sl-text-sm); font-weight: 600; }
   .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.4rem; }
-  .tier { border: 1px solid var(--border-border); border-radius: var(--radius-md, 8px); padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; }
+  .tier { border: 1.5px solid var(--brand-primary); border-radius: var(--radius-md, 8px); background: color-mix(in srgb, var(--fig-answer) 22%, var(--surface-card)); padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.15rem; }
   .tier b { font-size: var(--sl-text-base); }
   .tier span { font-size: var(--sl-text-sm); color: var(--text-muted-foreground); }
 
@@ -47,11 +47,11 @@ const fmt = (s: number) => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, 
   .name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 0.5rem; font-size: var(--sl-text-sm); margin-bottom: 0.3rem; }
   .res { display: inline-flex; align-items: baseline; gap: 0.6rem; white-space: nowrap; }
   .res small { font-size: var(--sl-text-xs); color: var(--text-muted-foreground); font-variant-numeric: tabular-nums; }
-  .name strong { color: var(--status-success); font-variant-numeric: tabular-nums; }
+  .name strong { color: var(--text-primary-text); font-variant-numeric: tabular-nums; }
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 0.25rem 0.6rem; align-items: center; }
   .track { height: 0.85rem; background: var(--surface-muted); border-radius: var(--radius-sm); }
   .fill { height: 100%; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transform-origin: left; animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .before { background: var(--brand-accent); }
+  .before { background: var(--fig-agent); }
   .after { background: var(--brand-primary); }
   .v { font-size: var(--sl-text-sm); text-align: right; font-variant-numeric: tabular-nums; }
   @keyframes grow { from { transform: scaleX(0); } }

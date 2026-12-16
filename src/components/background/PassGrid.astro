@@ -1,0 +1,51 @@
+---
+// Pass/fail marks for each session's tries, with the original prompt next to the changed one.
+// The Background section shows it with one session, then again with four.
+import Mark from './Mark.astro';
+
+interface Props {
+  rows: { session: string; original: boolean[]; changed: boolean[]; note: string }[];
+}
+const { rows } = Astro.props;
+const passes = (tries: boolean[]) => tries.filter(Boolean).length;
+// The colour of the last column: better, worse, never passing, or no change.
+const trend = (before: number, after: number) => (after > before ? 'better' : after < before ? 'worse' : after === 0 ? 'failing' : 'same');
+---
+<figure class="grid not-content">
+  <table>
+    <thead>
+      <tr><th scope="col">Session</th><th scope="col">Original prompt</th><th scope="col">Changed prompt</th><th scope="col">What changed</th></tr>
+    </thead>
+    <tbody>
+      {rows.map(({ session, original, changed, note }) => (
+        <tr>
+          <th scope="row">{session}</th>
+          <td><span class="tries">{original.map((pass) => <Mark pass={pass} />)}</span></td>
+          <td><span class="tries">{changed.map((pass) => <Mark pass={pass} />)}</span></td>
+          <td><span class:list={['note', trend(passes(original), passes(changed))]}>{note}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</figure>
+
+<style>
+  .grid { margin: 1.5rem 0; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; }
+  table { display: table; width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); line-height: 1.35; }
+  th, td { padding: 0.7rem 1rem; text-align: left; vertical-align: middle; }
+  thead th { background: var(--fig-result); color: var(--fig-result-on); font-weight: 600; }
+  tbody th { font-weight: 500; }
+  tr + tr :is(th, td), tbody tr:first-child :is(th, td) { border-top: 1px solid var(--border-border); }
+  .tries { display: inline-flex; gap: 0.3rem; }
+  .note { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 600; }
+  .better { color: var(--fig-pass-on); background: var(--fig-pass); }
+  .worse { color: var(--text-foreground); background: color-mix(in srgb, var(--fig-fail) 35%, var(--surface-card)); }
+  .failing { color: var(--fig-fail-on); background: var(--fig-fail); }
+  .same { color: var(--text-foreground); background: var(--surface-sidebar-accent); }
+  @media (max-width: 40rem) {
+    th, td { padding: 0.6rem 0.4rem; font-size: var(--sl-text-xs); }
+    .note { padding-inline: 0.4rem; border-radius: var(--radius-md); }
+    .tries { gap: 0.15rem; }
+    .tries :global(.mark) { width: 1.15rem; height: 1.15rem; }
+  }
+</style>

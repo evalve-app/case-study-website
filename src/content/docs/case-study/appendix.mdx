@@ -1,0 +1,41 @@
+---
+title: Appendix
+description: Every component of Evalve in one diagram.
+---
+
+import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
+import DetailList from '../../../components/DetailList.astro';
+
+## Full system map
+
+Here it is: the three [Architecture](../architecture/) diagrams in one picture, plus the details they leave out, like logs, secrets and everything outside AWS.
+
+<ArchDiagram name="full-map" label="Every component of Evalve. The developer's laptop has a browser, a coding agent with the Evalve MCP, git and Docker or Podman. The sys admin's laptop has the Evalve CLI. The team's AWS account has an EC2 instance with Caddy, the dashboard files, the Kitaru server and the Evalve backend, plus Fargate containers, two databases in Amazon RDS, Secrets Manager, ECR, CloudWatch Logs and S3. Outside AWS are the release downloads, the LLM price catalog, the model providers and GitHub. The list below describes how they connect." />
+
+<DetailList>
+
+1. **The developer's laptop** is where you start Loops, follow along and build your agent image.
+
+   When a Loop passes, your coding agent can open a draft PR *(if you opted in)*, using your own GitHub login.
+
+2. **The AWS or sys admin's laptop** runs the Evalve CLI.
+
+   The CLI sets up the deployment and looks after it.
+
+3. **The EC2 instance** takes every request through Caddy, even the ones from the Fargate containers.
+
+   When the Evalve backend calls Kitaru, it does it as the person who made the request, so it doesn't need a Kitaru key of its own.
+
+4. **Fargate containers** do the replaying.
+
+   They claim Replays, run your agent and the evaluators, and send their logs to CloudWatch.
+
+5. **The other AWS services** hold everything that has to outlive a container or the EC2 instance.
+
+   That means databases and their snapshots in RDS, agent images in ECR, keys and passwords in Secrets Manager, logs in CloudWatch, and the deployment's Terraform state in S3.
+
+6. **Outside AWS** is everything Evalve talks to but doesn't run.
+
+   That's the places it downloads Evalve and Kitaru releases from, the catalog of LLM prices, the model providers and GitHub.
+
+</DetailList>

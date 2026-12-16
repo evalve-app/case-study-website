@@ -1,0 +1,67 @@
+---
+// What a person learns by reading sessions: each answer, the failure they notice, and the eval it leads to.
+// `answer` and `check` may contain <code>.
+import Icon from '../workflow/Icon.astro';
+
+interface Props {
+  rows: { answer: string; failure: string; evalName: string; check: string }[];
+}
+const { rows } = Astro.props;
+---
+<figure class="review not-content">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col" class="said"><span><Icon name="chat" />StudyBot’s answer</span></th>
+        <th scope="col" class="human"><span><Icon name="user" />What a person notices</span></th>
+        <th scope="col" class="test"><span><Icon name="checks" />The eval to write</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(({ answer, failure, evalName, check }) => (
+        <tr>
+          <td class="said" set:html={answer} />
+          <td class="human"><span class="who" aria-hidden="true"><Icon name="user" />A person notices</span><b>{failure}</b></td>
+          <td class="test"><b>{evalName}</b><br /><Fragment set:html={check} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</figure>
+
+<style>
+  .review { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); }
+  table { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 0.6rem; margin: -0.6rem 0; font-size: var(--sl-text-sm); line-height: 1.45; }
+  .said { --c: var(--fig-answer); --on: var(--fig-answer-on); }
+  .human { --c: var(--fig-session); --on: var(--fig-session-on); }
+  .test { --c: var(--fig-eval); --on: var(--fig-eval-on); }
+  th, td { position: relative; padding: 0.7rem 0.8rem; text-align: left; vertical-align: middle; border: 0 solid var(--surface-card); }
+  td.said { background-color: color-mix(in srgb, var(--c) 35%, var(--surface-card)); }
+  /* The gaps between columns hold the arrows. */
+  .human { width: 37%; border-inline-width: 1.6rem; }
+  .who { display: none; }
+  th, td { background: color-mix(in srgb, var(--c) 18%, var(--surface-card)); background-clip: padding-box; border-radius: var(--radius-lg); }
+  .human { border-radius: calc(var(--radius-lg) + 1.6rem) / var(--radius-lg); }
+  th { padding-block: 0.5rem; font-weight: 600; color: var(--on); background-color: var(--c); }
+  th span { display: flex; align-items: center; gap: 0.45rem; }
+  th :global(svg) { flex: none; width: 18px; height: 18px; }
+  td.human::before, td.human::after { content: '→' / ''; position: absolute; top: 50%; translate: 0 -50%; width: 1.6rem; text-align: center; font-size: 1.1rem; line-height: 1; color: var(--text-secondary-foreground); }
+  td.human::before { right: 100%; }
+  td.human::after { left: 100%; }
+  td.test b { color: var(--fig-eval); }
+  .review :global(code) { font-family: var(--font-mono); font-size: 0.9em; white-space: nowrap; }
+  /* Stacked on small screens: each row becomes a card with the three parts under each other. */
+  @media (max-width: 40rem) {
+    table, tbody, tr, td { display: block; }
+    table { margin: 0; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr + tr { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-border); }
+    .who { display: flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--c); }
+    .who :global(svg) { width: 16px; height: 16px; }
+    td, .human { width: auto; border-width: 0; border-radius: var(--radius-lg); }
+    td + td { margin-top: 1.5rem; }
+    td.human::before, td.human::after { content: '↓' / ''; left: 0; right: 0; width: auto; translate: none; }
+    td.human::before { top: -1.3rem; }
+    td.human::after { top: calc(100% + 0.2rem); }
+  }
+</style>

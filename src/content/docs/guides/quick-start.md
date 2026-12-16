@@ -8,15 +8,15 @@ By the end of this guide you'll have Evalve running in your AWS account and your
 Two roles share the work:
 
 * **Admins** set up the AWS infrastructure and invite teammates. That is Part 1.
-* **Devs** connect their agents and run Loops. That is Part 2.
+* **Developers** connect their agents and run Loops. That is Part 2.
 
-On a one-person team you are both, so do the parts in order. If your admin already set up Evalve, skip to [Part 2](#part-2-connect-your-agent-devs).
+On a one-person team you are both, so do the parts in order. If your admin already set up Evalve, skip to [Part 2](#part-2-connect-your-agent-developers).
 
 ## Before you start
 
 * An AWS account you can create servers and databases in. If you're interested in costs see [what Evalve costs](../admins/before-you-install/#what-evalve-costs).
 * Python 3.11.4 or newer, Git, uv, the AWS CLI v2 (2.32.0 or newer) and Terraform 1.11 or newer. [Before you install](../admins/before-you-install/) shows how to install and check each one.
-* For devs, the Kitaru CLI, `kitaru`, with Kitaru's skills and MCP tools, installed in your agent's repository at the version of the Kitaru server. [Get started](../devs/get-started/#check-your-tools) shows how to install and check it.
+* For developers, the Kitaru CLI, `kitaru`, with Kitaru's skills and MCP tools, installed in your agent's repository at the version of the Kitaru server. [Get started](../devs/get-started/#check-your-tools) shows how to install and check it.
 
 * An agent whose code is in a Git repository and that you can wrap with a Kitaru adapter. [Kitaru](../../glossary/#kitaru), the replay engine Evalve is built on, replays your agent through that adapter, so Loops need one. Kitaru has adapters for PydanticAI, LangGraph, the OpenAI Agents SDK, Mastra and the Vercel AI SDK, and you can write a custom one for another framework. The [Kitaru recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production) covers each framework.
 
@@ -75,7 +75,7 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 7. Wait for `up` to print two addresses. Copy both.
 
    * `https://<server-hostname>` is the Bundled dashboard, Kitaru's own dashboard. Admins use it to invite people.
-   * `https://dashboard.<server-hostname>` is the Evalve dashboard, where devs work.
+   * `https://dashboard.<server-hostname>` is the Evalve dashboard, where developers work.
 
 8. Print the default login.
 
@@ -93,7 +93,7 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 
    Send the teammate that link and the Evalve dashboard address.
 
-## Part 2: Connect your agent (devs)
+## Part 2: Connect your agent (developers)
 
 1. Open your invitation link and set your password.
 
@@ -161,4 +161,4 @@ The session should open and show its input, its output and all the steps the age
 ## Next
 
 * [Install the Evalve MCP](../devs/install-the-evalve-mcp/) so your coding agent can run Loops.
-* [Case study: How Evalve works](../../case-study/#how-evalve-works) explains what runs on AWS and why.
+* [Case study: Architecture](../../case-study/architecture/) explains what runs on AWS and why.

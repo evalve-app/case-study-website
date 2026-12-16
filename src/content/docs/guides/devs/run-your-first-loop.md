@@ -5,7 +5,7 @@ description: Set up a Loop in the dashboard, hand it to your coding agent and fo
 
 By the end of this guide you'll have started a [Loop](../../../glossary/#loop) on your agent and be following it in the dashboard.
 
-A Loop replays your recorded [sessions](../../../glossary/#session) against your agent, tries one change at a time, and stops when a change reaches your target or a limit is hit. The case study explains the idea in [How a Loop runs](../../../case-study/#how-a-loop-runs). This guide shows how to start one.
+A Loop replays your recorded [sessions](../../../glossary/#session) against your agent, tries one change at a time, and stops when a change reaches your target or a limit is hit. The case study explains the idea in [How Evalve solves it](../../../case-study/why-evalve/#how-evalve-solves-it). This guide shows how to start one.
 
 ## Before you start
 
@@ -64,9 +64,9 @@ The dashboard cannot create a cohort itself. It writes a prompt, and your coding
 
 2. Paste the prompt into your coding agent, in your agent repository.
 
-   Your coding agent previews the baseline, then starts the Loop with exactly the settings you approved. If the `evalve_` tools are missin or it finds a problem with the approved setup, it reports that and stops.
+   Your coding agent previews the baseline, then starts the Loop with exactly the settings you approved. If the `evalve_` tools are missing or it finds a problem with the approved setup, it reports that and stops.
 
-3. Read what it reports. Runs go one ata time
+3. Read what it reports. Runs go one at a time.
 
 ## Follow the Loop
 

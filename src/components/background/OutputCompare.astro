@@ -1,0 +1,32 @@
+---
+// What the agent said the code logs, lined up with what it really logs. Mismatches are marked.
+interface Props { said: string[]; actual: string[] }
+const { said, actual } = Astro.props;
+const rows = [
+  { label: 'StudyBot says', values: said },
+  { label: 'The code logs', values: actual },
+];
+---
+<figure class="compare not-content">
+  <div class="code"><slot /></div>
+  <div class="outputs">
+    {rows.map(({ label, values }) => (
+      <div class="output">
+        <span class="who">{label}</span>
+        <span class="values">{values.map((v, i) => <span class:list={['tile', values === said && (v === actual[i] ? 'said' : 'wrong')]}>{v}</span>)}</span>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .compare { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); font-size: var(--sl-text-sm); }
+  .code { --codeblock-bg: var(--surface-secondary); } /* the card is white, so the code needs a grey fill */
+  .outputs { display: grid; gap: 0.6rem; margin-top: 1rem; }
+  .output { display: flex; align-items: center; gap: 1rem; }
+  .who { flex: 0 0 7.5rem; }
+  .values { display: inline-flex; gap: 0.5rem; }
+  .tile { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; color: var(--fig-pass-on); background: var(--fig-pass); border-radius: var(--radius-lg); font-family: var(--font-mono); font-weight: 600; }
+  .said { color: var(--fig-answer-on); background: var(--fig-answer); }
+  .wrong { color: var(--fig-fail-on); background: var(--fig-fail); }
+</style>

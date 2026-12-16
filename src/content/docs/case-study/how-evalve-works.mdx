@@ -1,0 +1,21 @@
+---
+title: How Evalve Works
+description: The principles behind Evalve, and how it uses Kitaru.
+---
+
+import GuidingPrinciples from '../../../components/GuidingPrinciples.astro';
+
+## Evalve’s Guiding Principles
+
+<GuidingPrinciples />
+
+---
+
+## How Evalve uses Kitaru
+
+Evalve is built on Kitaru, an open-source replay-based eval engine. Kitaru records, replays, and evaluates AI agent sessions.
+Evalve uses the replays to test changes automatically and check whether each one really improves the agent.
+
+The Kitaru server is part of the Evalve deployment. To get StudyBot ready for a Loop, we registered it with Kitaru and wrapped its code with a Kitaru adapter. The adapter records StudyBot’s live sessions and lets Evalve replay StudyBot with an Experiment’s change applied.
+
+For Kitaru setup, use the getting started guide: [Connect your agent](https://evalve.app/guides/devs/connect-your-agent/).

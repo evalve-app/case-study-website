@@ -94,7 +94,7 @@ Some releases replace the EC2 server once. You'll see a short outage, and the ad
    evalve up --restore <snapshot-id>
    ```
 
-A restore gives you a new address with a new Elastic IP and the dashboard is now at `dashboard.<new-server-hostname>`. It reuses the saved Kitaru credentials. This way the logins and API keys from before the restore still sign in. Tell devs the new address so they can update `KITARU_API_URL`.
+A restore gives you a new address with a new Elastic IP and the dashboard is now at `dashboard.<new-server-hostname>`. It reuses the saved Kitaru credentials. This way the logins and API keys from before the restore still sign in. Tell developers the new address so they can update `KITARU_API_URL`.
 
 If you use your own domain, point the `A` records of `<server-hostname>` and `dashboard.<server-hostname>` at the new Elastic IP, then switch back with `evalve up --domain <server-hostname>` (see [Use your own domain](#use-your-own-domain)).
 
@@ -128,15 +128,15 @@ By default Evalve uses an `sslip.io` address. To switch to a name you own, you n
    evalve up --domain <server-hostname>
    ```
 
-`up` checks both names before it changes AWS. Changing the hostname replaces the EC2 server, so expect a short outage. The Elastic IP and the database stay. Tell devs the new address.
+`up` checks both names before it changes AWS. Changing the hostname replaces the EC2 server, so expect a short outage. The Elastic IP and the database stay. Tell developers the new address.
 
 ## If something goes wrong
 
 * **`evalve stop` or `evalve down` is refused for permissions.** Your AWS profile needs `ecs:ListTasks`, `ecs:StopTask` and `ecs:DescribeTasks`. `evalve up` and `evalve down` also need `ecr:DescribeRepositories`, and `up` needs `ecr:CreateRepository`.
 * **`evalve up --domain` says to run `up` with the default address first.** The deployment must run on its default address before you switch to your own name.
-* **A new Loop says `Build the agent image again.` after a restore.** A restore does not check agent images, and someone deleted an image or the repository by hand. Devs run `evalve build` again.
-* **A Loop that was running when you took Evalve down ends as `failed` after a restore.** This happens after three failed starts, when its agent image is missing. Devs start a new Loop.
+* **A new Loop says `Build the agent image again.` after a restore.** A restore does not check agent images, and someone deleted an image or the repository by hand. Developers run `evalve build` again.
+* **A Loop that was running when you took Evalve down ends as `failed` after a restore.** This happens after three failed starts, when its agent image is missing. Developers start a new Loop.
 
 ## Next
 
-Send your devs to [Get started](../../devs/get-started/).
+Send your developers to [Get started](../../devs/get-started/).

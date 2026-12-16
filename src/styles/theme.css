@@ -25,6 +25,33 @@
   --sl-color-black: var(--surface-background);
 }
 
+/* Code blocks, set apart from the page. The --ec-* names belong to Expressive Code, which draws the blocks.
+   It sets them higher up, so setting them on .frame wins. */
+:root {
+  --codeblock-bg: var(--surface-card);
+  --codeblock-bar: var(--surface-sidebar-accent);
+  --codeblock-border: color-mix(in srgb, var(--text-muted-foreground) 35%, var(--border-border));
+}
+:root[data-theme='dark'] {
+  --codeblock-bg: var(--surface-secondary);
+  --codeblock-bar: var(--border-border);
+}
+
+.expressive-code .frame {
+  --ec-brdCol: var(--codeblock-border);
+  --ec-codeBg: var(--codeblock-bg);
+  --ec-frm-edBg: var(--codeblock-bg);
+  --ec-frm-trmBg: var(--codeblock-bg);
+  --ec-frm-edActTabBg: var(--codeblock-bg);
+  --ec-frm-edTabBarBg: var(--codeblock-bar);
+  --ec-frm-trmTtbBg: var(--codeblock-bar);
+  --ec-frm-trmTtbDotsFg: var(--codeblock-border);
+  --ec-frm-trmTtbDotsOpa: 1;
+  --ec-frm-edTabBarBrdCol: var(--codeblock-border);
+  --ec-frm-edTabBarBrdBtmCol: var(--codeblock-border);
+  --ec-frm-trmTtbBrdBtmCol: var(--codeblock-border);
+}
+
 /* Mono, uppercase labels like Mantis's "01 // UNIFIED_API" and "// Capabilities". */
 .label {
   font-family: var(--font-mono);
@@ -163,6 +190,14 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
   :root[data-sidebar-resizing], :root[data-sidebar-resizing] * { cursor: col-resize; user-select: none; }
 }
 
+/* The sections of the case study page you are on, under its sidebar link (src/routeData.ts). */
+#starlight__sidebar a[data-subsection] {
+  margin-inline-start: 0.75rem; padding-block: 0.2em;
+  font-size: var(--sl-text-xs); color: var(--text-muted-foreground);
+}
+#starlight__sidebar a[data-subsection]:is(:hover, :focus) { color: var(--text-foreground); }
+#starlight__sidebar a[data-subsection][aria-current='location'] { color: var(--text-primary-text); background: var(--surface-accent); font-weight: 500; }
+
 /* Team cards: a ringed photo, the name and role, then the profile links under a hairline.
    On hover the card lifts and gets the same blue glow as .btn. */
 .landing .team-label { margin-block: 0 1.5rem; }
@@ -214,3 +249,32 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
 .chart i.lv2 { background: color-mix(in srgb, var(--brand-primary) 62%, var(--surface-muted)); }
 .chart i.lv3 { background: var(--brand-primary); }
 .chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
+
+/* Figures (src/components): one colour per idea, the same in every figure of the case study.
+   Only blues, greys and the orange accent. Orange is kept for failures. Each --fig-*-on is the text colour on that fill. */
+:root {
+  --fig-session: color-mix(in srgb, var(--brand-primary) 45%, #0f172a); /* sessions, and the people in them */
+  --fig-session-on: #ffffff;
+  --fig-agent: var(--text-archived-text); /* the agent, and its starting score */
+  --fig-agent-on: #ffffff;
+  --fig-answer: var(--chart-4);
+  --fig-answer-on: #0f172a;
+  --fig-eval: var(--brand-primary);
+  --fig-eval-on: var(--text-primary-foreground);
+  --fig-result: #0f172a;
+  --fig-result-on: #ffffff;
+  --fig-pass: var(--brand-primary);
+  --fig-pass-on: var(--text-primary-foreground);
+  --fig-fail: var(--brand-accent);
+  --fig-fail-on: #0f172a;
+}
+:root[data-theme='dark'] {
+  --fig-session: var(--chart-4);
+  --fig-session-on: #0f172a;
+  --fig-agent: var(--status-archived);
+  --fig-agent-on: #0f172a;
+  --fig-answer: var(--brand-chevron-back);
+  --fig-answer-on: #ffffff;
+  --fig-result: #475569;
+  --fig-result-on: #ffffff;
+}
