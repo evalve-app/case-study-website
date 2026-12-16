@@ -64,9 +64,9 @@ The dashboard cannot create a cohort itself. It writes a prompt, and your coding
 
 2. Paste the prompt into your coding agent, in your agent repository.
 
-   Your coding agent previews the baseline, then starts the Loop with exactly the settings you approved. If the `evalve_` tools are missin or it finds a problem with the approved setup, it reports that and stops.
+   Your coding agent previews the baseline, then starts the Loop with exactly the settings you approved. If the `evalve_` tools are missing or it finds a problem with the approved setup, it reports that and stops.
 
-3. Read what it reports. Runs go one ata time
+3. Read what it reports. Runs go one at a time.
 
 ## Follow the Loop
 
