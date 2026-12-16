@@ -25,6 +25,33 @@
   --sl-color-black: var(--surface-background);
 }
 
+/* Code blocks, set apart from the page. The --ec-* names belong to Expressive Code, which draws the blocks.
+   It sets them higher up, so setting them on .frame wins. */
+:root {
+  --codeblock-bg: var(--surface-card);
+  --codeblock-bar: var(--surface-sidebar-accent);
+  --codeblock-border: color-mix(in srgb, var(--text-muted-foreground) 35%, var(--border-border));
+}
+:root[data-theme='dark'] {
+  --codeblock-bg: var(--surface-secondary);
+  --codeblock-bar: var(--border-border);
+}
+
+.expressive-code .frame {
+  --ec-brdCol: var(--codeblock-border);
+  --ec-codeBg: var(--codeblock-bg);
+  --ec-frm-edBg: var(--codeblock-bg);
+  --ec-frm-trmBg: var(--codeblock-bg);
+  --ec-frm-edActTabBg: var(--codeblock-bg);
+  --ec-frm-edTabBarBg: var(--codeblock-bar);
+  --ec-frm-trmTtbBg: var(--codeblock-bar);
+  --ec-frm-trmTtbDotsFg: var(--codeblock-border);
+  --ec-frm-trmTtbDotsOpa: 1;
+  --ec-frm-edTabBarBrdCol: var(--codeblock-border);
+  --ec-frm-edTabBarBrdBtmCol: var(--codeblock-border);
+  --ec-frm-trmTtbBrdBtmCol: var(--codeblock-border);
+}
+
 /* Mono, uppercase labels like Mantis's "01 // UNIFIED_API" and "// Capabilities". */
 .label {
   font-family: var(--font-mono);
