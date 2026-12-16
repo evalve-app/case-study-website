@@ -1,4 +1,5 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import { team } from '../data/team';
 
@@ -15,10 +16,17 @@ const photoFor = (name: string) =>
           ? <Image class="avatar" src={photo} alt={m.name} width={192} height={192} />
           : <div class="avatar" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).join('')}</div>}
         <h3>{m.name}</h3>
-        <p>{m.role}</p>
+        <p class="role">{m.role}</p>
         <div class="links">
-          <a class="tag" href={m.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="tag" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="icon-link" href={m.github} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on GitHub`}>
+            <Icon name="github" />
+          </a>
+          <a class="icon-link" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`}>
+            <Icon name="linkedin" />
+          </a>
+          <a class="icon-link" href={`mailto:${m.email}`} aria-label={`Email ${m.name}`}>
+            <Icon name="email" />
+          </a>
         </div>
       </div>
     );

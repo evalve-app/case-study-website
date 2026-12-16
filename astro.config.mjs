@@ -124,7 +124,7 @@ export default defineConfig({
             },
           ],
         },
-        { label: 'Team', slug: 'team' },
+        { label: 'Meet the Team', slug: 'team' },
       ],
     }),
   ],
