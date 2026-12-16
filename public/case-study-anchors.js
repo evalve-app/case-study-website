@@ -4,11 +4,11 @@
 (() => {
   const pages = {
     'why-evalve': [
-      'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow', 'how-evalve-solves-it',
+      'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow',
       'is-evalve-for-you', 'trade-offs', 'is-this-you',
     ],
-    'how-evalve-works': ['how-evalve-uses-kitaru', 'deploying-evalve'],
-    architecture: ['setup-and-deployment', 'agent-image', 'runtime'],
+    'how-evalve-works': ['how-evalve-solves-it'],
+    architecture: ['setup-and-deployment', 'agent-image', 'runtime', 'how-evalve-uses-kitaru', 'deploying-evalve'],
     'proving-it-works': [
       'which-coding-agent-drives-best', 'confirming-the-winner', 'testing-on-new-sessions', 'can-we-trust-the-judge',
       'how-we-checked', 'what-we-found',
@@ -19,7 +19,7 @@
   // Sections whose anchor changed or is gone.
   const moved = {
     'the-4-guiding-principles': 'how-evalve-works/#evalves-guiding-principles',
-    'how-a-loop-runs': 'why-evalve/#how-evalve-solves-it',
+    'how-a-loop-runs': 'how-evalve-works/#how-evalve-solves-it',
   };
   const go = () => {
     const id = decodeURIComponent(location.hash.slice(1));
