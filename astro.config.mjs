@@ -52,6 +52,15 @@ export default defineConfig({
           items: [
             { label: 'Overview', link: '/case-study/' },
             {
+              label: 'Background',
+              items: [
+                { label: 'Sessions', link: '/case-study/#sessions' },
+                { label: 'Evals', link: '/case-study/#evals' },
+                { label: 'Replay evals', link: '/case-study/#replay-evals' },
+                { label: 'Experiments', link: '/case-study/#experiments' },
+              ],
+            },
+            {
               label: 'Why Evalve',
               items: [
                 { label: 'The Problem', link: '/case-study/#the-problem' },

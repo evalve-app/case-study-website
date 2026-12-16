@@ -22,6 +22,13 @@ import ComputeSizing from '../../../components/results/ComputeSizing.astro';
 import Roadmap from '../../../components/roadmap/Roadmap.astro';
 import ChatSession from '../../../components/ChatSession.astro';
 import QuoteCard from '../../../components/QuoteCard.astro';
+import EvalCheck from '../../../components/background/EvalCheck.astro';
+import EvalTypes from '../../../components/background/EvalTypes.astro';
+import FlowStrip from '../../../components/background/FlowStrip.astro';
+import PromptChange from '../../../components/background/PromptChange.astro';
+import PassGrid from '../../../components/background/PassGrid.astro';
+import HumanReview from '../../../components/background/HumanReview.astro';
+import OutputCompare from '../../../components/background/OutputCompare.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import LoopStrip from '../../../components/workflow/LoopStrip.astro';
 import LoopCycle from '../../../components/workflow/LoopCycle.astro';
@@ -30,36 +37,190 @@ AI agents can be confidently wrong. Ask the same question again, and the very sa
 
 Evalve is a self-hosted tool that runs those tests for you. It tries one change at a time and checks whether the agent gets better across a range of real interactions.
 
-## Why Evalve
+## Background
 
-### The Problem
+Devs build AI agents, programs that answer customers, write code or carry out tasks on their own. Before people rely on an agent, its devs need to know where it makes mistakes.
 
-Devs build AI agents, programs that answer customers, write code or carry out tasks on their own. At some point, they have to decide whether those agents are good enough for people to rely on. That depends on where the agents make mistakes and what happens when they do.
+StudyBot is a chat assistant that tutors students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](#proving-it-works).
 
-StudyBot is one of them. It’s a chat assistant that tutors students in JavaScript. It helps students learn concepts, debug their code and work through exercises. If StudyBot gives a convincing explanation that’s wrong, a student can walk away thinking they understood the code.
+### Sessions
 
-A **recorded session** captures what happened during an interaction, including what the user asked and how the agent responded. Here’s a StudyBot session that went wrong.
+A **recorded session** captures an interaction, including what the user asked and how the agent responded. In this one, a student asks StudyBot about a loop.
 
-<ChatSession verdict="Fail">
+<ChatSession title="Example StudyBot session">
   <Fragment slot="student">
 
-  What does this loop print, and why?
+  What does this code log, and why?
+
+  ```js
+  const fns = [];
+  for (let i = 0; i < 3; i++) {
+    fns.push(() => i);
+  }
+  console.log(fns.map((fn) => fn()));
+  ```
 
   </Fragment>
   <Fragment slot="agent">
 
-  …a new block-scoped instance of `i` is created for each iteration of the loop…
-
-  The final output printed by `console.log` is: `[3, 3, 3]`
+  It logs `[3, 3, 3]`, because all three functions share one `i`.
 
   </Fragment>
 </ChatSession>
 
-StudyBot correctly explained that each trip through the loop gets its own `i`, then said the code logs `[3, 3, 3]`. It actually logs `[0, 1, 2]`. To see how often StudyBot gets questions like this wrong, we need a way to grade its answers across many sessions.
+StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. Here’s that session as a diagram, which we’ll add to as we go.
 
-An **eval** is a test you write to check whether an agent’s response meets your criteria. For StudyBot, our eval uses another large language model to read the student’s question and StudyBot’s answer, then decide whether the answer passes. We call that model an **LLM-as-judge**. To pass, StudyBot had to give the right output and explain why the code produces it.
+<FlowStrip
+  frame="Recorded session"
+  steps={[
+    { icon: 'user', name: 'Student’s question', note: 'What does this code log?' },
+    { icon: 'bot', name: 'StudyBot' },
+    { icon: 'chat', name: 'Answer', note: 'It logs [3, 3, 3]' },
+  ]}
+/>
 
-We graded a second answer to the same question with the same eval. This time, StudyBot passed, even though we hadn’t changed anything. To tell whether an edit helps, we need to replay the same sessions several times with each version and compare how often they pass.
+### Evals
+
+An **eval** is a test you write to check whether an agent’s response meets your criteria.
+
+<FlowStrip steps={[
+  { icon: 'record', name: 'Recorded session', note: 'question and answer' },
+  { icon: 'checks', name: 'Eval', note: 'checks the answer', isNew: true },
+  { icon: 'verdict', name: 'Pass or fail', isNew: true },
+]} />
+
+The simplest eval is a rule in code. It’s **deterministic**, so the same answer always gets the same verdict. This one looks for the right output.
+
+<EvalCheck
+  name="Code rule"
+  rule="The answer must contain <code>[0, 1, 2]</code>"
+  answers={[
+    { answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', pass: false, note: 'The right output is missing.' },
+    { answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.', pass: true, note: 'The right output is there, but the reason is still wrong.' },
+  ]}
+/>
+
+The second answer passes, but its reason is still wrong. We only know that because a person read it.
+
+That’s why **human review** comes first. Reading sessions yourself shows you the ways your agent fails, called its **failure modes**. Those tell you which evals to write.
+
+<HumanReview rows={[
+  { answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', failure: 'The output is wrong', evalName: 'Code rule', check: 'The answer must contain <code>[0, 1, 2]</code>' },
+  { answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.', failure: 'The output is right, but the reason is wrong', evalName: 'LLM-as-judge', check: 'The output and the reason must both be right' },
+  { answer: 'Before we get to your loop, let’s go over what an array is…', failure: 'It explains things the student didn’t ask about', evalName: 'LLM-as-judge', check: 'The answer must stick to the question' },
+]} />
+
+A person can’t read every answer, though. An **LLM-as-judge** is another large language model that grades answers against the criteria you give it. This one checks the reason too.
+
+<EvalCheck
+  name="LLM-as-judge"
+  rule="The output and the reason must both be right"
+  answers={[
+    {
+      answer: 'It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>.',
+      checks: [
+        { name: 'Output', pass: true, note: 'right' },
+        { name: 'Reason', pass: false, note: 'each function gets its own i' },
+      ],
+      pass: false,
+      note: 'The answer fails',
+    },
+  ]}
+/>
+
+Judges are **non-deterministic**. They can give the same answer a different verdict the next time. Here’s how each type of eval grades that second answer.
+
+<EvalTypes
+  answer="It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>."
+  groups={[
+    {
+      name: 'Deterministic',
+      note: 'Same answer, same verdict',
+      types: [
+        { icon: 'code', name: 'Code rule', pass: true, verdict: 'Output found', goodFor: 'Exact checks, like an output or a format', limit: 'Can’t tell if the reason is right' },
+      ],
+    },
+    {
+      name: 'Non-deterministic',
+      note: 'The verdict can change',
+      types: [
+        { icon: 'spark', name: 'LLM-as-judge', pass: false, verdict: 'Wrong reason', goodFor: 'Reading lots of explanations quickly', limit: 'Can misjudge an answer' },
+        { icon: 'user', name: 'Human judge', pass: false, verdict: 'Wrong reason', goodFor: 'Finding new failure modes and deciding what a good answer is', limit: 'Slow, and people can disagree', human: true },
+      ],
+    },
+  ]}
+/>
+
+Evals only catch the failures you thought to test for, so keep reading sessions to find new ones. People also check the judge itself, as [we did with StudyBot’s](#can-we-trust-the-judge).
+
+### Replay evals
+
+Now we want to fix that answer. To **replay** a session, we ask a changed version of the agent the same question. A **replay eval** grades the new answer.
+
+<FlowStrip steps={[
+  { icon: 'user', name: 'Same question', note: 'from the session' },
+  { icon: 'bot', name: 'Changed StudyBot', isNew: true },
+  { icon: 'chat', name: 'New answer', isNew: true },
+  { icon: 'checks', name: 'Same eval' },
+  { icon: 'verdict', name: 'Pass or fail' },
+]} />
+
+Here, the change is one new line in StudyBot’s system prompt.
+
+<PromptChange
+  line="Trace the code before giving your answer."
+  before={{ answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', pass: false }}
+  after={{ answer: 'It logs <code>[0, 1, 2]</code>, because each trip through the loop gets its own <code>i</code>.', pass: true }}
+/>
+
+It passes, but an agent can answer differently each time. So we replay the session three times with each prompt.
+
+<PassGrid rows={[
+  { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
+]} />
+
+The original prompt passed once too, so one pass could be luck. Three out of three is a better sign.
+
+### Experiments
+
+A change that fixes one question can break another. An **Experiment** tests one change on a group of recorded sessions, usually several times each.
+
+<FlowStrip steps={[
+  { icon: 'repeat', name: '4 sessions', note: '3 tries each', isNew: true },
+  { icon: 'bot', name: 'Changed StudyBot' },
+  { icon: 'chat', name: '12 new answers', isNew: true },
+  { icon: 'checks', name: 'Same eval' },
+  { icon: 'grid', name: 'Grid of results', isNew: true },
+]} />
+
+Here’s the same grid with three more sessions.
+
+<PassGrid rows={[
+  { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
+  { session: 'this keyword', original: [true, true, true], changed: [true, true, true], note: 'Same' },
+  { session: 'Copying objects', original: [true, true, true], changed: [true, false, true], note: 'Slightly worse' },
+  { session: 'Promises', original: [false, false, false], changed: [false, false, false], note: 'Still failing' },
+]} />
+
+Promises still fail every time. To **diagnose** why, we open a failed answer and look for the mistake.
+
+<OutputCompare said={['C', 'A', 'B']} actual={['C', 'B', 'A']}>
+
+```js
+setTimeout(() => console.log('A'), 0);
+Promise.resolve().then(() => console.log('B'));
+console.log('C');
+```
+
+</OutputCompare>
+
+StudyBot ran the timer before the promise, but JavaScript runs the promise first. That gives us an idea for the next Experiment.
+
+## Why Evalve
+
+### The Problem
+
+Every new idea means another Experiment. With four sessions and three tries each, that’s 12 new answers to collect and grade. With the 30 sessions we used in our own test, it’s 90.
 
 #### Today's replay-based eval workflow
 
@@ -84,7 +245,7 @@ They do this check again, because a pass on one replay might just be luck.
 
 #### What's Wrong With That Workflow?
 
-Even then, after all that manual labor you may still not find something that works (ouch).
+Even then, after all that manual labor you may still not find something that works.
 
 Each trip around this loop takes an engineer's time and focus.
 

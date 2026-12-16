@@ -214,3 +214,22 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
 .chart i.lv2 { background: color-mix(in srgb, var(--brand-primary) 62%, var(--surface-muted)); }
 .chart i.lv3 { background: var(--brand-primary); }
 .chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
+
+/* Background figures (src/components/background, ChatSession): one colour per idea, the same in every figure.
+   Green and red are kept for pass and fail. --fig-on is the text colour on top of a solid --fig-* fill. */
+:root {
+  --fig-session: #2f5bea; /* sessions, and the people in them */
+  --fig-agent: #c2410c;
+  --fig-answer: #0f766e;
+  --fig-eval: #7c3aed;
+  --fig-result: #334155;
+  --fig-on: #ffffff;
+}
+:root[data-theme='dark'] {
+  --fig-session: #7fa2ff;
+  --fig-agent: #ff9a52;
+  --fig-answer: #2dd4bf;
+  --fig-eval: #b79cff;
+  --fig-result: #cbd5e1;
+  --fig-on: #0f172a;
+}

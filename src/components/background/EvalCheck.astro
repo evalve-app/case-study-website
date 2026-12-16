@@ -1,0 +1,43 @@
+---
+// One eval and the answers it graded. `checks` lists the parts of a verdict, such as the output and the reason.
+// `rule` and `answer` may contain <code>.
+import Mark from './Mark.astro';
+
+interface Props {
+  name: string;
+  rule: string;
+  answers: { answer: string; pass: boolean; note: string; checks?: { name: string; pass: boolean; note: string }[] }[];
+}
+const { name, rule, answers } = Astro.props;
+---
+<figure class="check not-content">
+  <div class="rule"><b>{name}</b><span set:html={rule} /></div>
+  <ul>
+    {answers.map(({ answer, pass, note, checks }) => (
+      <li>
+        <p class="answer" set:html={answer} />
+        <div class="grade">
+          {checks?.map((check) => (
+            <p class="verdict"><Mark pass={check.pass} /><span><b>{check.name}:</b> {check.note}</span></p>
+          ))}
+          <p class:list={['verdict', checks && 'total']}><Mark pass={pass} /><span>{note}</span></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .check { margin: 1.5rem 0; border: 1.5px solid var(--fig-eval); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; font-size: var(--sl-text-sm); line-height: 1.55; }
+  .rule { display: flex; flex-wrap: wrap; gap: 0.1rem 0.6rem; padding: 0.7rem 1rem; background: var(--fig-eval); color: var(--fig-on); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: center; padding: 0.9rem 1rem; }
+  li + li { border-top: 1px solid var(--border-border); }
+  p { margin: 0; }
+  .answer { padding: 0.7rem 0.9rem; border-radius: 0.9rem; border-bottom-left-radius: 0.25rem; background: color-mix(in srgb, var(--fig-answer) 16%, var(--surface-card)); }
+  .grade { display: grid; gap: 0.5rem; }
+  .total { padding-top: 0.5rem; border-top: 1px solid var(--border-border); font-weight: 600; }
+  .verdict { display: flex; align-items: center; gap: 0.6rem; }
+  .check :global(code) { font-family: var(--font-mono); font-size: 0.9em; }
+  @media (max-width: 40rem) { li { grid-template-columns: 1fr; gap: 0.6rem; } }
+</style>
