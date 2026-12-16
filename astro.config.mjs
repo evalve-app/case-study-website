@@ -37,20 +37,23 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       tableOfContents: false,
-      routeMiddleware: './src/routeData.ts',
       head: [
         { tag: 'script', attrs: { src: '/sidebar-toggle.js' } },
-        { tag: 'script', attrs: { src: '/sidebar-sections.js', defer: true } },
       ],
+      // Section links in the header; the sidebar shows only the current section's pages.
+      components: {
+        Header: './src/components/overrides/Header.astro',
+        Sidebar: './src/components/overrides/Sidebar.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },
       ],
       sidebar: [
-        { label: 'Glossary', slug: 'glossary' },
-        // One link per page. src/routeData.ts adds the sections of the page you are on.
+        // One link per page. Previous and Next buttons follow this order.
         {
           label: 'Case Study',
           items: [
+            { label: 'Glossary', slug: 'glossary' },
             { label: 'Overview', slug: 'case-study' },
             { label: 'Why Evalve', slug: 'case-study/why-evalve' },
             { label: 'How Evalve Works', slug: 'case-study/how-evalve-works' },

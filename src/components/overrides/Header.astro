@@ -1,0 +1,34 @@
+---
+// Starlight's header, rearranged: site title and section links on the left, a smaller search box on the right
+// next to the social and theme buttons.
+import config from 'virtual:starlight/user-config';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import SectionNav from './SectionNav.astro';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <nav class="top-nav sl-hidden md:sl-flex print:hidden" aria-label="Sections"><SectionNav /></nav>
+  <div class="search sl-flex print:hidden">{shouldRenderSearch && <Search />}</div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+  </div>
+</div>
+
+<style>
+  .header { display: flex; align-items: center; gap: var(--sl-nav-gap); height: 100%; }
+  .title-wrapper { overflow: clip; padding: 0.25rem; margin: -0.25rem; min-width: 0; }
+  .top-nav { align-items: center; margin-inline-start: 1.5rem; }
+  .search { margin-inline-start: auto; }
+  .right-group, .social-icons { gap: 1rem; align-items: center; }
+  .social-icons::after { content: ''; height: 2rem; border-inline-end: 1px solid var(--sl-color-gray-5); }
+  @media (min-width: 50rem) {
+    .search :global(button[data-open-modal]) { width: 13rem; max-width: 13rem; }
+  }
+</style>

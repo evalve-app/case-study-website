@@ -1,0 +1,23 @@
+---
+// The site's top-level sections. Shown in the header on wide screens and at the top of the mobile menu.
+// The Glossary belongs to the Case Study section.
+const sections = [
+  { label: 'Case Study', href: '/case-study/', match: ['/case-study/', '/glossary/'] },
+  { label: 'Guides', href: '/guides/quick-start/', match: ['/guides/'] },
+  { label: 'Meet the Team', href: '/team/', match: ['/team/'] },
+];
+const path = Astro.url.pathname;
+---
+<ul class="section-nav">
+  {sections.map((s) => {
+    const current = s.match.some((m) => path.startsWith(m));
+    return <li><a href={s.href} aria-current={current ? 'page' : undefined}>{s.label}</a></li>;
+  })}
+</ul>
+
+<style>
+  .section-nav { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .section-nav a { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .section-nav a:hover, .section-nav a[aria-current='page'] { color: var(--sl-color-white); }
+  .section-nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--brand-primary); text-decoration-thickness: 2px; text-underline-offset: 0.45rem; }
+</style>
