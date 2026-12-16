@@ -12,7 +12,7 @@ const photoFor = (name: string) =>
     return (
       <div class="card member">
         {photo
-          ? <Image class="avatar" src={photo} alt={m.name} width={128} height={128} />
+          ? <Image class="avatar" src={photo} alt={m.name} width={192} height={192} />
           : <div class="avatar" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).join('')}</div>}
         <h3>{m.name}</h3>
         <p>{m.role}</p>
