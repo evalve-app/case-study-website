@@ -121,7 +121,7 @@ export default defineConfig({
               ],
             },
             {
-              label: 'For Devs',
+              label: 'For Developers',
               items: [
                 { label: 'Get started', slug: 'guides/devs/get-started' },
                 { label: 'Connect your agent', slug: 'guides/devs/connect-your-agent' },

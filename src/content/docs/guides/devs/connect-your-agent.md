@@ -15,7 +15,7 @@ By the end of this guide you'll have your agent registered in Kitaru, wrapped wi
 
 ## Create an API key
 
-An API key lets your agent and your coding agent sign in to the Evalve server as you. Each dev makes their own.
+An API key lets your agent and your coding agent sign in to the Evalve server as you. Each developer makes their own.
 
 1. In the Evalve dashboard, open **Settings**.
 
