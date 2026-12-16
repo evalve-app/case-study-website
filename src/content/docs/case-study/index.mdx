@@ -200,8 +200,8 @@ Evalve is a good fit if your agent keeps making the same kind of mistake, and a 
 
 ### How Evalve uses Kitaru
 
-Evalve is built on Kitaru, an open-source replay-based eval engine for recording, replaying, and evaluating AI agent sessions.
-Evalve uses those replays to test changes automatically and check whether each one really improves the agent.
+Evalve is built on Kitaru, an open-source replay-based eval engine. Kitaru records, replays, and evaluates AI agent sessions.
+Evalve uses the replays to test changes automatically and check whether each one really improves the agent.
 
 The Kitaru server is part of the Evalve deployment. To get StudyBot ready for a Loop, we registered it with Kitaru and wrapped its code with a Kitaru adapter. The adapter records StudyBot’s live sessions and lets Evalve replay StudyBot with an Experiment’s change applied.
 
