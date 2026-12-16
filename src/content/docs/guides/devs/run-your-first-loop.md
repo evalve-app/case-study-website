@@ -5,7 +5,7 @@ description: Set up a Loop in the dashboard, hand it to your coding agent and fo
 
 By the end of this guide you'll have started a [Loop](../../../glossary/#loop) on your agent and be following it in the dashboard.
 
-A Loop replays your recorded [sessions](../../../glossary/#session) against your agent, tries one change at a time, and stops when a change reaches your target or a limit is hit. The case study explains the idea in [How a Loop runs](../../../case-study/#how-a-loop-runs). This guide shows how to start one.
+A Loop replays your recorded [sessions](../../../glossary/#session) against your agent, tries one change at a time, and stops when a change reaches your target or a limit is hit. The case study explains the idea in [How Evalve solves it](../../../case-study/why-evalve/#how-evalve-solves-it). This guide shows how to start one.
 
 ## Before you start
 

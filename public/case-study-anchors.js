@@ -1,0 +1,33 @@
+// The case study used to be one page, so old links look like /case-study/#runtime. The server never sees the part
+// after the #, so the Overview page runs this to send each one to the page that section is on now. Anchors not listed here
+// (like #evals) are still on the Overview page.
+(() => {
+  const pages = {
+    'why-evalve': [
+      'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow', 'how-evalve-solves-it',
+      'deploying-evalve', 'is-evalve-for-you', 'trade-offs', 'is-this-you',
+    ],
+    'how-evalve-works': ['how-evalve-uses-kitaru'],
+    architecture: ['setup-and-deployment', 'agent-image', 'runtime'],
+    'proving-it-works': [
+      'which-coding-agent-drives-best', 'confirming-the-winner', 'testing-on-new-sessions', 'can-we-trust-the-judge',
+      'how-we-checked', 'what-we-found',
+    ],
+    'going-further': ['bonus-features', 'llm-price-catalog', 'dynamic-compute', 'future-work', 'try-evalve'],
+    appendix: ['full-system-map'],
+  };
+  // Sections whose anchor changed or is gone.
+  const moved = {
+    'the-4-guiding-principles': 'how-evalve-works/#evalves-guiding-principles',
+    'how-a-loop-runs': 'why-evalve/#how-evalve-solves-it',
+  };
+  const go = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const page = Object.keys(pages).find((name) => pages[name].includes(id));
+    const to = Object.hasOwn(moved, id) ? moved[id] : Object.hasOwn(pages, id) ? `${id}/` : page && `${page}/#${id}`;
+    if (to) location.replace(`/case-study/${to}`);
+  };
+  go();
+  addEventListener('hashchange', go);
+})();

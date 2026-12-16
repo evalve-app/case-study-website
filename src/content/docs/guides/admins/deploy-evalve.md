@@ -82,7 +82,7 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
 :::
 
 :::note[What `evalve up` creates]
-A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a PostgreSQL database, an Elastic IP, secrets in AWS Secrets Manager, the S3 state bucket, and a private ECR (Elastic Container Registry) repository named `evalve-agent-images` for agent images. It also adds a security group for Loop tasks. See [Architecture](../../../case-study/#architecture) for how the pieces fit.
+A server that runs [Kitaru](../../../glossary/#kitaru) and the Evalve backend, a PostgreSQL database, an Elastic IP, secrets in AWS Secrets Manager, the S3 state bucket, and a private ECR (Elastic Container Registry) repository named `evalve-agent-images` for agent images. It also adds a security group for Loop tasks. See [Architecture](../../../case-study/architecture/) for how the pieces fit.
 :::
 
 ## Check that it worked

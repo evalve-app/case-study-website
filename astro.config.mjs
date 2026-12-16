@@ -5,18 +5,18 @@ import starlight from '@astrojs/starlight';
 // Pushes to main redeploy automatically (.github/workflows/deploy.yml).
 export default defineConfig({
   site: 'https://evalve.app',
-  // The case study used to be 10 separate pages. Old links go to the matching section of the one page.
+  // Old links to case study pages that were renamed. Old links to sections of the one-page version
+  // (/case-study/#...) are handled by public/case-study-anchors.js.
   redirects: {
     '/case-study/terms-to-know': '/glossary/',
-    '/case-study/what-is-evalve': '/case-study/#how-evalve-solves-it',
-    '/case-study/problem-abstract': '/case-study/#the-problem',
-    '/case-study/philosophy': '/case-study/#the-4-guiding-principles',
-    '/case-study/use-case': '/case-study/#is-evalve-for-you',
-    '/case-study/not-for': '/case-study/#is-evalve-for-you',
-    '/case-study/architecture': '/case-study/#architecture',
-    '/case-study/design-decisions': '/case-study/#architecture',
-    '/case-study/existing-solutions': '/case-study/#the-problem',
-    '/case-study/roadmap': '/case-study/#future-work',
+    '/case-study/what-is-evalve': '/case-study/why-evalve/#how-evalve-solves-it',
+    '/case-study/problem-abstract': '/case-study/why-evalve/#the-problem',
+    '/case-study/philosophy': '/case-study/how-evalve-works/#evalves-guiding-principles',
+    '/case-study/use-case': '/case-study/why-evalve/#is-evalve-for-you',
+    '/case-study/not-for': '/case-study/why-evalve/#is-evalve-for-you',
+    '/case-study/design-decisions': '/case-study/architecture/',
+    '/case-study/existing-solutions': '/case-study/why-evalve/#the-problem',
+    '/case-study/roadmap': '/case-study/going-further/#future-work',
   },
   integrations: [
     starlight({
@@ -37,6 +37,7 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       tableOfContents: false,
+      routeMiddleware: './src/routeData.ts',
       head: [
         { tag: 'script', attrs: { src: '/sidebar-toggle.js' } },
         { tag: 'script', attrs: { src: '/sidebar-sections.js', defer: true } },
@@ -46,69 +47,22 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Glossary', slug: 'glossary' },
-        // One page, with a sidebar link to each section. public/sidebar-sections.js highlights the one on screen.
+        // One link per page. src/routeData.ts adds the sections of the page you are on.
         {
           label: 'Case Study',
           items: [
-            { label: 'Overview', link: '/case-study/' },
-            {
-              label: 'Background',
-              items: [
-                { label: 'Sessions', link: '/case-study/#sessions' },
-                { label: 'Evals', link: '/case-study/#evals' },
-                { label: 'Replay evals', link: '/case-study/#replay-evals' },
-                { label: 'Experiments', link: '/case-study/#experiments' },
-              ],
-            },
-            {
-              label: 'Why Evalve',
-              items: [
-                { label: 'The Problem', link: '/case-study/#the-problem' },
-                { label: 'How Evalve solves it', link: '/case-study/#how-evalve-solves-it' },
-                { label: 'Deploying Evalve', link: '/case-study/#deploying-evalve' },
-                { label: 'Is Evalve for You?', link: '/case-study/#is-evalve-for-you' },
-              ],
-            },
-            {
-              label: 'How Evalve works',
-              items: [
-                { label: 'Philosophy', link: '/case-study/#the-4-guiding-principles' },
-                { label: 'How Evalve uses Kitaru', link: '/case-study/#how-evalve-uses-kitaru' },
-                {
-                  label: 'Architecture',
-                  items: [
-                    { label: 'Overview', link: '/case-study/#architecture' },
-                    { label: 'Setup and deployment', link: '/case-study/#setup-and-deployment' },
-                    { label: 'Agent image', link: '/case-study/#agent-image' },
-                    { label: 'Runtime', link: '/case-study/#runtime' },
-                  ],
-                },
-              ],
-            },
-            {
-              label: 'Proving it Works',
-              items: [
-                { label: 'Which coding agent?', link: '/case-study/#which-coding-agent-drives-best' },
-                { label: 'Confirming the winner', link: '/case-study/#confirming-the-winner' },
-                { label: 'Testing on new sessions', link: '/case-study/#testing-on-new-sessions' },
-                { label: 'Can we trust the judge?', link: '/case-study/#can-we-trust-the-judge' },
-              ],
-            },
-            {
-              label: 'Going further',
-              items: [
-                { label: 'Bonus features', link: '/case-study/#bonus-features' },
-                { label: 'Future work', link: '/case-study/#future-work' },
-              ],
-            },
-            {
-              label: 'Appendix',
-              items: [{ label: 'Full system map', link: '/case-study/#full-system-map' }],
-            },
+            { label: 'Overview', slug: 'case-study' },
+            { label: 'Why Evalve', slug: 'case-study/why-evalve' },
+            { label: 'How Evalve Works', slug: 'case-study/how-evalve-works' },
+            { label: 'Architecture', slug: 'case-study/architecture' },
+            { label: 'Proving it Works', slug: 'case-study/proving-it-works' },
+            { label: 'Going Further', slug: 'case-study/going-further' },
+            { label: 'Appendix', slug: 'case-study/appendix' },
           ],
         },
         {
           label: 'Guides',
+          collapsed: true,
           items: [
             { label: 'Quick Start', slug: 'guides/quick-start' },
             {

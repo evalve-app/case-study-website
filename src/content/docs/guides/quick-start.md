@@ -161,4 +161,4 @@ The session should open and show its input, its output and all the steps the age
 ## Next
 
 * [Install the Evalve MCP](../devs/install-the-evalve-mcp/) so your coding agent can run Loops.
-* [Case study: How Evalve works](../../case-study/#how-evalve-works) explains what runs on AWS and why.
+* [Case study: Architecture](../../case-study/architecture/) explains what runs on AWS and why.

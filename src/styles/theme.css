@@ -163,6 +163,14 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
   :root[data-sidebar-resizing], :root[data-sidebar-resizing] * { cursor: col-resize; user-select: none; }
 }
 
+/* The sections of the case study page you are on, under its sidebar link (src/routeData.ts). */
+#starlight__sidebar a[data-subsection] {
+  margin-inline-start: 0.75rem; padding-block: 0.2em;
+  font-size: var(--sl-text-xs); color: var(--text-muted-foreground);
+}
+#starlight__sidebar a[data-subsection]:is(:hover, :focus) { color: var(--text-foreground); }
+#starlight__sidebar a[data-subsection][aria-current='location'] { color: var(--text-primary-text); background: var(--surface-accent); font-weight: 500; }
+
 /* Team cards: a ringed photo, the name and role, then the profile links under a hairline.
    On hover the card lifts and gets the same blue glow as .btn. */
 .landing .team-label { margin-block: 0 1.5rem; }

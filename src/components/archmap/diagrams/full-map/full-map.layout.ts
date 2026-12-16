@@ -1,6 +1,6 @@
 import type { Layout } from '../../types';
 
-// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/index.mdx.
+// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/appendix.mdx.
 export default {
   id: 'full-map',
   box: [1192, 824], minw: 960,

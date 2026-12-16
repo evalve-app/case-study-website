@@ -1,6 +1,6 @@
 import type { Layout } from '../../types';
 
-// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/index.mdx.
+// The drawing for this diagram. The badge numbers match the numbered list under it in case-study/architecture.mdx.
 export default {
   id: 'deployment',
   box: [908, 504], minw: 680,
