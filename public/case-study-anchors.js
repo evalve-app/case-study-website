@@ -5,9 +5,9 @@
   const pages = {
     'why-evalve': [
       'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow', 'how-evalve-solves-it',
-      'deploying-evalve', 'is-evalve-for-you', 'trade-offs', 'is-this-you',
+      'is-evalve-for-you', 'trade-offs', 'is-this-you',
     ],
-    'how-evalve-works': ['how-evalve-uses-kitaru'],
+    'how-evalve-works': ['how-evalve-uses-kitaru', 'deploying-evalve'],
     architecture: ['setup-and-deployment', 'agent-image', 'runtime'],
     'proving-it-works': [
       'which-coding-agent-drives-best', 'confirming-the-winner', 'testing-on-new-sessions', 'can-we-trust-the-judge',

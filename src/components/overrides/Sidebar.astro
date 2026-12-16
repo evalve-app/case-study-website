@@ -1,0 +1,30 @@
+---
+// Starlight's sidebar, showing only the pages of the section you are in (Case Study or Guides).
+// The full sidebar in astro.config.mjs still sets the order of the Previous and Next buttons.
+// On narrow screens the header's section links are hidden, so they appear at the top of the menu instead.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import SectionNav from './SectionNav.astro';
+
+type Entry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+const { sidebar } = Astro.locals.starlightRoute;
+const hasCurrent = (e: Entry): boolean => (e.type === 'link' ? e.isCurrent : e.entries.some(hasCurrent));
+const section = sidebar.find(hasCurrent);
+const entries = section?.type === 'group' ? section.entries : [];
+---
+<div class="md:sl-hidden mobile-sections"><SectionNav /></div>
+
+<SidebarPersister>
+  <SidebarSublist sublist={entries} />
+</SidebarPersister>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<style>
+  .mobile-sections { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--sl-color-hairline); }
+  /* Pages at the top of a section (the Case Study list, Quick Start) read as plain links, not headings. */
+  :global(#starlight__sidebar a.large) { font-size: var(--sl-text-sm); font-weight: 500; }
+  :global(#starlight__sidebar a.large:not([aria-current='page'])) { color: var(--sl-color-gray-2); }
+  :global(#starlight__sidebar a.large:not([aria-current='page']):hover) { color: var(--sl-color-white); }
+</style>
