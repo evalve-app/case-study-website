@@ -7,6 +7,7 @@ import AgentCompare from '../../../components/results/AgentCompare.astro';
 import RunsGrid from '../../../components/results/RunsGrid.astro';
 import NewSessionResults from '../../../components/results/NewSessionResults.astro';
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
+import DetailList from '../../../components/DetailList.astro';
 
 We tested it on StudyBot. Our team reviewed 60 real StudyBot sessions on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
 
@@ -60,10 +61,17 @@ Every score in this case study comes from an automated LLM-as-judge that reads e
 
 ### How we checked
 
-1. The original StudyBot and the winning version each answered the original 60 questions again.
-2. We shuffled the 120 answers and hid which agent wrote each one, so no one could favor either agent.
-3. The team graded all 120 answers by hand.
-4. Each question got one verdict. A question fails if either of its two answers failed.
+<DetailList>
+
+1. **Answer:** The original StudyBot and the winning version each answered the original 60 questions again.
+
+2. **Blind:** We shuffled the 120 answers and hid which agent wrote each one. That way no one could favor either agent.
+
+3. **Grade:** The team graded all 120 answers by hand.
+
+4. **Verdict:** Each question got one verdict. A question fails if either of its two answers failed.
+
+</DetailList>
 
 ### What we found
 

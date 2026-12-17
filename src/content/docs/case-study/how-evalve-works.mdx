@@ -7,6 +7,7 @@ import ArchMap from '../../../components/archmap/ArchMap.astro';
 import GuidingPrinciples from '../../../components/GuidingPrinciples.astro';
 import LoopCycle from '../../../components/workflow/LoopCycle.astro';
 import LoopStrip from '../../../components/workflow/LoopStrip.astro';
+import DetailList from '../../../components/DetailList.astro';
 
 ## How Evalve solves it
 
@@ -17,18 +18,42 @@ StudyBot can answer the same question differently each time. It can get a questi
 <LoopCycle />
 
 Say you want StudyBot to answer questions more reliably. For this Loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct. A Loop then goes like this:
-1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
+
+<DetailList>
+
+1. **Control:** Evalve first replays all the sessions with StudyBot as it is today.
+
+   One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes.
+
 2. **Score:** Evalve combines the session results into one score for the Experiment.
-   * For each session, Evalve measures how consistently it passes across Runs.
-   * The average of those scores across all the evaluated sessions is the reliability score.
-   We use pass^k, the metric introduced in the τ-bench paper, to calculate reliability score.
-3. **Target:** The target is the score a winner has to reach. By default, a winner has to close 75% of the gap between the control score and 100%.
-4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment. Evalve replays and scores the sessions with that change.
-   * The coding agent might notice that StudyBot gives an answer before tracing the code. It adds a line to StudyBot’s system prompt: “Trace the code before giving your answer.”
-5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
-6. **Confirm:** When an Experiment reaches the target, Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop ends once Evalve confirms a winning Experiment. If the Loop hits a limit on the number of Experiments, cost, or time first, Evalve stops and keeps a record of the best Experiment and everything it tried.
-8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
+
+   For each session, Evalve measures how consistently it passes across Runs. The average of those scores across all the evaluated sessions is the reliability score. We use pass^k, the metric introduced in the τ-bench paper, to calculate it.
+
+3. **Target:** The target is the score a winner has to reach.
+
+   By default, a winner has to close 75% of the gap between the control score and 100%.
+
+4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment.
+
+   Evalve replays and scores the sessions with that change. The coding agent might notice that StudyBot gives an answer before tracing the code. It adds a line to StudyBot’s system prompt: “Trace the code before giving your answer.”
+
+5. **Try again:** Your coding agent keeps going until an Experiment reaches the target.
+
+   Each time, it picks which Experiment to build on.
+
+6. **Confirm:** When an Experiment reaches the target, Evalve runs the winning Experiment again with fresh Runs.
+
+   It only counts as a winner if that round agrees.
+
+7. **Stop:** The Loop ends once Evalve confirms a winning Experiment.
+
+   If the Loop hits a limit on the number of Experiments, cost, or time first, Evalve stops and keeps a record of the best Experiment and everything it tried.
+
+8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit.
+
+   It only does this if you opted in when you created the Loop.
+
+</DetailList>
 
 <LoopStrip />
 
