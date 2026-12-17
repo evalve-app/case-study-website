@@ -1,6 +1,6 @@
 ---
 title: Why Evalve
-description: Why testing agent changes by hand is slow, and who Evalve is for.
+description: Why testing agent changes by hand is slow.
 ---
 
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
@@ -45,31 +45,4 @@ That makes every attempt even more expensive.
 * Teams get fewer attempts at improving an agent
 * Many give up early or ship a *"looks good enough"* agent
 
----
-
-## Is Evalve for you?
-
-Every tool has trade offs, and Evalve is no different. A **trade off** is the cost that comes attached to a given benefit.
-
-### Trade offs
-
-Each row is a benefit Evalve gives you and the cost that comes with it.
-
-| Benefit | Cost |
-| --- | --- |
-| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
-| **Automation after your team's taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
-| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
-| **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
-
-### Is this you?
-
-Evalve is *not* for you if:
-
-* you need to debug why one session failed
-* you don't have evals you trust yet
-* you need a deployment built for production scale or compliance
-* you can't get an AWS account and someone to run the deployment
-
-Evalve is a good fit if your agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or you could solve it by hand in one round, the costs probably outweigh the benefit.
+Wondering if Evalve fits your team? See [Is Evalve for you?](../appendix/#is-evalve-for-you) in the appendix.

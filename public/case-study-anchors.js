@@ -5,21 +5,22 @@
   const pages = {
     'why-evalve': [
       'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow',
-      'is-evalve-for-you', 'trade-offs', 'is-this-you',
     ],
     'how-evalve-works': ['how-evalve-solves-it'],
-    architecture: ['setup-and-deployment', 'agent-image', 'runtime', 'how-evalve-uses-kitaru', 'deploying-evalve'],
+    architecture: ['agent-image', 'runtime', 'deploying-evalve'],
     'proving-it-works': [
       'which-coding-agent-drives-best', 'confirming-the-winner', 'testing-on-new-sessions', 'can-we-trust-the-judge',
       'how-we-checked', 'what-we-found',
     ],
     'going-further': ['bonus-features', 'llm-price-catalog', 'dynamic-compute', 'future-work', 'try-evalve'],
-    appendix: ['full-system-map'],
+    appendix: ['full-system-map', 'is-evalve-for-you', 'trade-offs', 'is-this-you'],
   };
   // Sections whose anchor changed or is gone.
   const moved = {
     'the-4-guiding-principles': 'how-evalve-works/#evalves-guiding-principles',
     'how-a-loop-runs': 'how-evalve-works/#how-evalve-solves-it',
+    'setup-and-deployment': 'architecture/#deploying-evalve',
+    'how-evalve-uses-kitaru': 'architecture/#runtime',
   };
   const go = () => {
     const id = decodeURIComponent(location.hash.slice(1));
