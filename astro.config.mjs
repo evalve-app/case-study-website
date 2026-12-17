@@ -9,7 +9,7 @@ export default defineConfig({
   // (/case-study/#...) are handled by public/case-study-anchors.js.
   redirects: {
     '/case-study/terms-to-know': '/glossary/',
-    '/case-study/what-is-evalve': '/case-study/why-evalve/#how-evalve-solves-it',
+    '/case-study/what-is-evalve': '/case-study/how-evalve-works/#how-evalve-solves-it',
     '/case-study/problem-abstract': '/case-study/why-evalve/#the-problem',
     '/case-study/philosophy': '/case-study/how-evalve-works/#evalves-guiding-principles',
     '/case-study/use-case': '/case-study/why-evalve/#is-evalve-for-you',
@@ -57,8 +57,8 @@ export default defineConfig({
             { label: 'Overview', slug: 'case-study' },
             { label: 'Why Evalve', slug: 'case-study/why-evalve' },
             { label: 'How Evalve Works', slug: 'case-study/how-evalve-works' },
-            { label: 'Architecture', slug: 'case-study/architecture' },
             { label: 'Proving it Works', slug: 'case-study/proving-it-works' },
+            { label: 'Architecture', slug: 'case-study/architecture' },
             { label: 'Going Further', slug: 'case-study/going-further' },
             { label: 'Appendix', slug: 'case-study/appendix' },
           ],
