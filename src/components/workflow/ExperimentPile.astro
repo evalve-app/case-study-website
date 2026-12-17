@@ -1,0 +1,77 @@
+---
+// Every idea for a change is another Experiment, and every Experiment is another round of manual work.
+// Three StudyBot ideas, each with its own results, then the next idea still waiting.
+// The arrow underneath is an x axis: time and effort grow with every Experiment.
+import Mark from '../background/Mark.astro';
+
+const sessions = ['Closures', 'this keyword', 'Copying objects', 'Promises'];
+const experiments = [
+  { idea: 'Trace the code before giving your answer.', results: [true, true, false, false], note: 'Two still failing' },
+  { idea: 'Only trace the code for tricky questions.', results: [true, true, true, false], note: 'One still failing' },
+  { idea: 'Add a worked example that uses Promises.', results: [true, false, true, true], note: 'Fixed one, broke one' },
+];
+---
+<figure class="pile not-content" aria-label="Three ideas for changing StudyBot's system prompt, each tested in its own Experiment. None of them passes every session, and a fourth idea is waiting. Underneath, an arrow shows time and effort growing with every Experiment.">
+  <ol class="exps" aria-hidden="true">
+    {experiments.map(({ idea, results, note }, i) => (
+      <li class="exp">
+        <span class="num">Experiment {i + 1}</span>
+        <p class="idea"><span class="what">System prompt</span><span class="plus">+ </span>{idea}</p>
+        <div class="results">
+          <span class="marks">{results.map((pass, j) => <span title={sessions[j]}><Mark pass={pass} /></span>)}</span>
+          <small>{note}</small>
+        </div>
+      </li>
+    ))}
+    <li class="exp next">
+      <span class="num">Experiment {experiments.length + 1}</span>
+      <p class="idea"><span class="what">System prompt</span><span class="plus">+ </span>Your next idea?</p>
+    </li>
+  </ol>
+
+  <div class="axis" aria-hidden="true">
+    <span class="line"></span>
+    <span class="name">Time + Effort</span>
+  </div>
+</figure>
+
+<style>
+  .pile { margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .pile :is(ol, li, p, div, span, small) { margin: 0; }
+  small { font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary-foreground); }
+
+  .exps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; padding: 0; list-style: none; }
+  .exp { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 0.8rem; --c: var(--fig-agent); background: color-mix(in srgb, var(--c) 14%, var(--surface-card)); border: 1.5px solid var(--c); border-radius: var(--radius-lg); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .exp:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, 0 6px 16px rgb(15 23 42 / 0.12)); }
+  .exp:not(:last-child)::after { content: '→'; position: absolute; left: calc(100% + 0.8rem); top: 50%; translate: -50% -50%; color: var(--text-secondary-foreground); font-size: 1.1rem; }
+  /* The idea still waiting: drawn in outline, in the failure orange, because it is one more round to come. */
+  .next { --c: var(--fig-fail); background: transparent; border-style: dashed; }
+
+  .num { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); }
+  .idea { padding: 0.45rem 0.6rem; border-radius: var(--radius-md); background: var(--fig-agent); color: var(--fig-agent-on); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; flex: 1; }
+  /* Names what each idea changes, like the label in PromptChange. */
+  .what { display: block; margin-bottom: 0.25rem !important; font-family: var(--sl-font, inherit); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.02em; opacity: 0.8; }
+  .plus { opacity: 0.7; }
+  .next .idea { background: color-mix(in srgb, var(--fig-fail) 22%, var(--surface-card)); color: var(--text-foreground); }
+
+  .results { display: flex; flex-direction: column; gap: 0.3rem; padding-top: 0.55rem; border-top: 1px solid var(--border-border); }
+  .marks { display: inline-flex; gap: 0.25rem; }
+
+  /* An x axis under the cards: a line with an arrowhead on the right, named underneath. */
+  .axis { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; padding-top: 1.25rem; }
+  .line { position: relative; align-self: stretch; height: 2px; margin-right: 6px; background: var(--text-secondary-foreground); }
+  .line::after { content: ''; position: absolute; right: -6px; top: 50%; translate: 0 -50%; border-left: 9px solid var(--text-secondary-foreground); border-block: 6px solid transparent; }
+  .name { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); }
+
+  @media (max-width: 50rem) {
+    .exps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .exp:not(:last-child)::after { display: none; }
+  }
+  @media (max-width: 30rem) {
+    .exps { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .exp { transition: none; }
+    .exp:hover { transform: none; }
+  }
+</style>

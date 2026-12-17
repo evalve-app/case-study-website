@@ -1,0 +1,84 @@
+---
+// The same work every round, then a decision. Each row is one round: make an Experiment, check the results,
+// diagnose the failures, then keep the change, revise it, or try something else. The rounds follow the
+// StudyBot ideas in ExperimentPile, and the last one is still deciding whether the fix can be trusted.
+import Icon from './Icon.astro';
+
+const work = [
+  { icon: 'hammer', name: 'Make Experiment' },
+  { icon: 'checks', name: 'Check Results' },
+  { icon: 'search', name: 'Diagnose' },
+];
+const choices = ['Keep it', 'Revise it', 'Try something else'];
+const rounds = [
+  { pick: 'Revise it' },
+  { pick: 'Try something else' },
+  { pick: 'Revise it' },
+  { pick: 'Keep it', unsure: true },
+];
+---
+<figure class="log not-content" aria-label="Four rounds of the same manual work. In every round the engineer makes an Experiment, checks the results and diagnoses the failures, then decides whether to keep the change, revise it, or try something else. Round 1: revise it. Round 2: try something else. Round 3: revise it. Round 4: keep it, but is it a fix you can trust?">
+  <div class="cols" aria-hidden="true"><span>The same work, every round</span><span>Then decide</span></div>
+  <ol aria-hidden="true">
+    {rounds.map(({ pick, unsure }, i) => (
+      <li class:list={['round', { again: i > 0 }]}>
+        <span class="num">Round {i + 1}</span>
+        <div class="work">
+          {work.map((w) => (
+            <span class="job"><Icon name={w.icon} /><b>{w.name}</b></span>
+          ))}
+        </div>
+        <div class="choices">
+          {choices.map((c) => (
+            <span class:list={['choice', { picked: c === pick, unsure: c === pick && unsure }]}>{c === pick && unsure ? `${c}?` : c}</span>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="foot">Is this a fix you trust, or one more round?</p>
+</figure>
+
+<style>
+  .log { margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .log :is(ol, li, p, div, span, b, small) { margin: 0; }
+  /* Column headings, on the same grid as the rounds below them. The work keeps its natural width on one line,
+     and the decision takes what is left, right-aligned. */
+  .cols, .round { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.75rem; }
+  .cols { padding: 0 calc(0.6rem + 1.5px) 1rem; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); }
+  .cols span:last-child { text-align: right; }
+  ol { display: flex; flex-direction: column; gap: 1rem; padding: 0; list-style: none; }
+
+  /* One round per row: name, the work, then the decision. */
+  .round { position: relative; align-items: center; padding: 0.85rem 0.6rem 0.6rem; border: 1.5px solid var(--fig-agent); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--fig-agent) 10%, var(--surface-card)); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .round:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, 0 6px 16px rgb(15 23 42 / 0.12)); }
+  /* The round's name sits on its top border, like a tab. */
+  .num { position: absolute; top: 0; left: 0.5rem; translate: 0 -50%; display: flex; gap: 0.4rem; padding: 0 0.35rem; background: var(--surface-card); line-height: 1.2; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); }
+
+  .work { display: flex; align-items: center; gap: 0.3rem; }
+  .job { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.5rem 0.25rem 0.35rem; border-radius: 999px; background: var(--fig-session); color: var(--fig-session-on); font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+  .job :global(svg) { width: 14px; height: 14px; flex: none; }
+  .job b { color: inherit; font-weight: 600; }
+  /* From round 2 the work is the same as before, so it is drawn lighter. */
+  .again .job { background: color-mix(in srgb, var(--fig-session) 22%, var(--surface-card)); color: var(--text-foreground); }
+
+  /* The decision: all three options, with the one taken filled in. */
+  .choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem; }
+  .choice { padding: 0.2rem 0.45rem; border: 1px solid var(--border-border); border-radius: 999px; font-size: 0.72rem; line-height: 1.3; color: var(--text-secondary-foreground); white-space: nowrap; }
+  .picked { border-color: var(--fig-result); background: var(--fig-result); color: var(--fig-result-on); font-weight: 600; }
+  /* The last round keeps the change, but nobody can be sure yet. */
+  .unsure { border: 1.5px dashed var(--fig-fail); background: transparent; color: var(--text-foreground); }
+
+  .foot { margin-top: 0.9rem !important; padding-top: 0.8rem; border-top: 1px solid var(--border-border); text-align: center; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); }
+
+  @media (max-width: 50rem) {
+    .cols { display: none; }
+    .round { grid-template-columns: 1fr; gap: 0.5rem; }
+    .work { flex-wrap: wrap; }
+    .choices { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .round { transition: none; }
+    .round:hover { transform: none; }
+  }
+</style>
