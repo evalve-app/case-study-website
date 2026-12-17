@@ -11,7 +11,7 @@ const { sessions = ['Session A', 'Session B'], runs = [[true, false], [true, fal
 const all = runs.flat();
 const score = Math.round((all.filter(Boolean).length / all.length) * 100);
 ---
-<figure class="control-fig" aria-label={`The Control: ${runs.length} Runs of ${sessions.length} sessions with today's agent. Reliability score ${score}%.`}>
+<figure class="control-fig" aria-label={`The Control: ${runs.length} Runs of ${sessions.length} sessions with today's agent. Reliability Score ${score}%.`}>
   <div class="replays">
     <p class="replay-note">Control: Experiment with no change</p>
     <table class="runs">
@@ -30,7 +30,7 @@ const score = Math.round((all.filter(Boolean).length / all.length) * 100);
   </div>
   <span class="arrow" aria-hidden="true">→</span>
   <div class="score">
-    <span>Reliability score</span>
+    <span>Reliability Score</span>
     <b>{score}%</b>
   </div>
 </figure>
