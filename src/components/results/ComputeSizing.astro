@@ -51,7 +51,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, 
   .pair { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 0.25rem 0.6rem; align-items: center; }
   .track { height: 0.85rem; background: var(--surface-muted); border-radius: var(--radius-sm); }
   .fill { height: 100%; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; transform-origin: left; animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .before { background: var(--fig-agent); }
+  .before { background: var(--brand-accent); }
   .after { background: var(--brand-primary); }
   .v { font-size: var(--sl-text-sm); text-align: right; font-variant-numeric: tabular-nums; }
   @keyframes grow { from { transform: scaleX(0); } }
