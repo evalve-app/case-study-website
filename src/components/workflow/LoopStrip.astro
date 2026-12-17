@@ -5,8 +5,7 @@
 import { agents } from '../../data/results';
 import Icon from './Icon.astro';
 
-// The Control is 50% to match the simplified Control diagram (ControlRuns). The Experiments are the Opus Loop's.
-const scores = [50, ...(agents[0].scores as number[]).slice(1)];
+const scores = agents[0].scores as number[];
 const target = 99;
 const n = scores.length;
 

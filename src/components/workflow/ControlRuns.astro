@@ -1,6 +1,6 @@
 ---
-// The Control: each Run replays every session once with the agent as it is today. The score is the share of
-// passes, so it always matches the table. Simplified example, not the real Loop's numbers.
+// The Control: each Run replays every session once with the agent as it is today. The table shows a few sessions,
+// then a "…" column for the rest; the score is the real Opus Loop's Control from results.ts.
 interface Props {
   sessions?: string[];
   runs?: boolean[][]; // one row per Run, one pass (true) or fail (false) per session
@@ -8,21 +8,22 @@ interface Props {
 }
 const { sessions = ['Session A', 'Session B'], runs = [[true, false], [true, false]], note } = Astro.props;
 
-const all = runs.flat();
-const score = Math.round((all.filter(Boolean).length / all.length) * 100);
+import { agents } from '../../data/results';
+const score = agents[0].scores[0] as number;
 ---
-<figure class="control-fig" aria-label={`The Control: ${runs.length} Runs of ${sessions.length} sessions with today's agent. Reliability Score ${score}%.`}>
+<figure class="control-fig" aria-label={`The Control: ${runs.length} Runs of the sessions with today's agent, showing ${sessions.length} of them. Reliability Score ${score}%.`}>
   <div class="replays">
     <p class="replay-note">Control: Experiment with no change</p>
     <table class="runs">
       <thead>
-        <tr><th scope="col"><span class="sr-only">Run</span></th>{sessions.map((s) => <th scope="col">{s}</th>)}</tr>
+        <tr><th scope="col"><span class="sr-only">Run</span></th>{sessions.map((s) => <th scope="col">{s}</th>)}<th scope="col" class="more"><span aria-hidden="true">…</span><span class="sr-only">More sessions</span></th></tr>
       </thead>
       <tbody>
         {runs.map((row, i) => (
           <tr>
             <th scope="row">Run {i + 1}</th>
             {row.map((pass) => <td><span class:list={['pill', pass ? 'pass' : 'fail']}>{pass ? 'Pass' : 'Fail'}</span></td>)}
+            <td class="more" aria-hidden="true">…</td>
           </tr>
         ))}
       </tbody>
@@ -55,6 +56,8 @@ const score = Math.round((all.filter(Boolean).length / all.length) * 100);
   .pill { display: inline-block; padding: 0.1rem 0.5rem; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 500; }
   .pass { color: var(--text-foreground); background: color-mix(in srgb, var(--fig-pass) 22%, var(--surface-card)); }
   .fail { color: var(--text-foreground); background: color-mix(in srgb, var(--fig-fail) 30%, var(--surface-card)); }
+
+  .more { width: 2.5rem; color: var(--text-muted-foreground); font-weight: 600; }
 
   .arrow { font-size: 1.5rem; color: var(--text-muted-foreground); }
 
