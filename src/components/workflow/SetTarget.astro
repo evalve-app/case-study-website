@@ -1,9 +1,9 @@
 ---
 // The target: a 0–100% bar with the Control's score and the target. On first view the target slides up from the
-// Control. Scores are the Opus Loop's: Control from results.ts, and its 99% target.
-import { agents } from '../../data/results';
+// Control. The target is the Opus Loop's 99%.
 
-const control = agents[0].scores[0] as number;
+// The Control is 50% to match the simplified Control diagram (ControlRuns) above it. The real Opus Control is 37.8%.
+const control = 50;
 const target = 99;
 ---
 <figure class="target-fig" aria-label={`Control ${control}%. Target ${target}%.`}>
