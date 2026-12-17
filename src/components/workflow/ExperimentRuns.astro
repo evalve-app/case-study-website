@@ -1,0 +1,85 @@
+---
+// A small mock of the dashboard's Experiments table, opened on one Experiment.
+// Each Run has one letter per session (P pass, F fail), in the dashboard's order. The top row's squares come from
+// the Runs. The Control is the real Opus Loop's: 34 of 90 pairs pass, the 37.8% in results.ts.
+import { agents } from '../../data/results';
+
+const experiments = [
+  { name: 'Control', note: 'Replay with no changes', badge: null, score: agents[0].scores[0] as number, runs: ['FFFPPPPPPFFFPFPPFFPPFFFFPFPPFP', 'FFPPPPPPPFFPFFFFPFPFFFFFFPPPFP', 'FPFPPPPPFFFPPFPPPFPPFFFFFFPPFP'] },
+  // Made-up results for the example prompt change, not the real Experiment 1 (a model change). 50 of 90 pairs pass.
+  { name: 'Experiment 1', note: 'Prompt: trace the code first', badge: 'Below target', score: 55.6, runs: ['FPFPPPPFPFFPPFPPPFPPFFFFFPPPFP', 'FPPPPPPPPFFPFPPPPFPPFFFFPPPPFP', 'FPPPPPPPPPFPPFPPFFPPFFFFPPPPFP'] },
+  // The winner, from a real StudyBot Loop: every session passes in three Runs and in three confirmation Runs.
+  { name: 'Experiment 4', note: 'Prompt: avoid repeated examples', badge: 'Winner', score: 100, confirmation: 100, runs: Array<string>(6).fill('P'.repeat(30)) },
+];
+interface Props {
+  experiment?: number; // 0 is the Control, 1 a change below the target, 2 the winner
+}
+const { experiment = 0 } = Astro.props;
+const { name, note, badge, score, confirmation, runs } = experiments[experiment];
+const confirmFrom = confirmation ? runs.length / 2 : runs.length; // the second half of the Runs confirms the winner
+
+const passes = (run: string) => [...run].filter((r) => r === 'P').length;
+const total = runs[0].length;
+
+const sessions = [...runs[0]].map((_, i) => {
+  const passed = runs.filter((run) => run[i] === 'P').length;
+  return passed === runs.length ? 'pass' : passed === 0 ? 'fail' : 'mixed';
+});
+const count = (state: string) => sessions.filter((s) => s === state).length;
+
+const rows = [
+  { name, note, badge, confirm: false, result: `${score}%`, squares: sessions },
+  ...runs.map((run, i) => ({ name: `Run #${i + 1}`, note: null, badge: null, confirm: i >= confirmFrom, result: `${passes(run)} of ${total} passed`, squares: [...run].map((r) => (r === 'P' ? 'pass' : 'fail')) })),
+];
+---
+<figure
+  class="experiment-fig not-content"
+  role="img"
+  aria-label={`${name} in the Evalve dashboard. ${note}. Reliability Score ${score}%${badge ? `, ${badge.toLowerCase()}` : ''}.${confirmation ? ` Confirmation score ${confirmation}%.` : ''} Of ${total} sessions, ${count('pass')} passed every Run, ${count('mixed')} were mixed and ${count('fail')} failed every Run. ${runs.map((run, i) => `${i >= confirmFrom ? 'Confirmation run' : 'Run'} ${i + 1}: ${passes(run)} of ${total} passed.`).join(' ')}`}
+>
+  <div class="legend">
+    <span><i class="pass"></i>Pass</span><span><i class="mixed"></i>Mixed</span><span><i class="fail"></i>Fail</span>
+  </div>
+  <div class="row head"><span>Experiment</span><span>Reliability score</span><span>Sessions</span></div>
+  {rows.map(({ name, note, badge, confirm, result, squares }) => (
+    <div class:list={['row', note ? 'experiment' : 'run']}>
+      <span class="name">{name}{note && <small>{note}</small>}{confirm && <small>Confirmation</small>}</span>
+      <span class="result">{result}{badge && <small class:list={{ winner: badge === 'Winner' }}>{badge === 'Winner' && '★ '}{badge}</small>}</span>
+      <span class="squares">{squares.map((s) => <i class={s}></i>)}</span>
+    </div>
+  ))}
+</figure>
+
+<style>
+  /* The dashboard's own result colours, so the mock matches what people see in Evalve. */
+  .experiment-fig { --pass: #27806a; --mixed: #d47a12; --fail: #dc2626; margin: 1.25rem 0 1.5rem; overflow: hidden; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); font-size: 0.8rem; line-height: 1.4; color: var(--text-foreground); }
+  :global([data-theme='dark']) .experiment-fig { --pass: #5cc6aa; --mixed: #facc15; --fail: #f87171; }
+
+  .legend { display: flex; gap: 1rem; padding: 0.65rem 1rem; color: var(--text-muted-foreground); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+  .row { display: grid; justify-items: start; text-align: left; grid-template-columns: 8.5rem 8rem minmax(0, 1fr); align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-top: 1px solid var(--border-border); }
+  .head { padding-block: 0.35rem; background: var(--surface-muted); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted-foreground); }
+  .name { font-weight: 600; }
+  .name small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-muted-foreground); }
+  .experiment .result { font-size: 1rem; font-weight: 600; }
+  .result small { display: block; width: fit-content; margin-top: 0.15rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--surface-muted); font-size: 0.7rem; font-weight: 500; color: var(--text-muted-foreground); }
+  .result .winner { background: color-mix(in srgb, var(--pass) 15%, transparent); color: var(--pass); }
+  .run { background: var(--surface-muted); }
+  .run .name { padding-left: 0.75rem; font-weight: 400; color: var(--text-muted-foreground); }
+
+  /* One column per session, so a session lines up from the Control down through its Runs. */
+  .squares { justify-self: stretch; display: grid; grid-template-columns: repeat(30, minmax(0, 0.6rem)); gap: 2px; }
+  i { display: block; aspect-ratio: 1; border-radius: 2px; }
+  .legend i { width: 0.6rem; }
+  .pass { background: var(--pass); }
+  .mixed { background: var(--mixed); }
+  .fail { background: var(--fail); }
+
+  @media (max-width: 44rem) {
+    .head { display: none; }
+    .row { grid-template-columns: 1fr auto; gap: 0.35rem 0.75rem; }
+    .run .name { padding-left: 0; }
+    .squares { grid-column: 1 / -1; }
+  }
+</style>

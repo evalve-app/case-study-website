@@ -1,0 +1,83 @@
+---
+// A small mock of the draft PR a coding agent opens on GitHub after a Loop. The layout follows a real StudyBot one,
+// shortened and without its ids. The prompt lines are a stand-in that fits this page's example: the first two come
+// from ProposeChange, and the new section holds what the Experiments changed. The new lines appear one at a time.
+import Icon from './Icon.astro';
+
+const title = 'Evalve Loop: studybot';
+const result = 'Winner is Experiment 4. Control 37.8%, Winner 100%.';
+const lines = [
+  { text: 'You are StudyBot, a tutor for students learning JavaScript.' },
+  { text: 'Answer the student’s question and explain your reasoning.' },
+  { text: '', added: true },
+  { text: '### Before You Answer', added: true },
+  { text: '1. Trace the code before giving your answer.', added: true },
+  { text: '2. Check that your answer matches what the code does.', added: true },
+  { text: '3. Use one clear example, and don’t repeat it.', added: true },
+];
+const added = lines.filter((l) => l.added);
+const context = lines.length - added.length;
+---
+<figure class="draft-pr not-content" role="img" aria-label={`A draft pull request on GitHub, named ${title}. ${result} It adds ${added.length} lines to StudyBot's system prompt in prompts.py: ${added.map((l) => l.text).filter(Boolean).join(' ')}`}>
+  <p class="title">{title} <span>#10</span></p>
+  <p class="meta">
+    <span class="badge"><Icon name="pr" />Draft</span>
+    <span>wants to merge 1 commit into <code>main</code> from <code>evalve-loop</code></span>
+  </p>
+  <p class="result"><b>Result:</b> {result}</p>
+  <div class="file">
+    <p class="bar"><span>prompts.py</span><span class="count">+{added.length}<span class="blocks">{added.map(() => <i></i>)}</span></span></p>
+    {lines.map(({ text, added }, i) => (
+      <p class:list={['line', { add: added }]} style={added ? `--d:${0.4 + (i - context) * 0.35}s` : undefined}>
+        <span class="num">{i + 1}</span><span class="sign">{added && '+'}</span><span class="text">{text}</span>
+      </p>
+    ))}
+  </div>
+</figure>
+
+<script>
+  import { playOnView } from './playOnView';
+  playOnView('.draft-pr');
+</script>
+
+<style>
+  /* GitHub's own greens, and its gray for a draft. */
+  .draft-pr { --add: #1a7f37; --add-bg: #dafbe1; --add-num: #aceebb; margin: 1.25rem 0 1.5rem; padding: 1rem 1.25rem 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); font-size: 0.8rem; line-height: 1.5; color: var(--text-foreground); }
+  :global([data-theme='dark']) .draft-pr { --add: #3fb950; --add-bg: #1b2f26; --add-num: #23482f; }
+  p { margin: 0; }
+
+  .title { font-size: 1.15rem; font-weight: 600; }
+  .title span { font-weight: 400; color: var(--text-muted-foreground); }
+
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.5rem; color: var(--text-muted-foreground); }
+  .badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: #59636e; font-weight: 500; color: #fff; }
+  .badge :global(svg) { width: 0.9rem; height: 0.9rem; }
+  code { padding: 0.1rem 0.35rem; border-radius: var(--radius-md); background: color-mix(in srgb, var(--brand-primary) 12%, transparent); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-primary-text); }
+  .result { margin-top: 0.9rem; }
+
+  .file { margin-top: 0.9rem; overflow: hidden; border: 1px solid var(--border-border); border-radius: var(--radius-lg); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; }
+  .bar { display: flex; justify-content: space-between; padding: 0.45rem 0.9rem; border-bottom: 1px solid var(--border-border); background: var(--surface-muted); font-weight: 600; }
+  .count { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--add); }
+  .blocks { display: inline-flex; gap: 2px; }
+  .blocks i { width: 0.5rem; height: 0.5rem; border-radius: 1px; background: var(--add); }
+
+  .line { display: grid; grid-template-columns: 2.5rem 1.5rem minmax(0, 1fr); min-height: 1.85em; }
+  .line > span { padding-block: 0.12rem; }
+  .num { padding-right: 0.7rem; text-align: right; color: var(--text-muted-foreground); }
+  .sign { text-align: center; }
+  .text { padding-right: 0.75rem; }
+  .add { background: var(--add-bg); }
+  .add .num { background: var(--add-num); color: var(--text-foreground); }
+  .add .sign { font-weight: 700; color: var(--add); }
+
+  .armed:not(.play) .add { opacity: 0; }
+  .play .add { animation: add 0.45s cubic-bezier(.16,1,.3,1) var(--d) both; }
+  @keyframes add { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .draft-pr * { animation: none !important; } }
+  @media (max-width: 44rem) {
+    .draft-pr { padding: 1rem; }
+    .file { font-size: 0.72rem; }
+    .line { grid-template-columns: 1.9rem 1.2rem minmax(0, 1fr); }
+    .num { padding-right: 0.5rem; }
+  }
+</style>
