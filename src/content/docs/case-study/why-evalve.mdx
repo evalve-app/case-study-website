@@ -1,26 +1,34 @@
 ---
 title: Why Evalve
-description: Why testing agent changes by hand is slow, and who Evalve is for.
+description: Why testing agent changes by hand is slow.
 ---
 
+import ExperimentPile from '../../../components/workflow/ExperimentPile.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
+import RoundLog from '../../../components/workflow/RoundLog.astro';
 
 ## The Problem
 
-Every new idea means another Experiment. With four sessions and three tries each, that’s 12 new answers to collect and grade. With the 30 sessions we used in our own test, it’s 90.
+Every new idea for an agent change means another Experiment to test that change. 
+
+The current workflow for iterating through Experiments is a very manual process that can cost a lot of time and effort for teams.
+
+<ExperimentPile />
 
 ### Today's replay-based eval workflow
 
-Here’s what an engineer does each time they want to test a change by hand.
+Here’s what an engineer does each time they want to test a change *by hand*.
 
-1. **Create an Experiment.** An Experiment tests a change, like an edit to the system prompt. Start by measuring the agent as it is today so you have a baseline to compare against.
-2. **Replay.** Feed the recorded inputs back to the agent with the change in place and collect its new responses.
-3. **Evaluate.** Run your evals on the new responses to see which sessions passed and which failed.
-4. **Diagnose.** Guess why the agent failed, and decide what to change next.
-
-After each round, the engineer has to look through the failures and decide whether to keep the change, revise it, or try something else. Every new idea means replaying the same sessions, grading the answers, and reviewing the results again. The work adds up with each round, and it can take a while to find a fix you trust.
+1. **Create an Experiment:** An Experiment tests a change, like an edit to the system prompt. Start by measuring the agent as it is today so you have a baseline to compare against.
+2. **Replay:** Feed the recorded inputs from sessions back to the agent with the change in place and collect its new responses.
+3. **Evaluate:** Run your evals on the new responses to see which sessions passed and which failed.
+4. **Diagnose:** Guess why the agent failed, and decide what to change next.
 
 <ManualWorkflow />
+
+After each round, the engineer has to look through the results and decide whether to keep the change, revise it, or try something else. Every new idea for a change means crafting a new experiment *yourself*, replaying the same sessions, grading the answers, and *manually* reviewing the results again. The work adds up with each round, and it can take a while to find a fix you trust.
+
+<RoundLog />
 
 For our StudyBot, an engineer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. 
 
@@ -44,32 +52,3 @@ That makes every attempt even more expensive.
 
 * Teams get fewer attempts at improving an agent
 * Many give up early or ship a *"looks good enough"* agent
-
----
-
-## Is Evalve for you?
-
-Every tool has trade offs, and Evalve is no different. A **trade off** is the cost that comes attached to a given benefit.
-
-### Trade offs
-
-Each row is a benefit Evalve gives you and the cost that comes with it.
-
-| Benefit | Cost |
-| --- | --- |
-| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
-| **Automation after your team's taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
-| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
-| **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
-
-### Is this you?
-
-Evalve is *not* for you if:
-
-* you need to debug why one session failed
-* you don't have evals you trust yet
-* you need a deployment built for production scale or compliance
-* you can't get an AWS account and someone to run the deployment
-
-Evalve is a good fit if your agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or you could solve it by hand in one round, the costs probably outweigh the benefit.

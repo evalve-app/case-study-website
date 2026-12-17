@@ -1,56 +1,151 @@
 ---
-// Today's manual replay-based eval loop: create, replay, evaluate, diagnose, round again. Ship when it passes.
+// Today's manual replay-based eval loop as a ring: create, replay, evaluate, diagnose, round again. Ship when it passes.
+// The ring is SVG; the steps are HTML cards placed on it so they stay readable. Colours come from theme tokens.
 import Icon from './Icon.astro';
+
+const steps = [
+  { icon: 'hammer', title: 'Create an Experiment', note: 'done by hand', angle: -90, clear: 30 },
+  { icon: 'play', title: 'Replay', note: 'wait for the results', angle: 0, clear: 22 },
+  { icon: 'checks', title: 'Evaluate', note: 'check which sessions failed', angle: 90, kind: 'eval', clear: 30 },
+  { icon: 'search', title: 'Diagnose', note: 'guess why and pick the next change', angle: 180, kind: 'human', clear: 22 },
+];
+
+// The viewBox and the figure share one aspect ratio, so percentages on the cards match points on the ellipse.
+const W = 160, H = 110, CX = 80, CY = 55, RX = 56, RY = 42;
+const pt = (deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return [+(CX + RX * Math.cos(a)).toFixed(2), +(CY + RY * Math.sin(a)).toFixed(2)];
+};
+// One clockwise arc from each step to the next, starting and stopping `clear` degrees from each card's centre
+// so the line leaves one card's edge and the arrowhead lands just short of the next. The line itself stops
+// HEAD degrees earlier, at the arrowhead's base, so the stroke never pokes out past the narrow tip.
+const HEAD = 6;
+const arcs = steps.map((s, i) => {
+  const next = steps[(i + 1) % steps.length];
+  const [x1, y1] = pt(s.angle + s.clear);
+  const [x2, y2] = pt(s.angle + 90 - next.clear - HEAD);
+  return { d: `M${x1} ${y1} A${RX} ${RY} 0 0 1 ${x2} ${y2}`, back: i === steps.length - 1 };
+});
+const place = (deg: number) => {
+  const [x, y] = pt(deg);
+  return `left: ${(x / W) * 100}%; top: ${(y / H) * 100}%;`;
+};
 ---
-<figure class="flow" aria-label="The manual replay-based eval loop: create the Experiment, replay, evaluate, then diagnose and repeat until the evals pass, then ship.">
-  <div class="steps">
-    <div class="step"><span class="n">1</span><Icon name="hammer" /><b>Create the Experiment</b><small>by hand</small></div>
-    <div class="step"><span class="n">2</span><Icon name="play" /><b>Hit "replay"</b><small>wait for the results</small></div>
-    <div class="step eval"><span class="n">3</span><Icon name="checks" /><b>Evaluate results</b><small>which sessions failed?</small></div>
-    <div class="step human"><span class="n">4</span><Icon name="search" /><b>Diagnose and decide</b><small>you, the human-in-the-loop</small></div>
+<figure class="flow" aria-label="The manual replay-based eval loop, a cycle of four steps: create an Experiment by hand, replay and wait for the results, evaluate which sessions failed, then diagnose and decide what to change. Failed evals send you round again. When the evals pass, you implement the fix yourself and ship it.">
+  <div class="ring">
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <defs>
+        <marker id="manual-arrow" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" class="head" />
+        </marker>
+        <marker id="manual-arrow-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" class="head back" />
+        </marker>
+      </defs>
+      <ellipse class="track" cx={CX} cy={CY} rx={RX} ry={RY} />
+      {arcs.map((a) => <path class:list={['arc', { back: a.back }]} d={a.d} marker-end={a.back ? 'url(#manual-arrow-back)' : 'url(#manual-arrow)'} />)}
+    </svg>
+
+    {steps.map((s, i) => (
+      <div class:list={['step', s.kind]} data-icon={s.icon} style={place(s.angle)}>
+        <span class="n">{i + 1}</span><Icon name={s.icon} /><b>{s.title}</b><small>{s.note}</small>
+      </div>
+    ))}
+
+    <div class="hub">
+      <Icon name="user" />
+      <b>You run every step</b>
+      <small>the human-in-the-loop</small>
+    </div>
+
+    <span class="label"><Icon name="repeat" />Failed evals? Go again</span>
   </div>
-  <div class="back"><span class="label"><Icon name="repeat" />Failed evals? Start the next Experiment</span></div>
+
   <div class="ship">
-    <span class="ok">Success?</span>
+    <span class="ok"><Icon name="verdict" />Evals pass?</span>
     <div class="step done"><Icon name="rocket" /><b>Implement the fix yourself and ship it</b></div>
   </div>
 </figure>
 
 <style>
   .flow { margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
-  .step { position: relative; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.85rem; --c: var(--fig-agent); background: color-mix(in srgb, var(--c) 22%, var(--surface-card)); border: 1.5px solid var(--c); border-radius: var(--radius-lg); color: var(--text-foreground); }
+  /* Starlight adds a top margin between sibling blocks; nothing here should move. */
+  .flow :is(div, span, b, small) { margin: 0 !important; }
+
+  .ring { position: relative; aspect-ratio: 160 / 110; }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .track { fill: color-mix(in srgb, var(--fig-agent) 8%, var(--surface-card)); stroke: none; }
+  .arc { fill: none; stroke: var(--brand-primary); stroke-width: 1.4; stroke-linecap: round; }
+  .arc.back { stroke: var(--fig-fail); stroke-dasharray: 3 2.5; }
+  .head { fill: var(--brand-primary); }
+  .head.back { fill: var(--fig-fail); }
+
+  .step { position: absolute; width: 30%; translate: -50% -50%; display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.85rem; --c: var(--fig-agent); background: color-mix(in srgb, var(--c) 22%, var(--surface-card)); border: 1.5px solid var(--c); border-radius: var(--radius-lg); color: var(--text-foreground); }
   /* The steps that matter most are filled in, like the new parts in FlowStrip. */
   .eval, .human, .done { background: var(--c); color: var(--on); }
   .eval { --c: var(--fig-eval); --on: var(--fig-eval-on); }
   .human { --c: var(--fig-session); --on: var(--fig-session-on); }
   .done { --c: var(--fig-pass); --on: var(--fig-pass-on); }
-  .step b { color: inherit; font-size: var(--sl-text-sm); line-height: 1.3; margin-top: 0.3rem; }
+  .step b { color: inherit; font-size: var(--sl-text-sm); line-height: 1.3; margin-top: 0.3rem !important; }
   .step small { color: var(--text-secondary-foreground); font-size: 0.72rem; }
-  /* Starlight adds a top margin between sibling blocks; the steps should line up. */
-  .steps > .step { margin: 0 !important; }
   .n { position: absolute; top: 0.6rem; right: 0.7rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary-foreground); }
   :is(.eval, .human) :is(small, .n) { color: inherit; }
-  /* Arrow between neighbouring steps. */
-  .steps .step:not(:last-child)::after { content: '→'; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; color: var(--text-secondary-foreground); font-size: 1.1rem; }
 
-  /* Return track: leaves step 4, runs under the row and comes back up into step 1. */
-  .back { position: relative; height: 2.4rem; margin: 0 12.5%; border: 2px solid var(--fig-fail); border-top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
-  .back::before { content: '▲'; position: absolute; left: -0.5rem; top: -0.55rem; font-size: 0.7rem; color: var(--fig-fail); }
-  .label { position: absolute; left: 50%; bottom: -0.8rem; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--fig-fail); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fig-fail-on); white-space: nowrap; }
-  .label :global(svg) { width: 14px; height: 14px; }
+  .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 34%; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; text-align: center; color: var(--fig-session); }
+  .hub :global(svg) { width: 30px; height: 30px; }
+  .hub b { color: var(--text-foreground); font-size: var(--sl-text-sm); }
+  .hub small { color: var(--text-secondary-foreground); font-size: 0.72rem; }
 
-  .ship { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 1.6rem; }
-  .ok { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-primary-text); }
-  .ok::before { content: '↑ '; }
-  .done { flex-direction: row; align-items: center; gap: 0.6rem; }
-  .done b { margin: 0; }
+  /* Sits outside the ring, next to the dashed return arc from Diagnose back to Create. */
+  .label, .ok { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+  .label :global(svg), .ok :global(svg) { width: 14px; height: 14px; }
+  .label { position: absolute; left: 0; top: 4%; background: var(--fig-fail); color: var(--fig-fail-on); }
 
+  .ship { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 1rem !important; padding-top: 1rem; border-top: 1px solid var(--border-border); }
+  /* --fig-pass is the brand blue, so the pill takes the status green; the card colour reads on it in both themes. */
+  .ok { background: var(--status-success); color: var(--surface-card); }
+  .ship .done { position: static; width: auto; translate: none; flex-direction: row; align-items: center; gap: 0.6rem; }
+  .done b { margin: 0 !important; }
+
+  /* Hover: every card lifts a little and its icon acts out the step. `transform` is separate from the
+     `translate` that centres the cards on the ring, so the two add up. */
+  .step { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .step:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, 0 6px 16px rgb(15 23 42 / 0.12)); }
+  .step > :global(svg) { transition: transform 0.25s ease; transform-origin: center; }
+  [data-icon='hammer']:hover > :global(svg) { animation: tap 0.5s ease-in-out 2; transform-origin: 20% 80%; }
+  [data-icon='play']:hover > :global(svg) { transform: translateX(3px); }
+  [data-icon='checks']:hover > :global(svg) { transform: scale(1.15); }
+  [data-icon='search']:hover > :global(svg) { animation: scan 0.9s ease-in-out; }
+  @keyframes tap { 50% { transform: rotate(-18deg); } }
+  @keyframes scan { 25% { transform: translate(-2px, -1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, 1px); } }
+
+  /* The ship card: the rocket rumbles, blasts off out of the top right, and comes back in from the bottom left. */
+  .ship .done { overflow: hidden; }
+  .ship .done:hover > :global(svg) { animation: launch 1.1s ease-in forwards; }
+  @keyframes launch {
+    0% { transform: none; }
+    10% { transform: translate(-1px, 1px) rotate(-3deg); }
+    20% { transform: translate(1px, -1px) rotate(3deg); }
+    30% { transform: translate(-1px, 1px) rotate(-2deg); }
+    40% { transform: translate(0, 0); }
+    65% { transform: translate(28px, -28px); opacity: 0; }
+    66% { transform: translate(-28px, 28px); opacity: 0; animation-timing-function: ease-out; }
+    100% { transform: none; opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step, .step > :global(svg) { transition: none; }
+    .step:hover { transform: none; }
+    .step:hover > :global(svg) { animation: none !important; transform: none !important; }
+  }
+
+  /* Narrow screens: the ring is too small for cards, so the steps stack with the hub and return note under them. */
   @media (max-width: 40rem) {
-    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
-    .steps .step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.5rem; translate: -50% 0; }
-    .back { margin: 0 1rem; }
-    .label { white-space: normal; text-align: center; width: 12rem; }
-    .ship { margin-top: 2rem; }
+    .ring { aspect-ratio: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+    .ring svg { display: none; }
+    .step { position: relative; width: auto; translate: none; left: auto !important; top: auto !important; }
+    .ring .step::after { content: '↓'; position: absolute; left: 50%; bottom: -1.5rem; translate: -50% 0; color: var(--text-secondary-foreground); font-size: 1.1rem; }
+    .hub { position: static; translate: none; width: auto; order: -1; }
+    .label { position: static; align-self: center; white-space: normal; text-align: center; }
   }
 </style>
