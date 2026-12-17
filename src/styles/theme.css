@@ -243,7 +243,7 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
 .chart .dots i { aspect-ratio: 1; border-radius: var(--radius-sm); display: block; }
 
 /* Figures (src/components): one colour per idea, the same in every figure of the case study.
-   Only blues, greys and the orange accent. Orange is kept for failures. Each --fig-*-on is the text colour on that fill. */
+   Only blues, greys and the orange accent. Orange is for failures, the "before" in a comparison, and small accents on the roadmap. Each --fig-*-on is the text colour on that fill. */
 :root {
   --fig-session: color-mix(in srgb, var(--brand-primary) 45%, #0f172a); /* sessions, and the people in them */
   --fig-session-on: #ffffff;
