@@ -1,0 +1,51 @@
+---
+// The target: a 0–100% bar with the Control's score and the target. On first view the target slides up from the
+// Control. Scores are the Opus Loop's: Control from results.ts, and its 99% target.
+import { agents } from '../../data/results';
+
+const control = agents[0].scores[0] as number;
+const target = 99;
+---
+<figure class="target-fig" aria-label={`Control ${control}%. Target ${target}%.`}>
+  <div class="track" aria-hidden="true">
+    <span class="fill" style={`width:${control}%`}></span>
+    <span class="reach" style={`left:${control}%;--w:${target - control}%`}></span>
+    <span class="pin control" style={`left:${control}%`}><em>Control <b>{control}%</b></em></span>
+    <span class="pin goal" style={`--at:${target}%;--from:${control}%`}><em>Target <b>{target}%</b></em></span>
+  </div>
+</figure>
+
+<script>
+  import { playOnView } from './playOnView';
+  playOnView('.target-fig');
+</script>
+
+<style>
+  .target-fig { margin: 1.5rem 0; padding: 3.25rem 1.5rem 3.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  .target-fig > * { margin: 0 !important; }
+
+  .track { position: relative; height: 0.75rem; border-radius: 999px; background: var(--surface-sidebar-accent); }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px 0 0 999px; background: var(--fig-agent); }
+  .reach { position: absolute; top: 0; bottom: 0; width: var(--w); background: color-mix(in srgb, var(--fig-pass) 35%, transparent); }
+
+  .pin { position: absolute; top: -0.4rem; bottom: -0.4rem; width: 0; border-left: 2px solid var(--text-foreground); }
+  .pin em { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 0.8rem; white-space: nowrap; color: var(--text-muted-foreground); }
+  .pin b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-foreground); }
+  .control em { top: calc(100% + 0.45rem); }
+  .goal { left: var(--at); border-left: 2px dashed var(--fig-pass); }
+  .goal em { bottom: calc(100% + 0.45rem); transform: translateX(-100%); padding-right: 0.1rem; }
+  .goal b { color: var(--text-primary-text, var(--fig-pass)); }
+
+  /* The target slides from the Control up to its place, and the band between them grows with it. */
+  .armed:not(.play) .goal { left: var(--from); }
+  .armed:not(.play) .reach { width: 0; }
+  .play .goal { animation: slide 1.1s cubic-bezier(.16,1,.3,1) 0.2s both; }
+  .play .reach { animation: grow 1.1s cubic-bezier(.16,1,.3,1) 0.2s both; }
+  @keyframes slide { from { left: var(--from); } to { left: var(--at); } }
+  @keyframes grow { from { width: 0; } to { width: var(--w); } }
+  @media (prefers-reduced-motion: reduce) { .target-fig * { animation: none !important; } }
+
+  @media (max-width: 44rem) {
+    .target-fig { padding: 3rem 1rem; }
+  }
+</style>
