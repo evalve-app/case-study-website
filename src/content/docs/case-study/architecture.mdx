@@ -1,42 +1,15 @@
 ---
 title: Architecture
-description: What Evalve runs in your AWS account, why we built it that way, how it uses Kitaru, and how it is deployed.
+description: What Evalve runs in your AWS account, how the parts fit together, and why we built it that way.
 ---
 
 import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import Decision from '../../../components/Decision.astro';
 import DetailList from '../../../components/DetailList.astro';
 
-## How Evalve uses Kitaru
+Evalve is built on [Kitaru](../../glossary/#kitaru), an open-source engine that records, replays and evaluates agent sessions. Evalve adds the Loop on top, using those replays to test one change after another.
 
-Evalve is built on Kitaru, an open-source replay-based eval engine. Kitaru records, replays, and evaluates AI agent sessions.
-Evalve uses the replays to test changes automatically and check whether each one really improves the agent.
-
-The Kitaru server is part of the Evalve deployment. To get StudyBot ready for a Loop, we registered it with Kitaru and wrapped its code with a Kitaru adapter. The adapter records StudyBot’s live sessions and lets Evalve replay StudyBot with an Experiment’s change applied.
-
-For Kitaru setup, use the getting started guide: [Connect your agent](https://evalve.app/guides/devs/connect-your-agent/).
-
----
-
-## Deploying Evalve
-
-Evalve provides an easy deployment to AWS. 
-
-The sys admin of the team runs one command, `evalve up`. It shows the AWS account, region and resources it is about to create, and asks for confirmation. When it finishes, it prints the URLs of the dashboards. 
-
-Once deployed, the admin can manage it with a few commands:
-
-- `evalve stop` stops the server (the EC2 instance) while no one is using it, and `evalve start` starts it again. An elastic IP keeps its address the same, so the dashboard URLs still work.
-- `evalve down` saves a snapshot and removes the running parts. Your agent images stay.
-- `evalve up --restore` brings everything back from that snapshot.
-
-Developers then sign in through an invite link and connect their agents with an API key they create from the dashboard.
-
-Since Evalve is self-hosted, the server, the database and the secrets are in *your* AWS account. The recorded sessions are stored there. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
-
----
-
-Evalve has four parts, and all of them except the clients live in *your* AWS account:
+It has four parts, and all of them except the clients live in *your* AWS account:
 
 <DetailList>
 
@@ -58,11 +31,13 @@ Evalve has four parts, and all of them except the clients live in *your* AWS acc
 
 </DetailList>
 
-We'll take it one piece at a time: setting it up, packaging your agent, then running a Loop. Want to see everything at once? The [full system map](../appendix/#full-system-map) is in the appendix.
+Your recorded sessions are stored in that account too. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
 
-## Setup and deployment
+We'll take it one piece at a time: the deployment, your agent's image, then a running Loop. Want to see everything at once? The [full system map](../appendix/#full-system-map) is in the appendix.
 
-It starts with one command. Your AWS or sys admin runs `evalve up`, and the Evalve CLI builds everything you see inside the AWS account below.
+## Deploying Evalve
+
+It starts with one command. Your AWS or sys admin runs `evalve up`, which shows the AWS account, region and resources it's about to create and asks for confirmation. Then the Evalve CLI builds everything you see inside the AWS account below.
 
 <ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. The coding agent and the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
 
@@ -70,7 +45,7 @@ It starts with one command. Your AWS or sys admin runs `evalve up`, and the Eval
 
 1. **The Evalve CLI** runs on the admin's laptop.
 
-   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. Need to pause it, tear it down or bring it back? Same CLI.
+   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. Need to pause it, tear it down or bring it back? Same CLI, and [Run and maintain Evalve](../../guides/admins/run-and-maintain/) has the commands.
 
 2. **The two clients** connect over HTTPS.
 
@@ -78,7 +53,7 @@ It starts with one command. Your AWS or sys admin runs `evalve up`, and the Eval
 
 3. **The EC2 instance** runs the three services.
 
-   Caddy is the front door, and the only one open to the internet. It serves the dashboard and sends every other request to the right place: the Kitaru server for sessions, replays and evals, or the Evalve backend for a Loop's state and rules.
+   Caddy is the front door, and the only one open to the internet. It serves the dashboard and sends every other request to the right place: the Kitaru server for sessions, replays and evals, or the Evalve backend for a Loop's state and rules. An Elastic IP keeps the instance's address the same when you stop it and start it again.
 
 4. **Amazon RDS** holds two PostgreSQL databases.
 
@@ -168,6 +143,8 @@ An Experiment only changes the system prompt or the model, and Evalve swaps that
 
 Now for the fun part. When a Loop starts, the Evalve backend starts a container from your agent image on Fargate, an AWS service that runs containers without a server for you to manage. This is where your sessions get replayed and scored.
 
+Two services share the work. The **Kitaru server** looks after sessions and Replays: it stores the recorded sessions, hands Replays to the workers that run them, and keeps the results. The **Evalve backend** looks after the Loop: it holds the state and rules, starts and stops the container, and uses Kitaru's results to check whether each change really improves the agent.
+
 <ArchDiagram name="runtime" label="The Evalve backend starts a Fargate container from the agent image in Amazon ECR. Inside it, a Supervisor starts one worker for each Replay. Workers claim Replays from the Kitaru server, run the agent on a saved session, score the result with evaluators and report back. The agent and any LLM-as-Judge call model providers outside AWS." />
 
 <DetailList>
@@ -182,7 +159,7 @@ Now for the fun part. When a Loop starts, the Evalve backend starts a container 
 
 3. **Each worker replays one saved session** through your agent.
 
-   The Experiment's prompt or model change is applied first. Then your agent calls its model provider, just like it would in production.
+   The Kitaru adapter, a wrapper around your agent's code, lets the worker apply the Experiment's prompt or model change first. Then your agent calls its model provider, just like it would in production. The same adapter records your agent's live sessions, and [Connect your agent](../../guides/devs/connect-your-agent/) shows how to add one, like we did for StudyBot.
 
 4. **Evaluators score the result.**
 
