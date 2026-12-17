@@ -16,7 +16,7 @@ Evalve automates the manual workflow the developers go through to improve StudyB
 
 #### Start with the agent as it is today
 
-Before you can tell whether a change helps StudyBot, you need a starting point to compare the changes against. Evalve replays the recorded sessions with StudyBot’s current prompt and model several times. Each full replay of the sessions is a Run. After each replay, the evaluators check whether StudyBot got the answer right. We call this Experiment the Control. Its reliability score tells you how consistently StudyBot gets the answers right across those Runs.
+Before you can tell whether a change helps StudyBot, you need a starting point to compare against. Evalve calls it the Control Experiment. Evalve replays the recorded sessions with StudyBot’s current prompt and model several times. Each full replay of the sessions is a Run. After each replay, the evaluators check whether StudyBot got the answer right. The Control’s reliability score tells you how consistently StudyBot gets the answers right across those Runs.
 
 <ControlRuns note="The reliability score averages across sessions. Session A passed every Run and Session B never did, so the Control scores 50%." />
 
