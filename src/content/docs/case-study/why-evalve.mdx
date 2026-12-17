@@ -6,6 +6,7 @@ description: Why testing agent changes by hand is slow.
 import ExperimentPile from '../../../components/workflow/ExperimentPile.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import RoundLog from '../../../components/workflow/RoundLog.astro';
+import DetailList from '../../../components/DetailList.astro';
 
 ## The Problem
 
@@ -19,10 +20,25 @@ The current workflow for iterating through Experiments is a very manual process 
 
 Here’s what an engineer does each time they want to test a change *by hand*.
 
-1. **Create an Experiment:** An Experiment tests a change, like an edit to the system prompt. Start by measuring the agent as it is today so you have a baseline to compare against.
-2. **Replay:** Feed the recorded inputs from sessions back to the agent with the change in place and collect its new responses.
-3. **Evaluate:** Run your evals on the new responses to see which sessions passed and which failed.
-4. **Diagnose:** Guess why the agent failed, and decide what to change next.
+<DetailList>
+
+1. **Create an Experiment:** An Experiment tests a change, like an edit to the system prompt.
+
+   Start by measuring the agent as it is today so you have a baseline to compare against.
+
+2. **Replay:** Feed recorded inputs from sessions back to the agent with the change in place.
+
+   Then collect its new responses.
+
+3. **Evaluate:** Run your evals on the new responses.
+
+   See which sessions passed and which failed.
+
+4. **Diagnose:** Guess why the agent failed.
+
+   Then decide what to change next.
+
+</DetailList>
 
 <ManualWorkflow />
 
@@ -48,7 +64,16 @@ As mentioned before, each Experiment should be repeated before the results can b
 
 That makes every attempt even more expensive.
 
-***The results:***
+#### The results
 
-* Teams get fewer attempts at improving an agent
-* Many give up early or ship a *"looks good enough"* agent
+<DetailList>
+
+- **Fewer attempts**
+
+   Teams get fewer tries at improving an agent.
+
+- **Settling early**
+
+   Many give up early or ship a *"looks good enough"* agent.
+
+</DetailList>

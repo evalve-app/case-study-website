@@ -55,20 +55,9 @@ On a one-person team you are both, so do the parts in order. If your admin alrea
 
    `--server-type` is the size of the EC2 server and `--database-class` is the size of the RDS (Relational Database Service) database. Both are required the first time. These sizes are examples.
 
-   :::note[TODO(?)]
-   Should we keep the caution not below or should be abstract this out and let the user troubleshoot this?
-   :::
-
-   :::caution[Free plan accounts]
-   AWS rejected the default seven-day database backup retention on a Free plan pilot account. If yours does too, add `--backup-retention-days 1` and run the command again.
-   :::
-
 5. Enter your monthly cost estimate when `up` asks for it *(`Reviewed monthly AWS estimate in USD before credits:`)*.
 
-  :::note[TODO(?)]
-  Keep this cost estimate and/or the AWS Pricing Calucator link below?
-  :::
-   For these sizes, the estimate was $36.27 (on November 10, 2026). Check current rates with the [AWS Pricing Calculator](https://calculator.aws/).
+   Work out the estimate for the sizes you chose with the [AWS Pricing Calculator](https://calculator.aws/).
 
 6. Read the account, region, resources and estimate that `up` prints. Once confirmed, answer with `y` to apply Evalve to your AWS account.
 

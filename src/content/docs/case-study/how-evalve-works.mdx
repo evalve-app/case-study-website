@@ -9,6 +9,7 @@ import LoopStrip from '../../../components/workflow/LoopStrip.astro';
 import ControlRuns from '../../../components/workflow/ControlRuns.astro';
 import SetTarget from '../../../components/workflow/SetTarget.astro';
 import ProposeChange from '../../../components/workflow/ProposeChange.astro';
+import DetailList from '../../../components/DetailList.astro';
 
 ## How Evalve solves it
 
@@ -40,9 +41,13 @@ Evalve replays the sessions with that change and scores the Experiment using the
 
 #### Recommend what worked
 
+<DetailList>
+
 - **Winner confirmed:** After five Experiments, StudyBot scored 100% and reached the target. Evalve ran the same change again in confirmation Runs to check the result holds before counting it as the winner.
 - **Draft PR:** If you enabled draft pull requests, your coding agent can open a draft PR with the winning change.
 - **Limit reached:** The Loop stops if it reaches its Experiment, cost, or time limit. If that happens before a winner is confirmed, you can still see the highest-scoring Experiment and every change the Loop tried.
+
+</DetailList>
 
 {/* TODO: an example for pass the loop, with evaluators from red to green and 100% passing score? For now, the score chart below. */}
 
