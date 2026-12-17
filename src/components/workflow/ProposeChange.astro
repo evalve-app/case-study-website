@@ -22,9 +22,12 @@ const added = 'Trace the code before giving your answer.';
     const el = fig.querySelector<HTMLElement>('[data-type]');
     if (!el) return;
     const text = el.dataset.type!;
+    const run = String(Number(el.dataset.run ?? 0) + 1); // a replay stops the previous typing
+    el.dataset.run = run;
     el.textContent = '';
     let i = 0;
     setTimeout(function tick() {
+      if (el.dataset.run !== run) return;
       el.textContent = text.slice(0, ++i);
       if (i < text.length) setTimeout(tick, 30);
     }, 700);

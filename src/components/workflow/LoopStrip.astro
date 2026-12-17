@@ -1,6 +1,6 @@
 ---
 // StudyBot's reliability score across one Loop: the Control, then each Experiment in order, against the target.
-// The last Experiment is confirmed in fresh Runs and handed to a draft GitHub PR. Scores come from the Opus Loop in
+// The last Experiment is handed to a draft GitHub PR. Scores come from the Opus Loop in
 // results.ts. Plays once when scrolled into view; readers who prefer reduced motion (or have no JS) see it finished.
 import { agents } from '../../data/results';
 import Icon from './Icon.astro';
@@ -22,7 +22,7 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
 ---
 <figure
   class="score-loop"
-  aria-label={`StudyBot's reliability score across one Loop, against a 99% target: ${described}. Experiments 2 and 3 both score ${fmt(scores[2])}. Experiment ${n - 1} reaches ${fmt(win.score)} and is confirmed in fresh Runs, then your coding agent opens a draft GitHub PR with the system prompt edit, if enabled.`}
+  aria-label={`StudyBot's reliability score across one Loop, against a 99% target: ${described}. Experiments 2 and 3 both score ${fmt(scores[2])}. Experiment ${n - 1} reaches ${fmt(win.score)} and your coding agent opens a draft GitHub PR with the system prompt edit.`}
 >
   <p class="title">StudyBot's Reliability Score</p>
 
@@ -41,9 +41,6 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
           <span class={`dot ${p.kind} reveal`} style={`left:${p.x}%;bottom:${p.score}%;--d:${0.15 + i * 0.2}s`}></span>
         ))}
 
-        <span class="confirmed reveal" style={`right:${100 - win.x}%;bottom:${win.score}%`}>
-          <Icon name="checks" />Confirmed in fresh Runs
-        </span>
         <span class="handoff" style={`left:${win.x}%;bottom:${win.score}%`}></span>
       </div>
 
@@ -57,7 +54,7 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
     </div>
 
     <div class="pr reveal">
-      <span class="pr-head"><Icon name="pr" /><b>Draft GitHub PR</b><small>If enabled</small></span>
+      <span class="pr-head"><Icon name="pr" /><b>Draft GitHub PR</b></span>
       <code class="diff">
         <span class="file">system prompt</span>
         <span class="add">+ Trace the code before giving your answer.</span>
@@ -67,19 +64,9 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
 </figure>
 
 <script>
-  // Arm the animation only when motion is allowed, then play it once, the first time the figure is on screen.
-  const figs = document.querySelectorAll<HTMLElement>('.score-loop');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.classList.add('play');
-        io.unobserve(e.target);
-      }
-    }, { threshold: 0.45 });
-    figs.forEach((f) => { f.classList.add('armed'); io.observe(f); });
-  }
+  import { playOnView } from './playOnView';
+
+  playOnView('.score-loop');
 </script>
 
 <style>
@@ -105,10 +92,8 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
   .dot.control { background: var(--fig-agent); }
   .dot.win { width: 0.95rem; height: 0.95rem; margin: 0 0 -0.475rem -0.475rem; background: var(--fig-pass); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fig-pass) 35%, transparent); }
 
-  .confirmed { position: absolute; margin: 0 -0.4rem -3rem 0; display: flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; color: var(--fig-pass-on); background: var(--fig-pass); }
-  .confirmed :global(svg) { position: static; width: 0.85rem; height: 0.85rem; }
 
-  /* Dashed link from the confirmed point across the gap to the PR card. */
+  /* Dashed link from the winning point across the gap to the PR card. */
   .handoff { position: absolute; right: -2rem; border-top: 2px dashed var(--fig-pass); transform-origin: left; }
 
   .ticks { position: relative; height: 2.4rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
@@ -122,20 +107,18 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
   .pr-head { display: flex; align-items: center; gap: 0.4rem; color: var(--brand-primary); }
   .pr-head :global(svg) { flex: none; width: 1rem; height: 1rem; }
   .pr-head b { font-size: 0.8rem; color: var(--text-foreground); }
-  .pr-head small { margin-left: auto; padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.62rem; font-weight: 600; color: var(--text-muted-foreground); border: 1px solid var(--border-border); white-space: nowrap; }
   .diff { display: flex; flex-direction: column; gap: 0.1rem; padding: 0; background: none; font-size: 0.64rem; line-height: 1.5; }
   .diff span { padding: 0.05rem 0.3rem; border-radius: 0.25rem; }
   .file { color: var(--text-muted-foreground); border-bottom: 1px solid var(--border-border); border-radius: 0 !important; margin-bottom: 0.15rem; }
   .ctx { color: var(--text-muted-foreground); }
   .add { color: var(--text-foreground); background: color-mix(in srgb, var(--fig-answer) 35%, var(--surface-card)); }
 
-  /* One-time animation: line draws left to right, points and labels follow, then the confirmed mark, the handoff
+  /* Animation (plays when first on screen, and again on hover): line draws left to right, points and labels follow, then the handoff
      and the PR card. `.armed` hides the end state until `.play`; without it, everything shows finished. */
   .armed:not(.play) .plot > svg { clip-path: inset(0 100% 0 0); }
   .armed:not(.play) .reveal, .armed:not(.play) .handoff { opacity: 0; }
   .play .plot > svg { animation: wipe 1.3s ease-out both; }
   .play .reveal { animation: rise 0.35s ease-out var(--d, 0s) both; }
-  .play .confirmed { --d: 1.5s; }
   .play .handoff { animation: grow 0.4s ease-out 1.85s both; }
   .play .pr { --d: 2.15s; }
   @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -150,6 +133,5 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
     .handoff { display: none; }
     .pr { margin-top: 0 !important; }
     .ticks span, .ticks b { font-size: 0.6rem; }
-    .confirmed { font-size: 0.62rem; }
   }
 </style>
