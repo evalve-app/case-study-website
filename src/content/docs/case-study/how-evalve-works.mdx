@@ -6,29 +6,51 @@ description: How Evalve automates testing agent changes, and the principles behi
 import ArchMap from '../../../components/archmap/ArchMap.astro';
 import GuidingPrinciples from '../../../components/GuidingPrinciples.astro';
 import LoopCycle from '../../../components/workflow/LoopCycle.astro';
+import FlowStrip from '../../../components/background/FlowStrip.astro';
 import LoopStrip from '../../../components/workflow/LoopStrip.astro';
+import SetTarget from '../../../components/workflow/SetTarget.astro';
+import ProposeChange from '../../../components/workflow/ProposeChange.astro';
 
 ## How Evalve solves it
 
 Evalve automates the [manual workflow](../why-evalve/#todays-replay-based-eval-workflow) from Why Evalve. It proposes a change, tests it on recorded sessions, and uses the results to decide what to try next. We call this automated process a Loop.
 
-StudyBot can answer the same question differently each time. It can get a question right once and miss it the next time. To check whether a change holds up, Evalve replays the same sessions several times for each proposed prompt or model change. The Experiment that produced more consistent passing results has a higher Reliability Score. 
 
 <LoopCycle />
 
-Say you want StudyBot to answer questions more reliably. For this Loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct. A Loop then goes like this:
-1. **Control:** Evalve first replays all the sessions with StudyBot as it is today. One replay of every session in the cohort is a Run, and Evalve repeats the runs several times to measure how consistently StudyBot passes. 
-2. **Score:** Evalve combines the session results into one score for the Experiment.
-   * For each session, Evalve measures how consistently it passes across Runs.
-   * The average of those scores across all the evaluated sessions is the reliability score.
-   We use pass^k, the metric introduced in the τ-bench paper, to calculate reliability score.
-3. **Target:** The target is the score a winner has to reach. By default, a winner has to close 75% of the gap between the control score and 100%.
-4. **Propose and test:** Your coding agent studies the failed sessions and proposes one change per Experiment. Evalve replays and scores the sessions with that change.
-   * The coding agent might notice that StudyBot gives an answer before tracing the code. It adds a line to StudyBot’s system prompt: “Trace the code before giving your answer.”
-5. **Try again:** Your coding agent keeps going, picking which Experiment to build on each time, until one reaches the target.
-6. **Confirm:** When an Experiment reaches the target, Evalve runs the winning Experiment again with fresh Runs. It only counts as a winner if that round agrees.
-7. **Stop:** The Loop ends once Evalve confirms a winning Experiment. If the Loop hits a limit on the number of Experiments, cost, or time first, Evalve stops and keeps a record of the best Experiment and everything it tried.
-8. **Ship:** Your coding agent opens a draft PR with the winning system prompt edit *(if you opt-in when you created the loop)*.
+Say you want StudyBot to answer questions more reliably. For this Loop, you give Evalve a cohort, which is a group of recorded sessions, and choose the evals that check whether StudyBot's answers are correct.
+
+#### Start with the agent as it is today
+
+Before you can tell whether the change in StudyBot helps improve the failed sessions, you need a starting point to compare the changes against. Evalve first replays the failed sessions several time with StudyBot’s current prompt and model. This first experiment is the Control. Its score tells you how the current AI agent performs today.
+
+<FlowStrip steps={[
+  { icon: 'repeat', name: 'Failed sessions', note: 'replayed several times' },
+  { icon: 'bot', name: 'Current StudyBot', note: 'same prompt and model' },
+  { icon: 'grid', name: 'Control', note: '37.8%', isNew: true },
+]} />
+
+#### Set the target
+
+The target is the score that an experiment has to reach to be qualify that StudyBot improved. You can set the target level for how much Studybot should improved by.
+
+<SetTarget />
+
+#### Test one change at a time
+
+Your coding agent reviews the failed sessions and proposes a prompt edit or a model swap.
+
+<ProposeChange />
+
+Evalve replays and scores the sessions with that change.
+
+#### Check that the improvement holds up
+
+The fifth experiment scored **100%**, so Evalve tested the same change again with fresh replays. It cleared the target again, and Evalve confirmed it as the winner.
+
+The Loop also stops if it reaches its experiment, cost, or time limit. If that happens before a winner is confirmed, you can still see the highest-scoring experiment and every change the Loop tried.
+
+If you enabled draft pull requests when you started the Loop, your coding agent can open a draft PR with the winning prompt edit. You review the change and decide whether to merge it.
 
 <LoopStrip />
 

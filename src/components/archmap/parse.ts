@@ -9,6 +9,7 @@ import type { View } from './types';
 export function parseDiagram(src: string, id: string): Pick<View, 'title' | 'purpose' | 'steps' | 'why'> {
   const sections: Record<string, string[]> = {};
   let name = '';
+  src = src.replace(/\r\n?/g, '\n'); // Windows checkouts have CRLF line endings
   for (const line of src.split('\n')) {
     const h = line.match(/^(#{1,2}) (.*)$/);
     if (h) { name = h[1] === '#' ? '#' : h[2].trim().toLowerCase(); sections[name] = h[1] === '#' ? [h[2].trim()] : []; }
