@@ -2,7 +2,6 @@
 export const team = [
   {
     name: 'Jack Sebben',
-    role: 'Co-Creator',
     photo: 'jack-sebben',
     email: 'jacksebben.swe@gmail.com',
     github: 'https://github.com/jackouni',
@@ -10,7 +9,6 @@ export const team = [
   },
   {
     name: 'Alyssa Easter',
-    role: 'Co-Creator',
     photo: 'alyssa-easter',
     email: 'alyssa@alyssaeaster.dev',
     github: 'https://github.com/alyssa43',
@@ -18,7 +16,6 @@ export const team = [
   },
   {
     name: 'Zach Fester',
-    role: 'Co-Creator',
     photo: 'zach-fester',
     email: 'zachfester@outlook.com',
     github: 'https://github.com/ztfes',
@@ -26,7 +23,6 @@ export const team = [
   },
   {
     name: 'Vy Vu',
-    role: 'Co-Creator',
     photo: 'vy-vu',
     email: 'vy.vu1@outlook.com',
     github: 'https://github.com/vyvu73',

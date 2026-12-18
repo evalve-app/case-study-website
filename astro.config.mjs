@@ -49,6 +49,8 @@ export default defineConfig({
       components: {
         Header: './src/components/overrides/Header.astro',
         Sidebar: './src/components/overrides/Sidebar.astro',
+        // A Light/Dark toggle button in place of the Dark/Light/Auto dropdown.
+        ThemeSelect: './src/components/overrides/ThemeToggle.astro',
       },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/evalve-app' },

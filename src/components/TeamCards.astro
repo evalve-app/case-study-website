@@ -7,7 +7,7 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.{j
 const photoFor = (name: string) =>
   Object.entries(photos).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === name)?.[1].default;
 ---
-<div class="grid">
+<div class="grid team-grid">
   {team.map((m) => {
     const photo = photoFor(m.photo);
     return (
@@ -15,8 +15,8 @@ const photoFor = (name: string) =>
         {photo
           ? <Image class="avatar" src={photo} alt={m.name} width={192} height={192} />
           : <div class="avatar" aria-hidden="true">{m.name.split(' ').map((w) => w[0]).join('')}</div>}
-        <h3>{m.name}</h3>
-        <p class="role">{m.role}</p>
+        {/* The name links to LinkedIn and stretches over the whole card (see .member-link in theme.css). */}
+        <h3><a class="member-link" href={m.linkedin} target="_blank" rel="noopener noreferrer">{m.name}</a></h3>
         <div class="links">
           <a class="icon-link" href={m.github} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on GitHub`}>
             <Icon name="github" />

@@ -1,0 +1,77 @@
+---
+// Home page results: the Opus Loop only, in plain words. Before and after on one 0-100% track per row, in the
+// colors of AgentCompare on Proving it Works: orange for original StudyBot, blue for StudyBot after Evalve.
+// Classes start with hr- because theme.css has global .row, .track and .ticks rules that would leak in.
+import { agents, passCounts } from '../../data/results';
+
+const opus = agents[0];
+// Mean pass² on the held-out sessions, in percent, as in NewSessionResults.
+const sessions = passCounts.control.reduce((sum, n) => sum + n, 0);
+const heldOut = (counts: number[]) => ((counts[3]! + counts[2]! / 3) / sessions) * 100;
+
+const rows = [
+  { name: 'Requests Evalve worked on', before: opus.scores[0]!, after: opus.scores[opus.best]! },
+  { name: 'Requests held back for testing', before: heldOut(passCounts.control), after: heldOut(passCounts.experiment5) },
+];
+const fmt = (n: number) => `${Number(n.toFixed(1))}%`;
+const ticks = [0, 25, 50, 75, 100];
+---
+<figure
+  class="home-results"
+  aria-label={`StudyBot's reliability before and after Evalve. ${rows.map((r) => `${r.name}: ${fmt(r.before)} before, ${fmt(r.after)} after.`).join(' ')}`}
+>
+  <div class="key" aria-hidden="true">
+    <span><i class="before"></i>Original StudyBot</span>
+    <span><i class="after"></i>After Evalve</span>
+  </div>
+  <div aria-hidden="true">
+    {rows.map((r) => (
+      <div class="hr-row">
+        <span class="hr-name">{r.name}</span>
+        <div class="hr-track">
+          <div class="hr-span" style={`left: ${r.before}%; width: ${r.after - r.before}%`}></div>
+          <i class="hr-pt before" style={`left: ${r.before}%`}></i>
+          <i class="hr-pt after" style={`left: ${r.after}%`}></i>
+          <span class="hr-val" style={`left: ${r.before}%`}>{fmt(r.before)}</span>
+          <span class="hr-val strong" style={`left: ${r.after}%`}>{fmt(r.after)}</span>
+        </div>
+      </div>
+    ))}
+    <div class="hr-row hr-ticks">
+      <span class="hr-name">Reliability</span>
+      <div class="hr-track">{ticks.map((t) => <span style={`left: ${t}%`}>{t}%</span>)}</div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .home-results { margin: 0; }
+  .key { display: flex; gap: 1.25rem; margin: 0 0 1.5rem; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted-foreground); }
+  .key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .key i { width: 0.6rem; height: 0.6rem; border-radius: var(--radius-full); }
+
+  /* One row per test: the name, then a track with the before and after points joined by a line. */
+  .hr-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: 1.5rem; height: 4.5rem; border-top: 1px solid var(--border-border); }
+  .hr-name { font-family: "Source Serif 4", Georgia, serif; font-size: var(--sl-text-base); font-weight: 600; color: var(--text-foreground); }
+  .hr-track { position: relative; height: 100%; margin-inline: 0.5rem; }
+  .hr-track::before { content: ''; position: absolute; top: 55%; left: 0; right: 0; border-top: 1px dashed var(--border-border); }
+  .hr-span { position: absolute; top: calc(55% - 1px); height: 2px; background: var(--brand-primary); opacity: 0.45; }
+  .hr-pt { position: absolute; top: 55%; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; border-radius: var(--radius-full); border: 2px solid var(--surface-background); }
+  .before { background: var(--brand-accent); }
+  .after { background: var(--brand-primary); }
+  .hr-val { position: absolute; top: calc(55% - 1.75rem); translate: -50% 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted-foreground); white-space: nowrap; }
+  .hr-val.strong { font-size: 0.85rem; font-weight: 600; color: var(--text-foreground); }
+
+  .hr-ticks { height: 2rem; align-items: start; padding-top: 0.5rem; }
+  .hr-ticks .hr-name, .hr-ticks .hr-track span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted-foreground); }
+  .hr-ticks .hr-track span { position: absolute; translate: -50% 0; }
+  .hr-ticks .hr-track::before { display: none; }
+
+  /* Narrow screens: each row's name sits above its track. */
+  @media (max-width: 40rem) {
+    .hr-row { grid-template-columns: minmax(0, 1fr); gap: 0; height: auto; padding-top: 0.75rem; }
+    .hr-track { height: 3.75rem; }
+    .hr-ticks .hr-name { display: none; }
+    .hr-ticks .hr-track { height: 1rem; }
+  }
+</style>

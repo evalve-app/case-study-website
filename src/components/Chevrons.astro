@@ -1,0 +1,11 @@
+---
+// The two chevrons from the evalve mark (src/assets/evalve-mark.svg), pointing right. `rotate` turns them in degrees.
+// Colored by the .chevrons rules in theme.css, so they follow the theme.
+const { rotate = 0, class: className } = Astro.props;
+---
+<svg class:list={['chevrons', className]} viewBox="0 0 20 20" aria-hidden="true">
+  <g transform={`rotate(${rotate} 10 10)`}>
+    <path class="back" d="M0.763785 0.59249C1.71112 -0.260089 3.16999 -0.183466 4.02265 0.763768L10.946 8.45625C11.7359 9.33389 11.7359 10.6661 10.946 11.5438L4.02265 19.2362C3.16999 20.1835 1.71112 20.2601 0.763785 19.4075C-0.18347 18.5549 -0.260095 17.096 0.592503 16.1487L6.12611 10L0.592503 3.85128C-0.260095 2.90397 -0.183471 1.44512 0.763785 0.59249Z"/>
+    <path class="front" d="M9.22533 0.59249C10.1727 -0.260089 11.6315 -0.183466 12.4842 0.763768L19.4076 8.45625C20.1975 9.33389 20.1975 10.6661 19.4076 11.5438L12.4842 19.2362C11.6315 20.1835 10.1727 20.2601 9.22533 19.4075C8.27807 18.5549 8.20144 17.096 9.05404 16.1487L14.5876 10L9.05404 3.85128C8.20144 2.90397 8.27807 1.44512 9.22533 0.59249Z"/>
+  </g>
+</svg>
