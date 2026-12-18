@@ -25,6 +25,10 @@
   --sl-color-black: var(--surface-background);
 }
 
+/* Larger text on wide screens. Starlight sizes everything in rem, so the text column and sidebar grow with it. */
+@media (min-width: 100rem) { :root { font-size: 106.25%; } }
+@media (min-width: 120rem) { :root { font-size: 112.5%; } }
+
 /* Code blocks, set apart from the page. The --ec-* names belong to Expressive Code, which draws the blocks.
    It sets them higher up, so setting them on .frame wins. */
 :root {

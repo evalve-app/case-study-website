@@ -6,16 +6,32 @@ description: What Evalve runs in your AWS account, how the parts fit together, a
 import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import Decision from '../../../components/Decision.astro';
 import DetailList from '../../../components/DetailList.astro';
+import DemoVideo from '../../../components/DemoVideo.astro';
 
-Evalve is built on [Kitaru](../../glossary/#kitaru), an open-source engine that records, replays and evaluates agent sessions. Evalve adds the Loop on top, using those replays to test one change after another.
+Evalve is built on [Kitaru](../../glossary/#kitaru), an open-source engine that records, replays and evaluates agent sessions. On its own, Kitaru runs one Experiment when you ask for it, on workers you start and keep running yourself.
 
-It has four parts, and all of them except the clients live in *your* AWS account:
+Two terms before we go on. **Your agent** is the [AI product you're improving](../../glossary/#agent), like StudyBot. The **coding agent** is the developer's AI coding tool, such as Claude Code or Cursor.
+
+Evalve turns Kitaru into something a team can deploy and leave running. Here's what it adds:
+
+| | Kitaru on its own | Evalve adds |
+| --- | --- | --- |
+| **Setup** | A Docker image or Helm chart that you host yourself | `evalve up`, one command that builds the whole deployment in your AWS account with HTTPS, and can pause it, tear it down or restore it |
+| **Experiments** | One at a time, each started by you | The [Loop](../../glossary/#loop): Experiments run one after another from a Control, until one hits the target or a limit stops it |
+| **Scoring** | A pass rate from one replay of each session | The [Reliability Score](../../glossary/#reliability-score-passk): every session replayed several times, a target set from the Control, and a second set of Runs to confirm a winner |
+| **Spend** | A record of what each model call cost | Limits on Experiments and budget, checked before every Run, and a price catalog for calls that come back with no price |
+| **Compute** | Workers you start and keep running | A Fargate container for each Loop that starts on demand, runs up to 10 Replays at once, is sized to the cohort and shuts down when idle |
+| **Agent versions** | A command that runs your agent | A container image built from one commit, so every Replay in a Loop runs exactly the same code |
+| **Clients** | A dashboard and an MCP for sessions and single Experiments | Loop tools for your coding agent, and dashboard pages to set up a Loop and watch it |
+| **Result** | Results for you to read | An optional draft PR with the winning prompt |
+
+Evalve has four parts. All of them run in *your* AWS account, or are served from it. The only things on a developer's laptop are the Evalve MCP and a browser tab.
 
 <DetailList>
 
 - **Two clients:** the Evalve [MCP](../../glossary/#mcp) and the Evalve dashboard.
 
-  The MCP runs on a developer's laptop and hands their coding agent the tools to start a [Loop](../../glossary/#loop), propose changes and read results. The dashboard is a web app where you set up a Loop and watch it go.
+  The MCP runs on a developer's laptop and hands their coding agent the tools to start a Loop, propose changes and read results. The dashboard is a web app served from the EC2 instance, like any website. You open it in a browser to set up a Loop and watch it go.
 
 - **One EC2 instance:** a virtual server running three services.
 
@@ -31,7 +47,9 @@ It has four parts, and all of them except the clients live in *your* AWS account
 
 </DetailList>
 
-Your recorded sessions are stored in that account too. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
+A Loop always needs a coding agent, because it's the one that studies the failed sessions and proposes each change. You set the Loop up in the dashboard, which gives you a prompt to paste into your coding agent. From there, the coding agent runs the Loop through the MCP. There's no SDK and no browser-only mode: the MCP is the only client we ship that can run a Loop.
+
+Your recorded sessions are stored in Kitaru's database on Amazon RDS, in that same account. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
 
 We'll take it one piece at a time: the deployment, your agent's image, then a running Loop. Want to see everything at once? The [detailed architecture diagram](../appendix/#detailed-architecture-diagram) is in the appendix.
 
@@ -39,7 +57,7 @@ We'll take it one piece at a time: the deployment, your agent's image, then a ru
 
 It starts with one command. Your AWS or sys admin runs `evalve up`, which shows the AWS account, region and resources it's about to create and asks for confirmation. Then the Evalve CLI builds everything you see inside the AWS account below.
 
-<ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. The coding agent and the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
+<ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. On the developer's laptop, the coding agent and the browser showing the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
 
 <DetailList>
 
@@ -49,7 +67,7 @@ It starts with one command. Your AWS or sys admin runs `evalve up`, which shows 
 
 2. **The two clients** connect over HTTPS.
 
-   Your coding agent goes through the Evalve MCP, and the dashboard opens in any browser.
+   Your coding agent goes through the Evalve MCP. Your browser loads the dashboard from Caddy, the way it loads any web app.
 
 3. **The EC2 instance** runs the three services.
 
@@ -89,11 +107,11 @@ Keeping both on one RDS instance means one bill, and one snapshot that brings th
 
 ## Agent image
 
-Replaying a session means actually running your agent again, this time in AWS. To get it there, your agent is packed into a container image: its code and everything it needs to run, in one package that behaves the same anywhere.
+Replaying a session means actually running your agent again *(StudyBot, in our case)*, this time in AWS. To get it there, your agent is packed into a container image: its code and everything it needs to run, in one package that behaves the same anywhere.
 
-That image is built from your **agent repository**, the Git repo that holds your agent's code *(that's the agent you're improving, like StudyBot, not your coding agent)*.
+That image is built from your **agent repository**, the Git repo that holds your agent's code.
 
-The price of admission is a Dockerfile that starts from Kitaru's worker image, because that's where the program that runs replays comes from. It can sit right beside a Dockerfile you already have. Evalve only uses this image for replays, so your production deployment stays exactly as it is.
+You need to add one thing to that repo: a Dockerfile that starts from Kitaru's worker image, because that's where the program that runs replays comes from. It can sit right beside a Dockerfile you already have. Evalve only uses this image for replays, so your production deployment stays exactly as it is.
 
 <ArchDiagram name="image-build" label="On the developer's laptop, the Evalve MCP builds an agent image from the agent repository. It gets a push credential from the Evalve backend, pushes the image to Amazon ECR, and registers the image digest as a new agent version in the Kitaru server." />
 
@@ -198,3 +216,11 @@ Every Experiment in a Loop uses the same image, so why wait for a new container 
 Your agent has to reach its model provider over the internet. Doing that from a private subnet takes a NAT gateway, at about $33 a month. That would nearly double the bill for a small deployment.
 
 </Decision>
+
+{/* Hidden until the recording is at public/demo/loop-demo.mp4, with a poster frame at public/demo/loop-demo.jpg.
+## See it run
+
+Here's all of it working together: one Loop on StudyBot, from the Control to the winner, sped up to 30 seconds.
+
+<DemoVideo src="/demo/loop-demo.mp4" poster="/demo/loop-demo.jpg" label="A screen recording of one Loop on StudyBot, sped up. The developer sets up the Loop in the dashboard and pastes the prompt into a coding agent. Experiments run one after another until one reaches the target and is confirmed as the winner." caption="One Loop on StudyBot, sped up to 30 seconds." />
+*/}
