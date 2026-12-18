@@ -6,6 +6,7 @@ description: Why testing agent changes by hand is slow.
 import ExperimentPile from '../../../components/workflow/ExperimentPile.astro';
 import ManualWorkflow from '../../../components/workflow/ManualWorkflow.astro';
 import RoundLog from '../../../components/workflow/RoundLog.astro';
+import HandVsLoop from '../../../components/workflow/HandVsLoop.astro';
 import DetailList from '../../../components/DetailList.astro';
 
 ## The Problem
@@ -55,3 +56,15 @@ So teams pay for it in two ways:
 - **Settling early:** Many give up early, or ship an agent that only looks good enough.
 
 </DetailList>
+
+## The Evalve Solution
+
+Evalve turns that slow cycle into rapid prototyping for agentic applications. It runs the Experiments in a **Loop**: a coding agent proposes each change, and Evalve replays the sessions and scores the results. A developer can try an idea, see whether it holds up, and move on to the next one in minutes.
+
+We timed both ways on StudyBot. Six Experiments by hand took us about 45 minutes, with each session replayed once. The same six Experiments in a Loop took about 8 minutes, and the Loop replayed each session three times.
+
+<HandVsLoop />
+
+It also happens in a controlled environment. Every Experiment replays the same recorded sessions and runs the same evals, so the only thing that changes is the idea being tested. Evalve applies a change only during replays, so the application itself stays as it is until its developers decide to ship one.
+
+[How Evalve Works](../how-evalve-works/) follows one Loop step by step.

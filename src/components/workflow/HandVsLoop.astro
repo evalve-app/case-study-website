@@ -1,0 +1,92 @@
+---
+// The payoff: the same six Experiments, by hand and in a Loop. The Loop's time bar is short and its field of
+// dots is large. Each dot is one answer that was checked.
+// The two times are rough, timed by the team on StudyBot. Everything else is worked out from the numbers
+// below, so change one here and the bars, dots and totals all follow.
+const EXPERIMENTS = 6;
+const SESSIONS = 30; // sessions replayed in each Experiment
+const ways = [
+  { key: 'hand', name: 'By hand', minutes: 45, replays: 1 },
+  { key: 'loop', name: 'In a Loop', minutes: 8, replays: 3 },
+].map((w) => ({ ...w, answers: EXPERIMENTS * SESSIONS * w.replays }));
+const [hand, loop] = ways as [typeof ways[number], typeof ways[number]];
+const scale = Math.max(...ways.map((w) => w.minutes)); // both time bars share this scale, in minutes
+const moreAnswers = loop.answers / hand.answers;
+const faster = Math.floor(hand.minutes / loop.minutes); // rounded down, because the times are rough
+const times = (n: number) => (n === 1 ? 'once' : `${n} times`);
+const label = ways.map((w) => `${w.name}: about ${w.minutes} minutes, each of ${SESSIONS} sessions replayed ${times(w.replays)}, ${w.answers} answers checked.`).join(' ');
+---
+<figure class="hvl not-content" aria-label={`The same ${EXPERIMENTS} Experiments on StudyBot, two ways. ${label} The Loop checked ${moreAnswers} times the answers and was about ${faster} times faster. The times are approximate.`}>
+  <div class="ways" aria-hidden="true">
+    {ways.map((w) => (
+      <div class:list={['way', w.key]}>
+        <span class="name">{w.name}</span>
+
+        <div class="stat"><small>about</small><b>{w.minutes}</b><span>min</span></div>
+        <div class="clock">
+          <div class="track"><div class="bar" style={`width: ${(w.minutes / scale) * 100}%`}></div></div>
+          <div class="ends"><span>0</span><span>{scale} min</span></div>
+        </div>
+
+        <div class="stat"><b>{w.answers}</b><span>answers checked</span></div>
+        <small class="sum">{EXPERIMENTS} Experiments × {SESSIONS} sessions × {w.replays === 1 ? '1 replay' : `${w.replays} replays`}</small>
+
+        <div class="field">
+          {Array.from({ length: EXPERIMENTS }, (_, e) => (
+            <div class="exp">
+              <small>Experiment {e + 1}</small>
+              {Array.from({ length: w.replays }, () => (
+                <div class="replay">{Array.from({ length: SESSIONS }, () => <i></i>)}</div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="punch" aria-hidden="true"><b>{moreAnswers}×</b> the answers checked, <b>about {faster}×</b> faster</p>
+  <p class="foot">Each dot is one answer. Times are approximate, from our own test on StudyBot.</p>
+</figure>
+
+<style>
+  .hvl { margin: 1.5rem 0; padding: 1.25rem; background: var(--surface-card); border: 1px solid var(--border-border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); }
+  /* :where keeps this reset weak, so the spacing set further down still applies. */
+  .hvl :where(p, div, span, small, b, i) { margin: 0; }
+
+  /* Two cards, side by side. By hand is the "before", so it takes the orange. The Loop takes the blue. */
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .way { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem; border: 1.5px solid var(--c); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 8%, var(--surface-card)); }
+  .hand { --c: var(--fig-fail); }
+  .loop { --c: var(--fig-eval); }
+  .name { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-foreground); }
+
+  /* The two numbers that matter in each card: the minutes, then the answers checked. */
+  .stat { display: flex; align-items: baseline; gap: 0.4rem; color: var(--text-foreground); }
+  .stat b { font-size: 2.5rem; line-height: 1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat :is(small, span) { font-size: 0.85rem; color: var(--text-secondary-foreground); }
+
+  /* The time bar. Both cards use the same scale, so the Loop's bar is short. */
+  .clock { margin-bottom: 0.75rem; }
+  .track { height: 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--text-secondary-foreground) 20%, transparent); }
+  .bar { height: 100%; border-radius: 999px; background: var(--c); }
+  .ends { display: flex; justify-content: space-between; padding-top: 0.25rem; font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-secondary-foreground); }
+  .sum { font-size: 0.72rem; line-height: 1.35; color: var(--text-secondary-foreground); }
+
+  /* The answers, drawn one dot each. One block per Experiment, and inside it one group of dots per replay
+     of the sessions. The Loop's blocks are three groups deep. */
+  .field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem 0.6rem; padding-top: 0.5rem; }
+  .exp { display: flex; flex-direction: column; gap: 4px; }
+  .exp small { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary-foreground); white-space: nowrap; }
+  .replay { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; }
+  .replay i { aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+
+  /* The conclusion, in a dark band so it reads first. */
+  .punch { margin-top: 1rem; padding: 0.7rem 1rem; border-radius: var(--radius-lg); background: var(--fig-result); color: var(--fig-result-on); text-align: center; text-wrap: balance; font-size: 1rem; line-height: 1.3; }
+  .punch b { font-size: 1.25rem; font-weight: 700; color: inherit; }
+  .foot { margin-top: 0.8rem; text-align: center; font-size: 0.72rem; color: var(--text-secondary-foreground); }
+
+  @media (max-width: 40rem) {
+    .ways { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
