@@ -1,10 +1,57 @@
 ---
 title: Appendix
-description: Every component of Evalve in one diagram, and how to tell if Evalve is for you.
+description: How the Reliability Score is worked out, every component of Evalve in one diagram, and how to tell if Evalve is for you.
 ---
 
 import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import DetailList from '../../../components/DetailList.astro';
+import ReliabilityExample from '../../../components/appendix/ReliabilityExample.astro';
+
+## How the Reliability Score works
+
+A plain pass rate counts every pass, even a lucky one. The Reliability Score, also written pass<sup>k</sup>, only gives a session credit when the agent passes it again and again. This example uses the four StudyBot sessions from the [Overview](../#experiments), replayed in three Runs, with *k* = 2.
+
+### Score each session
+
+With *k* = 2, Evalve looks at every pair of Runs. Three Runs make three pairs: Runs 1 and 2, Runs 1 and 3, and Runs 2 and 3. A pair counts only if the session passed in both Runs. The session's score is the share of its pairs that count.
+
+<ReliabilityExample rows={[
+  { session: 'Closures', runs: [true, true, true] },
+  { session: 'this keyword', runs: [true, true, true] },
+  { session: 'Copying objects', runs: [true, false, true] },
+  { session: 'Promises', runs: [false, false, false] },
+]} />
+
+Closures and the `this` keyword passed all three Runs, so all three pairs count. Promises never passed, so none do. Copying objects passed two Runs out of three, but only one of its pairs has two passes, so it scores 33%, not 67%.
+
+### Average the sessions
+
+The Experiment's Reliability Score is the average of its sessions' scores: (100 + 100 + 33 + 0) ÷ 4 = 58%.
+
+### Compare it with a pass rate
+
+| Passes in 3 Runs | Pass rate | Reliability Score |
+| --- | --- | --- |
+| 3 | 100% | 100% |
+| 2 | 67% | 33% |
+| 1 | 33% | 0% |
+| 0 | 0% | 0% |
+
+StudyBot passed 8 of its 12 answers, a 67% pass rate. Its Reliability Score is 58%, because a session that passes only some of the time loses most of its credit, and a session that passes once gets none.
+
+The real results work the same way. On the new sessions in [Proving it Works](../proving-it-works/#testing-on-new-sessions), the winning version passed 87 of 90 answers (96.7%). One session passed twice and one passed once. Between them they lost 5 of the 90 pairs, so the Reliability Score was 94.4%.
+
+### Where the Runs and *k* come from
+
+In a Loop, the Rigor sets both numbers, and they depend on the size of the cohort. More Runs give more evidence, and a higher *k* asks for more passes together.
+
+| Rigor | 1 to 9 sessions | 10 to 50 sessions | 51 or more sessions |
+| --- | --- | --- | --- |
+| Low | 3 Runs, *k* = 1 | 2 Runs, *k* = 1 | 2 Runs, *k* = 1 |
+| Medium | 5 Runs, *k* = 2 | 4 Runs, *k* = 2 | 3 Runs, *k* = 2 |
+| High | 10 Runs, *k* = 3 | 6 Runs, *k* = 3 | 5 Runs, *k* = 3 |
+
+With *k* = 1, the score is the plain pass rate. With *k* = 3, Evalve counts groups of three Runs instead of pairs. The Loops in this case study used 3 Runs and *k* = 2.
 
 ## Full system map
 

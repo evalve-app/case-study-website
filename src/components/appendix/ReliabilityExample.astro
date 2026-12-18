@@ -1,0 +1,99 @@
+---
+// A worked example of the Reliability Score (pass^k): each session's Runs, every group of k Runs, and the share of
+// groups where the session passed every Run. The last rows give the mean over the sessions and the plain pass rate.
+// Every number is worked out from `rows`, so the figure cannot disagree with its data.
+import Mark from '../background/Mark.astro';
+
+interface Props {
+  rows: { session: string; runs: boolean[] }[];
+  k?: number;
+}
+const { rows, k = 2 } = Astro.props;
+
+// Every way to pick `size` Runs out of `n`, as lists of Run indexes: for 3 Runs and k = 2, [0,1], [0,2], [1,2].
+const groupsOf = (n: number, size: number, from = 0): number[][] =>
+  size === 0 ? [[]] : Array.from({ length: n - from }, (_, i) => from + i).flatMap((i) => groupsOf(n, size - 1, i + 1).map((rest) => [i, ...rest]));
+const percent = (share: number) => `${Math.round(100 * share)}%`;
+const runsText = (group: number[]) => `Runs ${group.map((i) => i + 1).join(' and ')}`;
+
+const sessions = rows.map(({ session, runs }) => {
+  const groups = groupsOf(runs.length, k).map((group) => ({ group, counts: group.every((i) => runs[i]) }));
+  const counted = groups.filter((g) => g.counts).length;
+  return { session, runs, groups, counted, score: counted / groups.length };
+});
+const mean = sessions.reduce((sum, s) => sum + s.score, 0) / sessions.length;
+const answers = rows.flatMap((row) => row.runs);
+const passed = answers.filter(Boolean).length;
+const groupWord = k === 2 ? 'Pairs' : 'Groups';
+---
+<figure class="reliability not-content">
+  <table>
+    <thead>
+      <tr><th scope="col">Session</th><th scope="col">Runs</th><th scope="col">{groupWord} of Runs</th><th scope="col">Score</th></tr>
+    </thead>
+    <tbody>
+      {sessions.map(({ session, runs, groups, counted, score }) => (
+        <tr>
+          <th scope="row">{session}</th>
+          <td><span class="tries">{runs.map((pass) => <Mark pass={pass} />)}</span></td>
+          <td>
+            <span class="groups">
+              {groups.map(({ group, counts }) => (
+                <span class:list={['group', { counts }]}>
+                  <span class="label" aria-hidden="true">{group.map((i) => i + 1).join('+')}</span>
+                  <span class="sr-only">{runsText(group)}:</span>
+                  {group.map((i) => <Mark pass={runs[i]} />)}
+                  <span class="sr-only">{counts ? 'counts' : 'does not count'}</span>
+                </span>
+              ))}
+            </span>
+          </td>
+          <td class="score"><strong>{percent(score)}</strong><small>{counted} of {groups.length}</small></td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr class="total">
+        <th scope="row" colspan="3">Reliability Score<small>The average of the {sessions.length} session scores</small></th>
+        <td class="score"><strong>{percent(mean)}</strong></td>
+      </tr>
+      <tr class="rate">
+        <th scope="row" colspan="3">Pass rate<small>{passed} of {answers.length} answers passed</small></th>
+        <td class="score"><strong>{percent(passed / answers.length)}</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+</figure>
+
+<style>
+  .reliability { margin: 1.5rem 0; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; }
+  table { display: table; width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); line-height: 1.35; }
+  th, td { padding: 0.7rem 1rem; text-align: left; vertical-align: middle; }
+  thead th { background: var(--fig-result); color: var(--fig-result-on); font-weight: 600; }
+  tbody th { font-weight: 500; }
+  tr + tr :is(th, td), :is(tbody, tfoot) tr:first-child :is(th, td) { border-top: 1px solid var(--border-border); }
+  small { display: block; font-size: var(--sl-text-xs); font-weight: 400; color: var(--text-muted-foreground); }
+
+  .tries, .groups { display: inline-flex; gap: 0.3rem; }
+  .groups { flex-wrap: wrap; gap: 0.4rem; }
+  /* A group counts only when every Run in it passed. The marks show it too, so the tint is not the only sign. */
+  .group { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.2rem 0.4rem 0.2rem 0.5rem; border: 1px solid transparent; border-radius: 999px; background: var(--surface-sidebar-accent); }
+  .group.counts { background: var(--tint-primary-15); border-color: var(--fig-pass); }
+  .group :global(.mark) { width: 1.1rem; height: 1.1rem; }
+  .group :global(.mark svg) { width: 10px; height: 10px; }
+  .label { margin-right: 0.15rem; font-family: var(--font-mono); font-size: var(--sl-text-xs); color: var(--text-muted-foreground); }
+
+  .score { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .score strong { font-weight: 600; }
+  tfoot th { font-weight: 600; }
+  .total :is(th, td) { background: var(--tint-primary-15); }
+  .total .score strong { font-size: var(--sl-text-base); }
+  .rate :is(th, strong) { font-weight: 500; color: var(--text-muted-foreground); }
+
+  @media (max-width: 40rem) {
+    th, td { padding: 0.6rem 0.4rem; font-size: var(--sl-text-xs); }
+    .tries { gap: 0.15rem; }
+    .tries :global(.mark) { width: 1.15rem; height: 1.15rem; }
+    .groups { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  }
+</style>
