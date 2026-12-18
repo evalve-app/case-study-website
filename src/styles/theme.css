@@ -79,6 +79,9 @@
   background: var(--surface-card); color: var(--text-secondary-foreground);
 }
 .tag b { color: var(--brand-primary); font-weight: 500; }
+/* Small orange square before each landing tag, echoing the orange dot in the evalve mark. */
+.landing .tag::before { content: ''; display: inline-block; width: 0.4em; height: 0.4em; margin-right: 0.45em; vertical-align: 0.15em; border-radius: 1px; background: var(--brand-accent); }
+.accent-underline { text-decoration: underline; text-decoration-color: var(--brand-accent); text-decoration-thickness: 0.12em; text-underline-offset: 0.2em; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .btn {
