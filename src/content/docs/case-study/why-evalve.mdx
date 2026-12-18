@@ -22,21 +22,10 @@ Here’s what an engineer does each time they want to test a change *by hand*.
 
 <DetailList>
 
-1. **Create an Experiment:** An Experiment tests a change, like an edit to the system prompt.
-
-   Start by measuring the agent as it is today so you have a baseline to compare against.
-
-2. **Replay:** Feed recorded inputs from sessions back to the agent with the change in place.
-
-   Then collect its new responses.
-
-3. **Evaluate:** Run your evals on the new responses.
-
-   See which sessions passed and which failed.
-
-4. **Diagnose:** Guess why the agent failed.
-
-   Then decide what to change next.
+1. **Create an Experiment:** An Experiment tests one change, like an edit to the system prompt. The engineer first measures the agent as it is today, so there’s a baseline to compare against.
+2. **Replay:** They feed the recorded inputs from each session back to the agent with the change in place, and collect its new responses.
+3. **Evaluate:** They run the evals on the new responses to see which sessions passed and which failed.
+4. **Diagnose:** They work out why the agent failed, then decide what to change next.
 
 </DetailList>
 
@@ -54,26 +43,15 @@ They guess the new wording is too blunt, so they rewrite the prompt, replay ever
 
 They do this check again, because a pass on one replay might just be luck.
 
-### What's Wrong With That Workflow?
+### The problem with manual Experiments
 
-Even then, after all that manual labor you may still not find something that works.
+Even after all that manual work, the engineer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the engineer has to replay every session several times. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
 
-Each trip around this loop takes an engineer's time and focus.
-
-As mentioned before, each Experiment should be repeated before the results can be trusted too.
-
-That makes every attempt even more expensive.
-
-#### The results
+So teams pay for it in two ways:
 
 <DetailList>
 
-- **Fewer attempts**
-
-   Teams get fewer tries at improving an agent.
-
-- **Settling early**
-
-   Many give up early or ship a *"looks good enough"* agent.
+- **Fewer attempts:** Teams get fewer tries at improving an agent.
+- **Settling early:** Many give up early, or ship an agent that only looks good enough.
 
 </DetailList>

@@ -11,7 +11,7 @@ export default defineConfig({
     '/case-study/terms-to-know': '/glossary/',
     '/case-study/what-is-evalve': '/case-study/how-evalve-works/#how-evalve-solves-it',
     '/case-study/problem-abstract': '/case-study/why-evalve/#the-problem',
-    '/case-study/philosophy': '/case-study/how-evalve-works/#evalves-guiding-principles',
+    '/case-study/philosophy': '/case-study/how-evalve-works/#how-evalve-solves-it',
     '/case-study/use-case': '/case-study/appendix/#is-evalve-for-you',
     '/case-study/not-for': '/case-study/appendix/#is-evalve-for-you',
     '/case-study/design-decisions': '/case-study/architecture/',

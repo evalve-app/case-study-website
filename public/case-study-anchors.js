@@ -4,7 +4,7 @@
 (() => {
   const pages = {
     'why-evalve': [
-      'the-problem', 'todays-replay-based-eval-workflow', 'whats-wrong-with-that-workflow',
+      'the-problem', 'todays-replay-based-eval-workflow',
     ],
     'how-evalve-works': ['how-evalve-solves-it'],
     architecture: ['agent-image', 'runtime', 'deploying-evalve'],
@@ -17,7 +17,8 @@
   };
   // Sections whose anchor changed or is gone.
   const moved = {
-    'the-4-guiding-principles': 'how-evalve-works/#evalves-guiding-principles',
+    'the-4-guiding-principles': 'how-evalve-works/#how-evalve-solves-it',
+    'whats-wrong-with-that-workflow': 'why-evalve/#the-problem-with-manual-experiments',
     'how-a-loop-runs': 'how-evalve-works/#how-evalve-solves-it',
     'setup-and-deployment': 'architecture/#deploying-evalve',
     'how-evalve-uses-kitaru': 'architecture/#runtime',
