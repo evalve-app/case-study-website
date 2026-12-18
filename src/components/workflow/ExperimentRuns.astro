@@ -9,7 +9,7 @@ const experiments = [
   // Made-up results for the example prompt change, not the real Experiment 1 (a model change). 50 of 90 pairs pass.
   { name: 'Experiment 1', note: 'Prompt: trace the code first', badge: 'Below target', score: 55.6, runs: ['FPFPPPPFPFFPPFPPPFPPFFFFFPPPFP', 'FPPPPPPPPFFPFPPPPFPPFFFFPPPPFP', 'FPPPPPPPPPFPPFPPFFPPFFFFPPPPFP'] },
   // The winner, from a real StudyBot Loop: every session passes in three Runs and in three confirmation Runs.
-  { name: 'Experiment 4', note: 'Prompt: avoid repeated examples', badge: 'Winner', score: 100, confirmation: 100, runs: Array<string>(6).fill('P'.repeat(30)) },
+  { name: 'Experiment 5', note: 'Prompt: avoid repeated examples', badge: 'Winner', score: 100, confirmation: 100, runs: Array<string>(6).fill('P'.repeat(30)) },
 ];
 interface Props {
   experiment?: number; // 0 is the Control, 1 a change below the target, 2 the winner
