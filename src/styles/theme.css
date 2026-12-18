@@ -270,3 +270,43 @@ figure.chart figcaption { margin-top: 0.9rem; font-size: var(--sl-text-sm); colo
   --fig-result: #475569;
   --fig-result-on: #ffffff;
 }
+
+/* Source Serif 4 for the page title and headings. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(figure *, .not-content *),
+h1#_top {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+/* IBM Plex Sans for the sidebar and header. */
+header.header,
+nav.sidebar {
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+/* The "evalve" word in the header matches the landing page wordmark (Inter, bold). */
+header.header .site-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Georgia for page text (paragraphs and list items). A system font, so nothing to download. */
+.sl-markdown-content :is(p, li):not(figure *, .not-content *) {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+/* Diagram titles and captions match the page text. The labels and numbers inside stay sans for easy scanning. */
+figure.chart h4 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+:is(figure.chart, figure.chat) > figcaption {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+
+/* The landing page uses the same fonts as the case study. The wordmark, buttons and mono labels keep theirs. */
+.landing :is(h2, h3) {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+.landing p:not(.label) {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
