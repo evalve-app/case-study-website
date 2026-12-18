@@ -1,0 +1,47 @@
+---
+import Kitaru from '../assets/stack/kitaru.svg';
+import Terraform from '../assets/stack/terraform.svg';
+import PostgreSQL from '../assets/stack/postgresql.svg';
+import AWS from '../assets/stack/aws.svg';
+import MCP from '../assets/stack/modelcontextprotocol.svg';
+
+const stack = [
+  { name: 'Kitaru', Icon: Kitaru },
+  { name: 'AWS', Icon: AWS },
+  { name: 'Terraform', Icon: Terraform },
+  { name: 'PostgreSQL', Icon: PostgreSQL },
+  { name: 'MCP', Icon: MCP },
+];
+---
+<section class="powered-by" aria-label="Powered by">
+  <p class="label">Powered by</p>
+  <ul>
+    {stack.map(({ name, Icon }) => (
+      <li>
+        <Icon aria-hidden="true" />
+        <span>{name}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .powered-by {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 1.5rem 3.5rem; padding-block: 1.75rem;
+    position: relative;
+  }
+  /* Top and bottom hairlines that fade out at both ends, like the one above the demo. */
+  .powered-by::before, .powered-by::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 30%, transparent), transparent);
+  }
+  .powered-by::before { top: 0; }
+  .powered-by::after { bottom: 0; }
+  .powered-by .label { margin: 0; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 3rem; margin: 0; padding: 0; list-style: none; }
+  li { display: grid; justify-items: center; gap: .6rem; margin: 0; color: var(--text-foreground); }
+  li :global(svg) { height: 1.75rem; width: auto; max-width: 2.75rem; }
+  span { font-family: var(--font-mono); font-size: .8rem; color: var(--text-secondary-foreground); }
+  @media (max-width: 650px) { .powered-by { flex-direction: column; } ul { gap: 1.25rem 2rem; } }
+</style>

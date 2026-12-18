@@ -1,0 +1,197 @@
+<evalve-ribbons>
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" aria-label="Pause motion" hidden></button>
+</evalve-ribbons>
+
+<style>
+  evalve-ribbons { display: contents; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+  button {
+    position: fixed; bottom: 1rem; right: 1rem; z-index: 1;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid currentColor; cursor: pointer;
+    color: var(--text-foreground); background: var(--surface-background);
+  }
+  button::before { content: ''; display: block; margin: auto; width: 5px; height: 12px; border-inline: 3px solid; box-sizing: content-box; }
+  button[aria-label="Play motion"]::before { width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid currentColor; transform: translateX(4px); }
+</style>
+
+<script is:inline>
+  if (!customElements.get('evalve-ribbons')) {
+    customElements.define('evalve-ribbons', class extends HTMLElement {
+      connectedCallback() {
+        this.start = requestAnimationFrame(() => this.mount())
+      }
+
+      disconnectedCallback() {
+        cancelAnimationFrame(this.start)
+        this.cleanup?.()
+      }
+
+      mount() {
+        const canvas = this.querySelector('canvas')
+        const ctx = canvas.getContext('2d')
+        const motion = this.querySelector('button')
+        const heading = this.parentElement.querySelector('.hero')
+        const team = this.parentElement.querySelector('[data-team]')
+        // Ribbons stop at the divider line above this element (its ::before), if there is one.
+        const end = this.parentElement.querySelector('[data-ribbon-end]')
+        if (!ctx || !heading || !team) return
+        motion.hidden = false
+        const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+        const {sin,cos,PI}=Math
+        const clamp=x=>Math.min(1,Math.max(0,x))
+        function ease(x){
+         const t=clamp(x)
+         return t*t*(3-2*t)
+        }
+        let width,height,hero,teamBottom,limit,light,brand
+        let paused=reduce.matches,clock=0,previous=0,pending
+        let cursor=0,drift=0,scroll=0
+        function measure(){
+         const ratio=Math.min(devicePixelRatio,2)
+         width=canvas.clientWidth
+         height=canvas.clientHeight
+         canvas.width=width*ratio
+         canvas.height=height*ratio
+         ctx.setTransform(ratio,0,0,ratio,0,0)
+         light=document.documentElement.dataset.theme==='light'
+         brand=getComputedStyle(canvas).getPropertyValue('--brand-primary').trim() || (light?'#2f5bea':'#7fa2ff')
+         hero=Math.max(1,heading.getBoundingClientRect().bottom+scrollY)
+         teamBottom=team.getBoundingClientRect().bottom+scrollY
+         limit=end ? end.getBoundingClientRect().top+scrollY+(parseFloat(getComputedStyle(end,'::before').top)||0) : Infinity
+         scroll=scrollY
+         invalidate()
+        }
+        // A family of ink lines folds around the page. Each line follows the
+        // same path with a slightly different twist, like sheets of tracing paper.
+        function fold(side,origin,length,scale,alpha,seed){
+         if(origin>height+length*.3||origin+length*1.3<0||alpha<.01)return
+         ctx.save()
+         ctx.translate(side===1?width:0,origin)
+         ctx.scale(-side,1)
+         const wave=clock*.42+seed+drift*.38
+         const mobile=width<700
+         const steps=110
+         const path=[]
+         for(let i=0;i<=steps;i++){
+          const t=i/steps
+          const angle=t*PI*2+wave*.3
+          const bend=sin(PI*t)
+          const x=scale*(-.54+1.13*bend+.21*sin(angle+seed)+.08*sin(t*10+wave))
+          const y=length*(t+.068*sin(PI*2*t+seed+wave*.3))
+          const twist=4.6*t+seed+sin(wave)*.52
+          path.push([x,y,scale*.49*cos(twist),scale*.57*sin(twist),t])
+         }
+         ctx.strokeStyle=brand
+         ctx.fillStyle=brand
+         const lines=mobile?41:73
+         ctx.lineWidth=mobile ? .85:1.05
+         for(let j=0;j<lines;j++){
+          const u=j/(lines-1)*2-1
+          ctx.beginPath()
+          for(const [x,y,dx,dy,t] of path){
+           const ripple=sin(PI*t)*sin(3.1*u+wave+t*5)*scale*.065
+           ctx.lineTo(x+u*dx+ripple,y+u*dy)
+          }
+          ctx.globalAlpha=alpha*((light ? .14:.10)+(light ? .38:.30)*Math.pow(.5+.5*cos(u*4+wave),2))
+          ctx.stroke()
+         }
+         // Small loose fragments gather at the outside of each fold.
+         for(let i=0;i<45;i++){
+          const t=(i*.618+clock*.016)%1
+          const [x,y,dx,dy]=path[Math.floor(t*steps)]
+          const distance=1.08+.58*(.5+.5*sin(i*93.6))
+          const px=x+dx*distance,py=y+dy*distance
+          const r=scale*(.003+.013*Math.pow(.5+.5*sin(i*34.3),4))
+          ctx.save()
+          ctx.translate(px,py)
+          ctx.rotate(i+clock*.17)
+          ctx.globalAlpha=alpha*.67*sin(PI*t)
+          ctx.fillRect(-r,-r,r*2,r*2)
+          ctx.restore()
+         }
+         ctx.restore()
+        }
+        function background(){
+         const narrow=width<700
+         const scale=Math.min(width*(narrow ? .46:.29),hero*.55)
+         const travel=scroll/hero
+         const fade=1-ease((travel-.24)/.74)
+         fold(-1,hero*(narrow?-.38:-.10)-scroll*.87,hero*(narrow ? .8:1.14),scale,fade,.45)
+         fold(1,hero*(narrow ? .53:-.02)-scroll*.87,hero*(narrow ? .72:1.18),scale,fade,3.78)
+         // Preserve a clear space for the wordmark, copy and controls.
+         ctx.save()
+         ctx.globalCompositeOperation='destination-out'
+         ctx.translate(width*.5,hero*.48-scroll)
+         ctx.scale(width*(narrow ? .69:.44),hero*(narrow ? .51:.61))
+         const mask=ctx.createRadialGradient(0,0,.56,0,0,1)
+         mask.addColorStop(0,'#000')
+         mask.addColorStop(.5,'rgba(0,0,0,.85)')
+         mask.addColorStop(1,'transparent')
+         ctx.fillStyle=mask
+         ctx.fillRect(-1,-1,2,2)
+         ctx.restore()
+         ctx.save()
+         ctx.globalCompositeOperation='destination-out'
+         const headerFade=ctx.createLinearGradient(0,-scroll,0,150-scroll)
+         headerFade.addColorStop(0,'#000')
+         headerFade.addColorStop(.5,'rgba(0,0,0,.94)')
+         headerFade.addColorStop(1,'transparent')
+         ctx.fillStyle=headerFade
+         ctx.fillRect(0,-scroll,width,150)
+         ctx.restore()
+         fold(-1,teamBottom-scroll-30,height*.84,scale*.72,.74,1.2)
+         fold(1,teamBottom-scroll-70,height*.92,scale*.69,.7,4)
+        }
+        function render(now){
+         pending=null
+         const dt=previous?Math.min(.06,(now-previous)/1000):0
+         previous=now
+         if(!paused){
+          clock+=dt
+          drift+=(cursor-drift)*(1-Math.exp(-dt*3))
+         }
+         scroll=scrollY
+         ctx.clearRect(0,0,width,height)
+         ctx.save()
+         ctx.beginPath()
+         ctx.rect(0,0,width,Math.max(0,limit-scroll))
+         ctx.clip()
+         background()
+         ctx.restore()
+         if(!paused)invalidate()
+        }
+        function invalidate(){
+         if(pending==null)pending=requestAnimationFrame(render)
+        }
+        function syncMotion(){
+         motion.setAttribute('aria-label',paused?'Play motion':'Pause motion')
+         previous=0
+         invalidate()
+        }
+
+        const controller = new AbortController()
+        const { signal } = controller
+        motion.addEventListener('click', () => { paused = !paused; syncMotion() }, { signal })
+        reduce.addEventListener('change', () => { paused = reduce.matches; syncMotion() }, { signal })
+        window.addEventListener('pointermove', e => { cursor = e.clientX / width - .5 }, { signal })
+        window.addEventListener('scroll', invalidate, { passive: true, signal })
+        window.addEventListener('resize', measure, { signal })
+        const size = new ResizeObserver(measure)
+        size.observe(this.parentElement)
+        size.observe(team)
+        const theme = new MutationObserver(measure)
+        theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+        this.cleanup = () => {
+          controller.abort()
+          size.disconnect()
+          theme.disconnect()
+          cancelAnimationFrame(pending)
+        }
+        measure()
+        syncMotion()
+      }
+    })
+  }
+</script>
