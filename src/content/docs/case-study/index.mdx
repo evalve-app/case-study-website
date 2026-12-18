@@ -17,13 +17,13 @@ import PassGrid from '../../../components/background/PassGrid.astro';
 import HumanReview from '../../../components/background/HumanReview.astro';
 import OutputCompare from '../../../components/background/OutputCompare.astro';
 
-AI agents can be confidently wrong. Ask the same question again, and the very same agent might get it right. That’s what makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more often. You also have to check that it still handles the requests it was already good at.
+AI agents can be confidently wrong, and if you ask the same question again, the very same agent might get it right. That’s what makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more often. You also have to check that it still handles the requests it was already good at.
 
 Evalve is a self-hosted tool that runs those tests for you. It tries one change at a time and checks whether the agent gets better across a range of real interactions.
 
 Developers build AI agents, programs that answer customers, write code or carry out tasks on their own. Before people rely on an agent, its developers need to know where it makes mistakes.
 
-StudyBot is a chat assistant that tutors students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](./proving-it-works/).
+StudyBot is a demo chat assistant that we built to tutor students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](./proving-it-works/).
 
 ## Sessions
 
@@ -161,11 +161,16 @@ It passes, but an agent can answer differently each time. So we replay the sessi
   { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
 ]} />
 
-The original prompt passed once too, so one pass could be luck. Three out of three is a better sign.
+Only the prompt differs between the two columns. The original prompt passed once too, so if we had replayed the session only once, we might have caught that lucky pass and decided nothing was wrong. Three out of three is a better sign.
 
 ## Experiments
 
 A change that fixes one question can break another. An **Experiment** tests one change on a group of recorded sessions, usually several times each.
+
+| | Replay eval | Experiment |
+| --- | --- | --- |
+| Tests | One session | A group of sessions |
+| Asks | Does this session pass now? | Is the agent better overall? |
 
 <FlowStrip steps={[
   { icon: 'repeat', name: '4 sessions', note: '3 tries each', isNew: true },
@@ -184,7 +189,9 @@ Here’s the same grid with three more sessions.
   { session: 'Promises', original: [false, false, false], changed: [false, false, false], note: 'Still failing' },
 ]} />
 
-Promises still fail every time. To **diagnose** why, we open a failed answer and look for the mistake.
+The closures session is fixed, and the `this` session is unchanged. Copying objects slipped from three passes to two, and promises still fail every time. Overall, StudyBot went from 7 of 12 passes to 8, so the change helped, but the work isn’t finished.
+
+To **diagnose** why promises fail, we open a failed answer and look for the mistake.
 
 <OutputCompare said={['C', 'A', 'B']} actual={['C', 'B', 'A']}>
 
@@ -196,4 +203,4 @@ console.log('C');
 
 </OutputCompare>
 
-StudyBot ran the timer before the promise, but JavaScript runs the promise first. That gives us an idea for the next Experiment.
+StudyBot ran the timer before the promise, but JavaScript runs the promise first. So we’d add a line about promises, run another Experiment on the same four sessions and check the whole grid again. [Why Evalve](./why-evalve/) looks at what that takes by hand.

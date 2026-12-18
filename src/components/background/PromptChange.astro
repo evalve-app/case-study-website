@@ -5,7 +5,7 @@ import Mark from './Mark.astro';
 interface Side { answer: string; pass: boolean }
 interface Props { line: string; before: Side; after: Side }
 const { line, before, after } = Astro.props;
-const sides = [{ label: 'Original prompt', ...before }, { label: 'Changed prompt', ...after }];
+const sides = [{ label: 'Original answer', ...before }, { label: 'New answer', ...after }];
 ---
 <figure class="change not-content">
   <div class="line">
