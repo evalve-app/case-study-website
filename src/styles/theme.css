@@ -121,7 +121,7 @@
 .hero { min-width: 0; min-height: calc(100svh - var(--sl-nav-height) - 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .landing .wordmark {
   width: 100vw; margin: 0 0 0 calc(50% - 50vw); align-self: flex-start; text-align: center;
-  font-size: min(31vw, 52vh); line-height: 0.9; font-weight: 700; letter-spacing: -0.04em;
+  font-size: min(32.6vw, 80vh); /* Inter Bold "evalve" is ~2.97em of ink, so 32.6vw spans ~97% of the viewport */ line-height: 0.9; font-weight: 700; letter-spacing: -0.04em;
   white-space: nowrap; color: var(--brand-primary);
   padding-right: 0.04em; /* cancels the trailing negative letter-spacing that pushed the word right */
   animation: wipe 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
