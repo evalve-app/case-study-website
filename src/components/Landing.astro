@@ -1,7 +1,31 @@
 ---
+import Chevrons from './Chevrons.astro';
 import TeamCards from './TeamCards.astro';
+import { agents, judge } from '../data/results';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cloneCommand = 'git clone https://github.com/evalve-app/evalve-deploy.git';
+
+// The Opus Loop from Proving it Works: its Control, then the winning Experiment.
+const opus = agents[0];
+const control = opus.scores[0] as number;
+const winner = opus.scores[opus.best] as number; // opus.best is 5, written out in the caption below
+
+// Plain words for a first-time visitor: the case study introduces sessions, evals, Experiments and Loops,
+// so this section describes the idea without them.
+const steps = [
+  { title: 'Use real conversations', text: 'Evalve starts from real requests your users sent your agent, plus tests you write for what a good answer looks like.' },
+  { title: 'Measure where it stands', text: 'Evalve sends your agent the same user requests again, several times each, to see how often it passes your tests.' },
+  { title: 'Try one fix at a time', text: 'Your coding agent suggests a fix, like a new system prompt. Evalve sends the same requests with the fix and compares the scores.' },
+  { title: 'Keep what works', text: 'Evalve repeats until a fix clears the bar you set. Then your coding agent opens a draft pull request for you to review.' },
+];
+
+const stats = [
+  { value: `${winner.toFixed(0)}%`, text: `StudyBot's reliability after five fixes, up from ${control}%.` },
+  // Held-out sessions; these numbers are only in Proving it Works, not in results.ts.
+  { value: '94.4%', text: 'Reliability on requests it never practiced on, up from 41.1%.' },
+  { value: `${judge.agreed}/${judge.answers}`, text: 'Answers where the AI grader agreed with our own grading.' },
+];
 ---
 <div class="landing not-content">
   <section class="hero">
@@ -16,21 +40,84 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <a class="btn primary" href={`${base}/case-study/`}>Case Study →</a>
       <a class="btn" href={`${base}/guides/quick-start/`}>Get Started</a>
     </div>
+    <!-- The two chevrons from the evalve mark, turned to point down. -->
+    <a class="scroll-cue" href="#how-it-works" aria-label="Scroll to How it works">
+      <Chevrons rotate={90} />
+    </a>
   </section>
 
-  <section>
-    <div class="cta team-label">
-      <a class="btn primary" href={`${base}/team/`}>Meet the Team</a>
-    </div>
+  <section class="block" id="how-it-works">
+    <p class="label"><b>//</b> How it works</p>
+    <h2>Evalve improves your agent, one tested change at a time.</h2>
+    <p class="intro">
+      An AI agent can get a request wrong, then right the next time you ask, so every change has to be tested many times
+      to prove it helps without breaking what already worked. Evalve automates that cycle, trying change after change
+      until your agent is measurably better.
+    </p>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          {i < steps.length - 1 && <Chevrons class="step-arrow" />}
+        </li>
+      ))}
+    </ol>
+    <!-- From Why Evalve: the manual workflow it replaces. -->
+    <p class="outro">
+      Without Evalve, an engineer does every round by hand: re-sending the requests, reviewing the results and coming up
+      with the next fix. Once you've set the tests and the bar, Evalve does it for you.
+    </p>
+    <a class="more" href={`${base}/case-study/how-evalve-works/`}>See how it works in detail →</a>
+  </section>
+
+  <section class="block">
+    <p class="label"><b>//</b> Results</p>
+    <h2>Tested on StudyBot, an AI tutor for JavaScript.</h2>
+    <dl class="stats">
+      {stats.map((s) => (
+        <div>
+          <dt>{s.value}</dt>
+          <dd>{s.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <a class="more" href={`${base}/case-study/proving-it-works/`}>See the results →</a>
+  </section>
+
+  <section class="block">
+    <p class="label"><b>//</b> The team</p>
+    <h2>The people who built evalve.</h2>
     <TeamCards />
   </section>
 
-  <section>
-    <p class="label"><b>//</b> Next Steps</p>
-    <h2>Read how we built it</h2>
+  <section class="block closing">
+    <p class="label"><b>//</b> Get started</p>
+    <h2>Run a Loop on your own agent.</h2>
+    <div class="command">
+      <code>{cloneCommand}</code>
+      <button type="button" class="copy" data-copy={cloneCommand} aria-label="Copy command">Copy</button>
+    </div>
     <div class="cta">
-      <a class="btn primary" href={`${base}/case-study/`}>Read Case Study</a>
+      <a class="btn primary" href={`${base}/guides/quick-start/`}>Quick Start</a>
       <a class="btn" href="https://github.com/evalve-app">View on GitHub</a>
     </div>
   </section>
 </div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.landing .copy')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        // No clipboard access: select the command so it can be copied by hand.
+        const code = button.previousElementSibling;
+        if (code) getSelection()?.selectAllChildren(code);
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 1600);
+    });
+  }
+</script>

@@ -63,12 +63,11 @@
 .label b { color: var(--brand-accent); font-weight: 500; }
 
 /* Landing page */
-.landing { text-align: center; max-width: 64rem; margin-inline: auto; display: grid; gap: 4.5rem; padding-block: 2rem 4rem; }
+.landing { text-align: center; max-width: 64rem; margin-inline: auto; display: grid; gap: 8rem; padding-block: 2rem 6rem; }
 .landing h2 { font-size: var(--sl-text-2xl); margin: 0.25rem 0 0.5rem; }
 .landing p { color: var(--text-secondary-foreground); }
 .lede { font-size: var(--sl-text-xl); max-width: 40rem; }
 .hero-rise { animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.hero-rise.d2 { animation-delay: 0.12s; }
 .hero-rise.d3 { animation-delay: 0.24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
@@ -106,25 +105,17 @@
 .avatar { width: 4rem; height: 4rem; border-radius: var(--radius-full); background: var(--surface-accent); color: var(--text-primary-text);
   display: grid; place-items: center; font-weight: 600; margin-bottom: 0.75rem; }
 
-/* Diagram animation: stroke-draw, then a packet travels the path. Off for reduced motion. */
-.dia .line { stroke: var(--brand-primary); stroke-width: 2; fill: none; stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.dia .node { fill: var(--surface-accent); stroke: var(--brand-primary); stroke-width: 2; }
-.dia .core { fill: var(--brand-accent); transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
-.dia .packet { fill: var(--brand-accent); animation: travel 3.2s linear infinite; offset-rotate: 0deg; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes pulse { 50% { transform: scale(1.35); opacity: 0.7; } }
-@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise, .dia .line, .dia .core, .dia .packet { animation: none; stroke-dashoffset: 0; }
-}
+@media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
 @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } }
 
 /* Oversized wordmark that spans the page, like Mantis (22vw, nowrap, full-height hero). */
 .landing { grid-template-columns: minmax(0, 1fr); }
-.hero { min-width: 0; min-height: calc(100svh - var(--sl-nav-height) - 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.hero { position: relative; padding-bottom: 4.5rem; /* room for .scroll-cue */ min-width: 0; min-height: calc(100svh - var(--sl-nav-height) - 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .landing .wordmark {
   width: 100vw; margin: 0 0 0 calc(50% - 50vw); align-self: flex-start; text-align: center;
-  font-size: min(32.6vw, 80vh); /* Inter Bold "evalve" is ~2.97em of ink, so 32.6vw spans ~97% of the viewport */ line-height: 0.9; font-weight: 700; letter-spacing: -0.04em;
+  /* Inter Bold "evalve" is ~2.97em of ink, so 32.6vw spans ~97% of the viewport. On short screens the height
+     left after the nav and the rest of the hero (about 20rem) caps it instead, so the arrow stays above the fold. */
+  font-size: min(32.6vw, (100svh - var(--sl-nav-height) - 20rem) / 0.9); line-height: 0.9; font-weight: 700; letter-spacing: -0.04em;
   white-space: nowrap; color: var(--brand-primary);
   padding-right: 0.04em; /* cancels the trailing negative letter-spacing that pushed the word right */
   animation: wipe 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
@@ -136,6 +127,92 @@
 .row { grid-template-columns: 1fr; justify-items: center; }
 .card .avatar { margin-inline: auto; }
 @media (prefers-reduced-motion: reduce) { .landing .wordmark { animation: none; } }
+
+/* Scroll cue: the evalve mark's two chevrons, pointing down, at the foot of the hero. It drifts slowly
+   to suggest scrolling, and fades once the reader starts to scroll (where scroll timelines are supported). */
+.scroll-cue {
+  position: absolute; bottom: 0; left: 50%; translate: -50% 0;
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-full);
+  animation: cue-drift 2.4s ease-in-out 1.4s infinite;
+}
+.scroll-cue svg { width: 1.25rem; height: 1.25rem; overflow: visible; }
+.chevrons .back { fill: var(--brand-chevron-back); }
+.chevrons .front { fill: var(--brand-chevron-front); }
+.scroll-cue:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+@keyframes cue-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@supports (animation-timeline: scroll()) {
+  .scroll-cue svg { animation: cue-fade linear both; animation-timeline: scroll(root); animation-range: 0 30vh; }
+  @keyframes cue-fade { to { opacity: 0; } }
+}
+:root:has(.landing) { scroll-behavior: smooth; }
+#how-it-works { scroll-margin-top: calc(var(--sl-nav-height) + 3rem); }
+
+/* Sections below the hero: left-aligned, separated by space rather than boxes. Each opens with a mono label,
+   then one short heading. */
+.landing .block { text-align: left; }
+.landing .block > h2 { margin: 0.5rem 0 2.5rem; font-size: var(--sl-text-3xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; max-width: 40rem; }
+/* An optional short paragraph between the heading and the section's content. */
+.landing .block > h2:has(+ .intro) { margin-bottom: 1rem; }
+.landing .block > .outro { max-width: 40rem; margin: 2.5rem 0 0; line-height: 1.6; }
+.landing .block > .intro { max-width: 40rem; margin: 0 0 2.5rem; font-size: var(--sl-text-lg); line-height: 1.6; }
+.landing .more {
+  display: inline-block; margin-top: 2rem; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.04em; text-decoration: none; color: var(--text-primary-text);
+}
+.landing .more:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* How it works: four numbered steps, each under a hairline. */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.steps li { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--border-border); }
+.steps .step-n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted-foreground); }
+.steps h3 { margin: 0.75rem 0 0.5rem; font-size: var(--sl-text-lg); font-weight: 600; }
+.landing .steps p { margin: 0; font-size: var(--sl-text-sm); line-height: 1.6; }
+/* The last step is where the Loop ends, so its rule is orange. */
+.steps li:last-child { border-top-color: var(--brand-accent); }
+/* Evalve chevrons between the steps, centered in the column gap on the line of the top rules. */
+.steps li { position: relative; }
+.steps .step-arrow { position: absolute; top: -1px; right: -1rem; width: 0.875rem; height: 0.875rem; translate: 50% -50%; }
+
+/* Results: three large figures under the same hairlines as the steps. */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0; }
+.stats > div { padding-top: 1.25rem; border-top: 1px solid var(--border-border); }
+.stats dt { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
+.stats dd { margin: 0.75rem 0 0; max-width: 18rem; font-size: var(--sl-text-sm); line-height: 1.6; color: var(--text-secondary-foreground); }
+
+/* Closing call to action: the clone command, copyable, above the buttons. */
+.landing .closing .cta { justify-content: flex-start; margin-top: 1.5rem; }
+.command {
+  display: flex; align-items: center; gap: 1rem; max-width: 36rem; padding: 0.4rem 0.4rem 0.4rem 1rem;
+  border: 1px solid var(--border-border); border-radius: var(--radius-md); background: var(--surface-card);
+}
+.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-foreground); background: none; padding: 0; }
+.command code::before { content: '$ '; color: var(--text-muted-foreground); }
+.command .copy {
+  flex: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 0.4rem 0.7rem; cursor: pointer; color: var(--text-secondary-foreground); background: var(--surface-secondary);
+  border: 1px solid var(--border-border); border-radius: var(--radius-sm);
+}
+.command .copy:hover { color: var(--text-foreground); border-color: var(--brand-primary); }
+
+/* Sections rise in as they scroll into view, where scroll timelines are supported. */
+@supports (animation-timeline: view()) {
+  .landing .block { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue svg, .landing .block { animation: none; }
+  :root:has(.landing) { scroll-behavior: auto; }
+}
+@media (max-width: 56rem) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps .step-arrow { display: none; } /* two columns wrap, so an arrow would point off the row */
+}
+@media (max-width: 40rem) {
+  .steps, .stats { grid-template-columns: minmax(0, 1fr); }
+  /* One column: the arrows return, pointing down, in the gap below each step. */
+  .steps { row-gap: 3.5rem; }
+  .steps .step-arrow { display: block; top: auto; bottom: -1.75rem; right: auto; left: 0; translate: 0 50%; rotate: 90deg; }
+  .landing .block > h2 { font-size: var(--sl-text-2xl); }
+}
 
 /* Starlight's own page title duplicates the wordmark: keep it for screen readers only. */
 :root:has(.landing) .content-panel:has(#_top) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; }
@@ -195,7 +272,6 @@ starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
 
 /* Team cards: a ringed photo, the name and role, then the profile links under a hairline.
    On hover the card lifts and gets the same blue glow as .btn. */
-.landing .team-label { margin-block: 0 1.5rem; }
 .card.member {
   display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem 1.25rem;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -310,6 +386,6 @@ figure.chart h4 {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 600;
 }
-.landing p:not(.label) {
+.landing :is(p:not(.label), dd) {
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
 }
