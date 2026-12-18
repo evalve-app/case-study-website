@@ -14,7 +14,7 @@ const trend = (before: number, after: number) => (after > before ? 'better' : af
 <figure class="grid not-content">
   <table>
     <thead>
-      <tr><th scope="col">Session</th><th scope="col">Original prompt</th><th scope="col">Changed prompt</th><th scope="col">What changed</th></tr>
+      <tr><th scope="col">Session</th><th scope="col">Original answers</th><th scope="col">New answers</th><th scope="col">What changed</th></tr>
     </thead>
     <tbody>
       {rows.map(({ session, original, changed, note }) => (
