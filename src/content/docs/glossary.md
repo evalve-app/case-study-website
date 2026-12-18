@@ -39,7 +39,7 @@ The replay of ***all*** ***the*** sessions in a cohort.
 ## Reliability Score (`pass^k`):
 A reliability score for one session across repeated Runs: the chance that *k* Runs picked at random from all of its Runs are passes. It punishes a flaky agent much harder than a plain pass rate does. For example, with 5 Runs and *k* = 3, a session that passes all 5 scores 1.0, 4 passes score 0.4, 3 passes score 0.1, and 2 or fewer score 0.
 
-Evalve judges an Experiment by its mean pass^k: the average over every session in the cohort.
+Evalve judges an Experiment by its mean pass^k: the average over every session in the cohort. The [Appendix](../case-study/appendix/#how-the-reliability-score-works) has a worked example.
 
 ## Loop:
 A series of experiments with session replays where each is an attempt to improve your agent.

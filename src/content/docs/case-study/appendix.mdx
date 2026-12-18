@@ -1,12 +1,27 @@
 ---
 title: Appendix
-description: Every component of Evalve in one diagram, and how to tell if Evalve is for you.
+description: How the Reliability Score is worked out, every component of Evalve in one diagram, and how to tell if Evalve is for you.
 ---
 
 import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import DetailList from '../../../components/DetailList.astro';
+import ReliabilityExample from '../../../components/appendix/ReliabilityExample.astro';
 
-## Full system map
+## How the Reliability Score works
+
+An agent can pass a session once and fail it the next time. The Reliability Score, also written pass<sup>k</sup>, only gives credit for passes that repeat.
+
+Here is one StudyBot session, replayed in three Runs. It passed twice, so its pass rate is 67%. The Reliability Score looks at the Runs two at a time, and a pair counts only if both Runs passed.
+
+<ReliabilityExample runs={[true, false, true]} />
+
+Only one of the three pairs counts, so the session scores 33%. A session that passes all three Runs scores 100%. A session that passes only once scores 0%, because none of its pairs has two passes.
+
+An Experiment's Reliability Score is the average of its sessions' scores.
+
+The "two" in "two at a time" is the *k* in pass<sup>k</sup>. In a Loop, the [Rigor](../../guides/devs/run-your-first-loop/) sets *k* and the number of Runs.
+
+## Detailed Architecture Diagram
 
 Here it is: the three [Architecture](../architecture/) diagrams in one picture, plus the details they leave out, like logs, secrets and everything outside AWS.
 

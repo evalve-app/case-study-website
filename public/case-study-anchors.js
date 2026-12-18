@@ -13,7 +13,7 @@
       'how-we-checked', 'what-we-found',
     ],
     'going-further': ['bonus-features', 'llm-price-catalog', 'dynamic-compute', 'future-work', 'try-evalve'],
-    appendix: ['full-system-map', 'is-evalve-for-you', 'trade-offs', 'is-this-you'],
+    appendix: ['is-evalve-for-you', 'trade-offs', 'is-this-you'],
   };
   // Sections whose anchor changed or is gone.
   const moved = {
@@ -22,6 +22,7 @@
     'how-a-loop-runs': 'how-evalve-works/#how-evalve-solves-it',
     'setup-and-deployment': 'architecture/#deploying-evalve',
     'how-evalve-uses-kitaru': 'architecture/#runtime',
+    'full-system-map': 'appendix/#detailed-architecture-diagram',
   };
   const go = () => {
     const id = decodeURIComponent(location.hash.slice(1));
