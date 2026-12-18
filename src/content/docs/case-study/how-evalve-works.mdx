@@ -10,13 +10,11 @@ import SetTarget from '../../../components/workflow/SetTarget.astro';
 import ProposeChange from '../../../components/workflow/ProposeChange.astro';
 import DetailList from '../../../components/DetailList.astro';
 
-## How Evalve solves it
-
 Evalve automates iterative Experiments to improve an AI agent. In each one, a coding agent, such as Claude Code or Cursor, proposes a change and Evalve tests it on a group of recorded sessions. The results decide what to try next. We call this a Loop.
 
 To show how a Loop works, we follow StudyBot, the JavaScript tutor from the Overview. Like most agents, it gets some questions wrong, and its developers want a change that fixes those answers without breaking the ones it already gets right. The examples here are simplified, and the real Loop is in [Proving it Works](../proving-it-works/).
 
-#### What a Loop needs
+## What a Loop needs
 
 A Loop can run on its own, but we believe human judgment should decide what it’s working toward. So before a Loop can start, it needs two things:
 
@@ -29,7 +27,7 @@ A Loop can run on its own, but we believe human judgment should decide what it�
 
 Once those are in place, the Loop can take over the repetitive work of trying changes and checking the results.
 
-#### Start with the agent as it is today
+## Start with the agent as it is today
 
 The Loop starts by testing StudyBot exactly as it is today. We call this the **Control** Experiment, and it gives us a starting point to compare every change against. Evalve replays the cohort with the agent’s current prompt and model several times to find consistent failures, rather than one-off ones.
 
@@ -39,7 +37,7 @@ Once the Control is done and the evals have scored all the replays, we use those
 
 {/* TODO: some kind of pop up talk about the score? */}
 
-#### Set the target
+## Set the target
 
 With the Control in place, Evalve can set the target for how much the agent should improve. The target is the score that an Experiment has to reach to count as a winner.
 
@@ -47,7 +45,7 @@ Developers decide how high that target is by choosing a **Rigor**: Low, Medium o
 
 <SetTarget />
 
-#### Test one change at a time
+## Test one change at a time
 
 The developer’s coding agent studies StudyBot’s failed sessions and proposes one change to the prompt or model per Experiment. We stick to one change so that if the score moves, we know why. For example, the coding agent might notice that StudyBot answers before tracing the code, and decide to add a line to the prompt telling it to walk through the code first.
 
@@ -59,19 +57,19 @@ Evalve then replays the whole cohort with that change, runs the same evals on th
 
 <ExperimentRuns experiment={1} />
 
-#### Keep going until it’s good enough
+## Keep going until it’s good enough
 
 If the new score is below the target, the coding agent uses the results to decide what to try next, and a new Experiment begins. This repeats until an Experiment hits the target or the Loop reaches one of its limits.
 
 These limits are safeguards developers set before the Loop starts, so it can’t keep running forever. They decide how many Experiments can run and how much the Loop can spend. If the Loop reaches a limit before hitting the target, developers can still see the highest-scoring Experiment and every change that was tried.
 
-#### Confirm the winner
+## Confirm the winner
 
 One good score could be luck. So when an Experiment hits the target, Evalve replays the cohort again with the same change, in a fresh set of Runs. If it hits the target again, that Experiment is the winner.
 
 <ExperimentRuns experiment={2} />
 
-#### Review the change
+## Review the change
 
 Once there’s a winner, the next decision belongs to the developers. The Loop only tests changes in replays, so the original agent hasn’t changed at all.
 
