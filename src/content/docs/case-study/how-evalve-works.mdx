@@ -31,11 +31,9 @@ Once those are in place, the Loop can take over the repetitive work of trying ch
 
 The Loop starts by testing StudyBot exactly as it is today. We call this the **Control** Experiment, and it gives us a starting point to compare every change against. Evalve replays the cohort with the agent’s current prompt and model several times to find consistent failures, rather than one-off ones.
 
-Once the Control is done and the evals have scored all the replays, we use those results to calculate the agent’s starting **Reliability Score**, which measures how consistently the agent passes the same sessions. To calculate this score, we use pass^k, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a well-known benchmark for AI agents.
+Once the Control is done and the evals have scored all the replays, we use those results to calculate the agent’s starting [**Reliability Score**](../appendix/#how-the-reliability-score-works), which measures how consistently the agent passes the same sessions. To calculate this score, we use pass^k, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a well-known benchmark for AI agents.
 
 <ExperimentRuns />
-
-The [Appendix](../appendix/#how-the-reliability-score-works) works through the score with a small example.
 
 ## Set the target
 

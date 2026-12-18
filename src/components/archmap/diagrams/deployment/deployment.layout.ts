@@ -6,7 +6,7 @@ export default {
   box: [908, 504], minw: 680,
   z: [
     { x: 12, y: 12, w: 200, h: 132, t: "AWS/sys admin's laptop", v: 's', st: '' },
-    { x: 12, y: 168, w: 200, h: 226, t: 'Clients', v: 's', st: '' },
+    { x: 12, y: 168, w: 200, h: 226, t: "Developer's laptop", v: 's', st: '' },
     { x: 300, y: 12, w: 596, h: 480, t: 'Your AWS account', v: 'a', st: '' },
     { x: 320, y: 48, w: 330, h: 236, t: 'EC2 instance', v: 'e', st: '' },
     { x: 690, y: 48, w: 190, h: 236, t: 'Amazon RDS', v: 'r', st: '' },
@@ -15,7 +15,7 @@ export default {
   n: [
     { x: 28, y: 54, w: 168, h: 76, t: 'Evalve CLI', L: ['runs Terraform', 'and AWS calls'], by: 'ev', st: '' },
     { x: 28, y: 214, w: 168, h: 64, t: 'Coding agent', s: '+ Evalve MCP', by: 'ev', st: '' },
-    { x: 28, y: 310, w: 168, h: 64, t: 'Evalve dashboard', s: 'in a browser', by: 'ev', st: '' },
+    { x: 28, y: 310, w: 168, h: 64, t: 'Browser', s: 'Evalve dashboard', by: 'ev', st: '' },
     { x: 336, y: 146, w: 112, h: 64, t: 'Caddy', s: 'HTTPS, routing', st: '' },
     { x: 486, y: 92, w: 150, h: 64, t: 'Kitaru server', s: 'sessions, replays, evals', by: 'ki', st: '' },
     { x: 486, y: 200, w: 150, h: 64, t: 'Evalve backend', s: 'Loop state and rules', by: 'ev', st: '' },

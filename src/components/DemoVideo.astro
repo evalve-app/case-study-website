@@ -1,0 +1,25 @@
+---
+// A screen recording with player controls, in the same card as the charts. It never plays on its own.
+// Put the files in public/, for example public/demo/loop-demo.mp4, and pass src="/demo/loop-demo.mp4".
+interface Props {
+  /** Path of the .mp4 file, from the site root. */
+  src: string;
+  /** Path of the image shown before the video plays. */
+  poster?: string;
+  /** What the video shows, for screen readers. */
+  label: string;
+  /** Text under the video. */
+  caption?: string;
+}
+const { src, poster, label, caption } = Astro.props;
+---
+<figure class="chart demo-video">
+  <video controls muted playsinline preload="metadata" poster={poster} aria-label={label}>
+    <source src={src} type="video/mp4" />
+  </video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .demo-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: var(--surface-muted); }
+</style>
