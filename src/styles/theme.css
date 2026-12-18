@@ -173,7 +173,7 @@
 .steps li { position: relative; }
 .steps .step-arrow { position: absolute; top: -1px; right: -1rem; width: 0.875rem; height: 0.875rem; translate: 50% -50%; }
 
-/* Closing call to action: the label and the two buttons, centered. */
+/* Closing call to action: the label and the buttons, centered. */
 .landing .block.closing { text-align: center; }
 /* Center the words, not the "//": the slashes hang to the left so they don't push "Get started" off center. */
 .landing .closing .label { position: relative; display: inline-block; }
