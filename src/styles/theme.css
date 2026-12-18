@@ -271,6 +271,13 @@ kbd.hotkey kbd { font: inherit; }
 .card.member:hover .avatar { box-shadow: 0 0 0 3px var(--surface-card), 0 0 0 5px var(--brand-primary); }
 img.avatar { object-fit: cover; }
 .member h3 { margin: 0; }
+/* The whole card opens the member's LinkedIn: the name link's ::after covers the card, and the icon links sit above it. */
+.card.member { position: relative; }
+.member-link { color: inherit; text-decoration: none; }
+.member-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.member-link:focus-visible { outline: none; }
+.card.member:has(.member-link:focus-visible) { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.card .links a.icon-link { position: relative; z-index: 1; }
 .card .links {
   display: flex; justify-content: center; gap: 0.5rem; width: 100%; margin-top: 1rem;
 }
