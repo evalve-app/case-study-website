@@ -173,12 +173,6 @@
 .steps li { position: relative; }
 .steps .step-arrow { position: absolute; top: -1px; right: -1rem; width: 0.875rem; height: 0.875rem; translate: 50% -50%; }
 
-/* Results: three large figures under the same hairlines as the steps. */
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 0; }
-.stats > div { padding-top: 1.25rem; border-top: 1px solid var(--border-border); }
-.stats dt { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--brand-primary); font-variant-numeric: tabular-nums; }
-.stats dd { margin: 0.75rem 0 0; max-width: 18rem; font-size: var(--sl-text-sm); line-height: 1.6; color: var(--text-secondary-foreground); }
-
 /* Closing call to action: the clone command, copyable, above the buttons. */
 .landing .closing .cta { justify-content: flex-start; margin-top: 1.5rem; }
 .command {
@@ -207,7 +201,7 @@
   .steps .step-arrow { display: none; } /* two columns wrap, so an arrow would point off the row */
 }
 @media (max-width: 40rem) {
-  .steps, .stats { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
   /* One column: the arrows return, pointing down, in the gap below each step. */
   .steps { row-gap: 3.5rem; }
   .steps .step-arrow { display: block; top: auto; bottom: -1.75rem; right: auto; left: 0; translate: 0 50%; rotate: 90deg; }
@@ -386,6 +380,6 @@ figure.chart h4 {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 600;
 }
-.landing :is(p:not(.label), dd) {
+.landing p:not(.label) {
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
 }
