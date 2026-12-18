@@ -301,3 +301,12 @@ figure.chart h4 {
 :is(figure.chart, figure.chat) > figcaption {
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
 }
+
+/* The landing page uses the same fonts as the case study. The wordmark, buttons and mono labels keep theirs. */
+.landing :is(h2, h3) {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+.landing p:not(.label) {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
