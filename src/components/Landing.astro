@@ -4,7 +4,6 @@ import TeamCards from './TeamCards.astro';
 import HomeResults from './results/HomeResults.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const cloneCommand = 'git clone https://github.com/evalve-app/evalve-deploy.git';
 
 // Plain words for a first-time visitor: the case study introduces sessions, evals, Experiments and Loops,
 // so this section describes the idea without them.
@@ -83,30 +82,9 @@ const steps = [
 
   <section class="block closing">
     <p class="label"><b>//</b> Get started</p>
-    <h2>Run a Loop on your own agent.</h2>
-    <div class="command">
-      <code>{cloneCommand}</code>
-      <button type="button" class="copy" data-copy={cloneCommand} aria-label="Copy command">Copy</button>
-    </div>
     <div class="cta">
       <a class="btn primary" href={`${base}/guides/quick-start/`}>Quick Start</a>
       <a class="btn" href="https://github.com/evalve-app">View on GitHub</a>
     </div>
   </section>
 </div>
-
-<script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('.landing .copy')) {
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '');
-        button.textContent = 'Copied';
-      } catch {
-        // No clipboard access: select the command so it can be copied by hand.
-        const code = button.previousElementSibling;
-        if (code) getSelection()?.selectAllChildren(code);
-      }
-      setTimeout(() => (button.textContent = 'Copy'), 1600);
-    });
-  }
-</script>

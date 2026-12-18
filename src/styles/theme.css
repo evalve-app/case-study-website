@@ -173,20 +173,9 @@
 .steps li { position: relative; }
 .steps .step-arrow { position: absolute; top: -1px; right: -1rem; width: 0.875rem; height: 0.875rem; translate: 50% -50%; }
 
-/* Closing call to action: the clone command, copyable, above the buttons. */
-.landing .closing .cta { justify-content: flex-start; margin-top: 1.5rem; }
-.command {
-  display: flex; align-items: center; gap: 1rem; max-width: 36rem; padding: 0.4rem 0.4rem 0.4rem 1rem;
-  border: 1px solid var(--border-border); border-radius: var(--radius-md); background: var(--surface-card);
-}
-.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-foreground); background: none; padding: 0; }
-.command code::before { content: '$ '; color: var(--text-muted-foreground); }
-.command .copy {
-  flex: none; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
-  padding: 0.4rem 0.7rem; cursor: pointer; color: var(--text-secondary-foreground); background: var(--surface-secondary);
-  border: 1px solid var(--border-border); border-radius: var(--radius-sm);
-}
-.command .copy:hover { color: var(--text-foreground); border-color: var(--brand-primary); }
+/* Closing call to action: the label and the two buttons, centered. */
+.landing .block.closing { text-align: center; }
+.landing .closing .cta { margin-top: 1.25rem; }
 
 /* Sections rise in as they scroll into view, where scroll timelines are supported. */
 @supports (animation-timeline: view()) {
