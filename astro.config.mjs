@@ -44,6 +44,9 @@ export default defineConfig({
       tableOfContents: false,
       head: [
         { tag: 'script', attrs: { src: '/sidebar-toggle.js' } },
+        // REVIEW ONLY, not for main: marks two naming proposals on every page,
+        // "coding agent" → "AI coding tool" and "agent" → "agentic application".
+        { tag: 'script', attrs: { src: '/term-review.js', defer: true } },
       ],
       // Section links in the header; the sidebar shows only the current section's pages.
       components: {
