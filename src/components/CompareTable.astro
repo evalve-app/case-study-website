@@ -1,0 +1,23 @@
+---
+// A compact comparison table in the page's text font. Put a Markdown table inside, with a blank line on each side:
+//
+//   <CompareTable>
+//
+//   | | Before | After |
+//   | --- | --- | --- |
+//   | **Row** | ... | ... |
+//
+//   </CompareTable>
+---
+<div class="compare-table"><slot /></div>
+
+<style>
+  .compare-table { margin-top: 1rem; }
+  /* Georgia, like the paragraphs around it (theme.css), a size smaller, with tighter rows. */
+  .compare-table :global(:is(th, td)) {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    font-size: var(--sl-text-sm); line-height: 1.45; padding: 0.4rem 0.75rem; vertical-align: top;
+  }
+  .compare-table :global(:is(th, td):first-child) { padding-inline-start: 0; white-space: nowrap; }
+  .compare-table :global(:is(th, td):last-child) { padding-inline-end: 0; }
+</style>

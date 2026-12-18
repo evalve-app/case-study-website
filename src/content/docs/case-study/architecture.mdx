@@ -7,6 +7,7 @@ import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
 import Decision from '../../../components/Decision.astro';
 import DetailList from '../../../components/DetailList.astro';
 import DemoVideo from '../../../components/DemoVideo.astro';
+import CompareTable from '../../../components/CompareTable.astro';
 
 Evalve is built on [Kitaru](../../glossary/#kitaru), an open-source engine that records, replays and evaluates agent sessions. On its own, Kitaru runs one Experiment when you ask for it, on workers you start and keep running yourself.
 
@@ -14,16 +15,20 @@ Two terms before we go on. **Your agent** is the [AI product you're improving](.
 
 Evalve turns Kitaru into something a team can deploy and leave running. Here's what it adds:
 
+<CompareTable>
+
 | | Kitaru on its own | Evalve adds |
 | --- | --- | --- |
-| **Setup** | A Docker image or Helm chart that you host yourself | `evalve up`, one command that builds the whole deployment in your AWS account with HTTPS, and can pause it, tear it down or restore it |
-| **Experiments** | One at a time, each started by you | The [Loop](../../glossary/#loop): Experiments run one after another from a Control, until one hits the target or a limit stops it |
-| **Scoring** | A pass rate from one replay of each session | The [Reliability Score](../../glossary/#reliability-score-passk): every session replayed several times, a target set from the Control, and a second set of Runs to confirm a winner |
-| **Spend** | A record of what each model call cost | Limits on Experiments and budget, checked before every Run, and a price catalog for calls that come back with no price |
-| **Compute** | Workers you start and keep running | A Fargate container for each Loop that starts on demand, runs up to 10 Replays at once, is sized to the cohort and shuts down when idle |
-| **Agent versions** | A command that runs your agent | A container image built from one commit, so every Replay in a Loop runs exactly the same code |
-| **Clients** | A dashboard and an MCP for sessions and single Experiments | Loop tools for your coding agent, and dashboard pages to set up a Loop and watch it |
+| **Setup** | A Docker image or Helm chart to host yourself | `evalve up`: one command deploys everything to your AWS account, with HTTPS |
+| **Experiments** | One at a time, each started by you | The [Loop](../../glossary/#loop): Experiments run one after another until one hits the target or a limit |
+| **Scoring** | A pass rate from one replay of each session | The [Reliability Score](../../glossary/#reliability-score-passk): repeated Runs, a target set from the Control, and a confirmation of the winner |
+| **Spend** | A record of what each model call cost | Limits on Experiments and budget, checked before every Run |
+| **Compute** | Workers you start and keep running | A Fargate container per Loop, started on demand and sized to the cohort |
+| **Agent versions** | A command that runs your agent | A container image built from one commit |
+| **Clients** | A dashboard and an MCP for single Experiments | Loop tools for your coding agent, and Loop pages in the dashboard |
 | **Result** | Results for you to read | An optional draft PR with the winning prompt |
+
+</CompareTable>
 
 Evalve has four parts. All of them run in *your* AWS account, or are served from it. The only things on a developer's laptop are the Evalve MCP and a browser tab.
 
