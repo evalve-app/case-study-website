@@ -36,7 +36,7 @@ Evalve has four parts. All of them run in *your* AWS account, or are served from
 
 - **Two clients:** the Evalve [MCP](../../glossary/#mcp) and the Evalve dashboard.
 
-  The MCP runs on a developer's laptop and hands their coding agent the tools to start a Loop, propose changes and read results. The dashboard is a web app served from the EC2 instance, like any website. You open it in a browser to set up a Loop and watch it go.
+  The MCP runs on a developer's laptop and hands their coding agent the tools to start a Loop, propose changes and read results. The dashboard is a web app served from the EC2 instance. You open it in a browser to set up a Loop and watch it go.
 
 - **One EC2 instance:** a virtual server running three services.
 
@@ -52,7 +52,7 @@ Evalve has four parts. All of them run in *your* AWS account, or are served from
 
 </DetailList>
 
-A Loop always needs a coding agent, because it's the one that studies the failed sessions and proposes each change. You set the Loop up in the dashboard, which gives you a prompt to paste into your coding agent. From there, the coding agent runs the Loop through the MCP. There's no SDK and no browser-only mode: the MCP is the only client we ship that can run a Loop.
+A Loop always needs a coding agent, because it's the one that studies the failed sessions and proposes each change. You set the Loop up in the dashboard, which gives you a prompt to paste into your coding agent. From there, the coding agent runs the Loop through the Evalve MCP.
 
 Your recorded sessions are stored in Kitaru's database on Amazon RDS, in that same account. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
 
