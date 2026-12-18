@@ -1,0 +1,56 @@
+---
+// Replaces Starlight's Dark/Light/Auto dropdown with one button that switches between light and dark.
+// Starlight's ThemeProvider still sets data-theme before first paint (from the saved choice, else the system
+// setting), so CSS can show the right label with no flash. The choice is saved under Starlight's own key.
+import { Icon } from '@astrojs/starlight/components';
+---
+<evalve-theme-toggle>
+  <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false">
+    <span class="when-light"><Icon name="sun" />Light</span>
+    <span class="when-dark"><Icon name="moon" />Dark</span>
+  </button>
+</evalve-theme-toggle>
+
+<script>
+  const KEY = 'starlight-theme';
+  const root = document.documentElement;
+  const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const systemTheme = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+  // The header and the mobile menu each have a toggle, so keep every one in step.
+  function apply(theme: 'light' | 'dark', save: boolean) {
+    root.dataset.theme = theme;
+    if (save) try { localStorage.setItem(KEY, theme); } catch {}
+    for (const button of document.querySelectorAll('evalve-theme-toggle button')) {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+  }
+
+  // Until someone picks a theme, follow the system setting as it changes.
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (!saved()) apply(systemTheme(), false);
+  });
+
+  class EvalveThemeToggle extends HTMLElement {
+    connectedCallback() {
+      apply(root.dataset.theme === 'light' ? 'light' : 'dark', false);
+      this.querySelector('button')?.addEventListener('click', () => {
+        apply(root.dataset.theme === 'light' ? 'dark' : 'light', true);
+      });
+    }
+  }
+  customElements.define('evalve-theme-toggle', EvalveThemeToggle);
+</script>
+
+<style>
+  evalve-theme-toggle { display: flex; align-items: center; gap: 0.5rem; }
+  .theme-toggle {
+    display: flex; align-items: center; padding: 0.625rem 0; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2);
+  }
+  .theme-toggle:hover { color: var(--sl-color-white); }
+  .theme-toggle span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .theme-toggle :global(svg) { font-size: 0.875rem; }
+  :global(:root[data-theme='dark']) .when-light,
+  :global(:root[data-theme='light']) .when-dark { display: none; }
+</style>

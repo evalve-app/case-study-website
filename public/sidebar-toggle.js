@@ -35,15 +35,12 @@
   addEventListener('DOMContentLoaded', () => {
     const toggles = [];
 
-    const select = document.querySelector('starlight-theme-select select');
-    if (select) {
-      select.closest('starlight-theme-select').append(badge(mod, '⇧', 'L'));
-      select.setAttribute('aria-keyshortcuts', `${isMac ? 'Meta' : 'Control'}+Shift+L`);
-      // Setting the select and firing `change` lets Starlight apply and store the theme itself.
-      toggles.push({ key: 'l', shift: true, run: () => {
-        select.value = root.dataset.theme === 'light' ? 'dark' : 'light';
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-      } });
+    // The header's theme toggle (src/components/overrides/ThemeToggle.astro). Clicking it switches and saves the theme.
+    const themeToggle = document.querySelector('header evalve-theme-toggle button');
+    if (themeToggle) {
+      themeToggle.closest('evalve-theme-toggle').append(badge(mod, '⇧', 'L'));
+      themeToggle.setAttribute('aria-keyshortcuts', `${isMac ? 'Meta' : 'Control'}+Shift+L`);
+      toggles.push({ key: 'l', shift: true, run: () => themeToggle.click() });
     }
 
     if (root.hasAttribute('data-has-sidebar')) {

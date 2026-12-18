@@ -213,7 +213,6 @@ kbd.hotkey {
 }
 kbd.hotkey:hover { opacity: 1; }
 kbd.hotkey kbd { font: inherit; }
-starlight-theme-select { display: flex; align-items: center; gap: 0.5rem; }
 @media (min-width: 50rem) {
   .sidebar-toggle {
     display: grid; place-items: center; position: fixed; z-index: 20;
