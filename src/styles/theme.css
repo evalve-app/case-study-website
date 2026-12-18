@@ -175,6 +175,9 @@
 
 /* Closing call to action: the label and the two buttons, centered. */
 .landing .block.closing { text-align: center; }
+/* Center the words, not the "//": the slashes hang to the left so they don't push "Get started" off center. */
+.landing .closing .label { position: relative; display: inline-block; }
+.landing .closing .label b { position: absolute; right: 100%; margin-right: 0.6em; }
 .landing .closing .cta { margin-top: 1.25rem; }
 
 /* Sections rise in as they scroll into view, where scroll timelines are supported. */
