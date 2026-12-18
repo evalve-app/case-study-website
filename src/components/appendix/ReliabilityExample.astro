@@ -1,99 +1,75 @@
 ---
-// A worked example of the Reliability Score (pass^k): each session's Runs, every group of k Runs, and the share of
-// groups where the session passed every Run. The last rows give the mean over the sessions and the plain pass rate.
-// Every number is worked out from `rows`, so the figure cannot disagree with its data.
+// A worked example of the Reliability Score (pass^k) for one session: its Runs, then every group of k Runs and
+// whether the session passed all of them. The score is the share of groups that did.
+// Every number is worked out from `runs`, so the figure cannot disagree with its data.
 import Mark from '../background/Mark.astro';
 
 interface Props {
-  rows: { session: string; runs: boolean[] }[];
+  runs: boolean[];
   k?: number;
 }
-const { rows, k = 2 } = Astro.props;
+const { runs, k = 2 } = Astro.props;
 
 // Every way to pick `size` Runs out of `n`, as lists of Run indexes: for 3 Runs and k = 2, [0,1], [0,2], [1,2].
 const groupsOf = (n: number, size: number, from = 0): number[][] =>
   size === 0 ? [[]] : Array.from({ length: n - from }, (_, i) => from + i).flatMap((i) => groupsOf(n, size - 1, i + 1).map((rest) => [i, ...rest]));
 const percent = (share: number) => `${Math.round(100 * share)}%`;
-const runsText = (group: number[]) => `Runs ${group.map((i) => i + 1).join(' and ')}`;
 
-const sessions = rows.map(({ session, runs }) => {
-  const groups = groupsOf(runs.length, k).map((group) => ({ group, counts: group.every((i) => runs[i]) }));
-  const counted = groups.filter((g) => g.counts).length;
-  return { session, runs, groups, counted, score: counted / groups.length };
-});
-const mean = sessions.reduce((sum, s) => sum + s.score, 0) / sessions.length;
-const answers = rows.flatMap((row) => row.runs);
-const passed = answers.filter(Boolean).length;
-const groupWord = k === 2 ? 'Pairs' : 'Groups';
+const groups = groupsOf(runs.length, k).map((group) => ({ group, counts: group.every((i) => runs[i]) }));
+const counted = groups.filter((g) => g.counts).length;
+const passed = runs.filter(Boolean).length;
+const pair = k === 2;
 ---
 <figure class="reliability not-content">
+  <div class="session">
+    <span class="tries">{runs.map((pass, i) => <span class="try">Run {i + 1} <Mark pass={pass} /></span>)}</span>
+    <span class="rate">Pass rate <strong>{percent(passed / runs.length)}</strong></span>
+  </div>
   <table>
     <thead>
-      <tr><th scope="col">Session</th><th scope="col">Runs</th><th scope="col">{groupWord} of Runs</th><th scope="col">Score</th></tr>
+      <tr><th scope="col">{pair ? 'Pair' : 'Group'} of Runs</th><th scope="col">Results</th><th scope="col">{pair ? 'Both' : 'All'} passed?</th></tr>
     </thead>
     <tbody>
-      {sessions.map(({ session, runs, groups, counted, score }) => (
+      {groups.map(({ group, counts }) => (
         <tr>
-          <th scope="row">{session}</th>
-          <td><span class="tries">{runs.map((pass) => <Mark pass={pass} />)}</span></td>
-          <td>
-            <span class="groups">
-              {groups.map(({ group, counts }) => (
-                <span class:list={['group', { counts }]}>
-                  <span class="label" aria-hidden="true">{group.map((i) => i + 1).join('+')}</span>
-                  <span class="sr-only">{runsText(group)}:</span>
-                  {group.map((i) => <Mark pass={runs[i]} />)}
-                  <span class="sr-only">{counts ? 'counts' : 'does not count'}</span>
-                </span>
-              ))}
-            </span>
-          </td>
-          <td class="score"><strong>{percent(score)}</strong><small>{counted} of {groups.length}</small></td>
+          <th scope="row">Runs {group.map((i) => i + 1).join(' and ')}</th>
+          <td><span class="tries">{group.map((i) => <Mark pass={runs[i]} />)}</span></td>
+          <td><span class:list={['answer', { counts }]}>{counts ? 'Yes' : 'No'}</span></td>
         </tr>
       ))}
     </tbody>
     <tfoot>
-      <tr class="total">
-        <th scope="row" colspan="3">Reliability Score<small>The average of the {sessions.length} session scores</small></th>
-        <td class="score"><strong>{percent(mean)}</strong></td>
-      </tr>
-      <tr class="rate">
-        <th scope="row" colspan="3">Pass rate<small>{passed} of {answers.length} answers passed</small></th>
-        <td class="score"><strong>{percent(passed / answers.length)}</strong></td>
+      <tr>
+        <th scope="row" colspan="2">Reliability Score<small>{counted} of {groups.length} {pair ? 'pairs' : 'groups'}</small></th>
+        <td><strong>{percent(counted / groups.length)}</strong></td>
       </tr>
     </tfoot>
   </table>
 </figure>
 
 <style>
-  .reliability { margin: 1.5rem 0; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; }
-  table { display: table; width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); line-height: 1.35; }
-  th, td { padding: 0.7rem 1rem; text-align: left; vertical-align: middle; }
+  .reliability { max-width: 30rem; margin: 1.5rem 0; border: 1px solid var(--border-border); border-radius: var(--radius-xl); background: var(--surface-card); box-shadow: var(--shadow-xs); overflow: hidden; font-size: var(--sl-text-sm); line-height: 1.35; }
+  .session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.8rem 1rem; }
+  .tries { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+  .session .tries { gap: 0.4rem 1rem; }
+  .try { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+  .rate { color: var(--text-muted-foreground); }
+  .rate strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  table { display: table; width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.6rem 1rem; text-align: left; vertical-align: middle; border-top: 1px solid var(--border-border); }
   thead th { background: var(--fig-result); color: var(--fig-result-on); font-weight: 600; }
   tbody th { font-weight: 500; }
-  tr + tr :is(th, td), :is(tbody, tfoot) tr:first-child :is(th, td) { border-top: 1px solid var(--border-border); }
-  small { display: block; font-size: var(--sl-text-xs); font-weight: 400; color: var(--text-muted-foreground); }
+  /* Orange is only on a failed Run. A pair that does not count is grey. */
+  .answer { display: inline-block; min-width: 2.6rem; padding: 0.15rem 0.55rem; border-radius: 999px; text-align: center; font-weight: 600; color: var(--text-foreground); background: var(--surface-sidebar-accent); }
+  .answer.counts { color: var(--fig-pass-on); background: var(--fig-pass); }
 
-  .tries, .groups { display: inline-flex; gap: 0.3rem; }
-  .groups { flex-wrap: wrap; gap: 0.4rem; }
-  /* A group counts only when every Run in it passed. The marks show it too, so the tint is not the only sign. */
-  .group { display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.2rem 0.4rem 0.2rem 0.5rem; border: 1px solid transparent; border-radius: 999px; background: var(--surface-sidebar-accent); }
-  .group.counts { background: var(--tint-primary-15); border-color: var(--fig-pass); }
-  .group :global(.mark) { width: 1.1rem; height: 1.1rem; }
-  .group :global(.mark svg) { width: 10px; height: 10px; }
-  .label { margin-right: 0.15rem; font-family: var(--font-mono); font-size: var(--sl-text-xs); color: var(--text-muted-foreground); }
-
-  .score { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .score strong { font-weight: 600; }
+  tfoot :is(th, td) { background: var(--tint-primary-15); }
   tfoot th { font-weight: 600; }
-  .total :is(th, td) { background: var(--tint-primary-15); }
-  .total .score strong { font-size: var(--sl-text-base); }
-  .rate :is(th, strong) { font-weight: 500; color: var(--text-muted-foreground); }
+  tfoot small { display: block; font-size: var(--sl-text-xs); font-weight: 400; color: var(--text-muted-foreground); }
+  tfoot strong { font-size: var(--sl-text-base); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 40rem) {
-    th, td { padding: 0.6rem 0.4rem; font-size: var(--sl-text-xs); }
-    .tries { gap: 0.15rem; }
-    .tries :global(.mark) { width: 1.15rem; height: 1.15rem; }
-    .groups { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .session, th, td { padding-inline: 0.75rem; }
   }
 </style>
