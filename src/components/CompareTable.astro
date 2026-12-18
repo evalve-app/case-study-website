@@ -8,8 +8,18 @@
 //   | **Row** | ... | ... |
 //
 //   </CompareTable>
+//
+// With `summary`, the table is closed until the reader opens it, and `summary` is the line they click.
+interface Props {
+  summary?: string;
+}
+const { summary } = Astro.props;
 ---
-<div class="compare-table"><slot /></div>
+{summary ? (
+  <details class="compare"><summary>{summary}</summary><div class="compare-table"><slot /></div></details>
+) : (
+  <div class="compare-table"><slot /></div>
+)}
 
 <style>
   .compare-table { margin-top: 1rem; }
@@ -20,4 +30,6 @@
   }
   .compare-table :global(:is(th, td):first-child) { padding-inline-start: 0; white-space: nowrap; }
   .compare-table :global(:is(th, td):last-child) { padding-inline-end: 0; }
+  /* Paper can't be clicked, so print the table too. */
+  @media print { .compare::details-content { content-visibility: visible; block-size: auto; } }
 </style>

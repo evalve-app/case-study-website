@@ -47,8 +47,9 @@
 .archmap .ah { fill: var(--text-muted-foreground); }
 .archmap .el { stroke: var(--zf); font: 500 12px var(--font-sans); fill: var(--text-secondary-foreground); paint-order: stroke; stroke-width: 6px; stroke-linejoin: round; }
 .archmap .el.mono { font-family: var(--font-mono); }
-.archmap .bg circle { fill: var(--fig-result); stroke: var(--surface-card); stroke-width: 1.5; }
-.archmap .bg text { font: 700 13px var(--font-sans); fill: var(--fig-result-on); }
+/* Step numbers are the diagrams' orange accent, like the pins on the roadmap. */
+.archmap .bg circle { fill: var(--brand-accent); stroke: var(--surface-card); stroke-width: 1.5; }
+.archmap .bg text { font: 700 13px var(--font-sans); fill: #0f172a; }
 
 /* Steps: the current step's pieces light up, everything else dims */
 .archmap .nd.on > rect, .archmap .nd.on > path, .archmap .nd.on > ellipse, .archmap .nd.on > polygon { stroke: var(--fig-session); stroke-width: 2.5; fill: var(--am-on); }

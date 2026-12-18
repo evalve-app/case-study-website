@@ -1,0 +1,71 @@
+---
+// What Evalve adds to Kitaru, at a glance: eight blue tiles sitting on one grey Kitaru bar.
+// The row-by-row detail is in the table under it (architecture.mdx). `line` may contain <code>.
+import Icon from './workflow/Icon.astro';
+
+const adds = [
+  { icon: 'rocket', title: 'One-command deploy', line: '<code>evalve up</code>, into your AWS account' },
+  { icon: 'repeat', title: 'The Loop', line: 'Experiments chained until the target' },
+  { icon: 'verdict', title: 'Reliability Score', line: 'Repeated Runs, a confirmed winner' },
+  { icon: 'coin', title: 'Spend limits', line: 'Checked before every Run' },
+  { icon: 'server', title: 'On-demand compute', line: 'A Fargate container per Loop' },
+  { icon: 'box', title: 'Agent images', line: 'Built from one commit' },
+  { icon: 'code', title: 'Loop tools and pages', line: 'In the MCP and the dashboard' },
+  { icon: 'pr', title: 'Draft PR', line: 'The winning prompt, ready to review' },
+];
+---
+<figure class="chart evalve-adds not-content" aria-label="Eight things Evalve adds on top of Kitaru">
+  <p class="label">Evalve adds</p>
+  <ul role="list">
+    {adds.map(({ icon, title, line }) => (
+      <li>
+        <span class="icon"><Icon name={icon} /></span>
+        <span class="plus" aria-hidden="true">+</span>
+        <b>{title}</b>
+        <span class="line" set:html={line} />
+      </li>
+    ))}
+  </ul>
+  <div class="base">
+    <span class="label">Built on</span>
+    <p><b>Kitaru</b><span>Records, replays and evaluates agent sessions</span></p>
+  </div>
+</figure>
+
+<style>
+  .evalve-adds { font-size: var(--sl-text-sm); line-height: 1.4; }
+  p { margin: 0; }
+  .label { font-family: var(--font-mono); font-size: var(--sl-text-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+  .evalve-adds > .label { margin-bottom: 0.6rem; color: var(--brand-primary); font-weight: 600; }
+
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  li {
+    position: relative; display: flex; flex-direction: column; gap: 0.2rem; margin: 0; padding: 0.75rem;
+    background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface-card));
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 35%, var(--surface-card));
+    border-radius: var(--radius-lg);
+  }
+  .icon {
+    display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.35rem;
+    background: var(--brand-primary); color: var(--text-primary-foreground); border-radius: var(--radius-md);
+  }
+  .icon :global(svg) { width: 1.25rem; height: 1.25rem; }
+  /* An orange plus on each tile: the page's accent colour, and it says "added". */
+  .plus { position: absolute; top: 0.55rem; right: 0.7rem; color: var(--brand-accent); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+  li b { color: var(--text-foreground); font-weight: 650; line-height: 1.25; }
+  .line { color: var(--text-secondary-foreground); font-size: var(--sl-text-xs); }
+  .line :global(code) { font-family: var(--font-mono); font-size: 0.95em; }
+
+  /* Kitaru is the one grey block under the eight blue ones. */
+  .base {
+    display: flex; align-items: baseline; gap: 0.4rem 1rem; flex-wrap: wrap; margin-top: 0.6rem; padding: 0.7rem 0.75rem;
+    background: var(--surface-secondary); border: 1px solid var(--border-border); border-radius: var(--radius-lg);
+    color: var(--text-muted-foreground);
+  }
+  .base p { display: flex; align-items: baseline; gap: 0.2rem 0.6rem; flex-wrap: wrap; }
+  .base b { color: var(--text-secondary-foreground); font-weight: 650; }
+
+  @media (max-width: 40rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
