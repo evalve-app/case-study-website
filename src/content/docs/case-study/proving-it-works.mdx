@@ -9,17 +9,17 @@ import NewSessionResults from '../../../components/results/NewSessionResults.ast
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import DetailList from '../../../components/DetailList.astro';
 
-We tested it on StudyBot. Our team reviewed 60 real StudyBot sessions on four tricky JavaScript topics: promises, closures, `this`, and copying objects.
+We tested it on StudyBot. StudyBot is a demo, so we wrote 60 questions on four tricky JavaScript topics: promises, closures, `this`, and copying objects. We asked StudyBot each one and recorded the sessions.
 
 We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
-:::note[What is pass²?]
-It's our reliability score. Out of three tries, we look at every pair of tries and ask: did both pass? Three passes scores 1. Two passes scores ⅓. One or zero scores 0. So a session only scores well if StudyBot gets it right again and again.
-:::
+Every score on this page is a Reliability Score, also written pass². A session only scores well if StudyBot gets it right in Run after Run. [How Evalve Works](../how-evalve-works/#start-with-the-agent-as-it-is-today) explains how we calculate it.
 
 ## Which coding agent drives best?
 
-A Loop needs a coding agent to suggest each change. We tested five coding agents on the same 30 Loop sessions with the same judge and 99% target.
+A Loop needs a coding agent to suggest each change. We tested five coding agents on the same 30 Loop sessions with the same judge, budget and 99% target. We set the 99% target ourselves. It is higher than the target that even High Rigor would have set.
+
+For each test, the coding agent ran on one of our laptops. Evalve ran in our AWS account, where it replayed the 30 Loop sessions three times for every Experiment.
 
 <AgentCompare />
 
@@ -31,7 +31,7 @@ One great score could still be luck. Experiment 5 had to qualify across three Ru
 
 <RunsGrid />
 
-On the Loop sessions, that's 62.2 points above the control's 37.8%.
+Both sets of Runs scored 100%. The Control scored 37.8%, so that’s a gain of 62.2 points.
 
 ## Testing on new sessions
 
@@ -45,11 +45,11 @@ We replayed the 30 new sessions with the original StudyBot and the version with 
 
 <NewSessionResults />
 
-On the new sessions, the winning version passed 87 of its 90 answers (96.7%), with 28, 30 and 29 passes across the three Runs. Its reliability score was 94.4% because it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
+On the new sessions, the winning version passed 87 of its 90 answers (96.7%), with 28, 30 and 29 passes across the three Runs. Its Reliability Score was 94.4% because it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
 
 Nobody on our team wrote the winning changes. Opus proposed them over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
 
-Each Experiment tests one change. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
+Each Experiment tests one change, and each one builds on an earlier Experiment. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
 
 Together, those changes more than doubled StudyBot's reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
 
