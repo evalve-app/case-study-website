@@ -86,7 +86,7 @@ It starts with one command. Your AWS or sys admin runs `evalve up`, which shows 
 <Decision
   question="Why put three services on one EC2 instance?"
   instead="A separate server, or an always-on Fargate service, for the Evalve backend."
-  cost="All the eggs are in one basket. If the instance goes down, the dashboard, Kitaru and every Loop wait for it to come back."
+  cost="The instance is a single point of failure. If it goes down, the dashboard, Kitaru and every Loop wait for it to come back."
 >
 
 Evalve is built for a small team, and its backend mostly answers short requests. That's not enough work to justify paying for a second server and the networking between them. With the example sizes in our guide, the whole deployment costs [about $36 a month](../../guides/admins/before-you-install/#what-evalve-costs) before any Loops run.
@@ -159,7 +159,7 @@ An Experiment only changes the system prompt or the model, and Evalve swaps that
 
 ## Runtime
 
-Now for the fun part. When a Loop starts, the Evalve backend starts a container from your agent image on Fargate, an AWS service that runs containers without a server for you to manage. This is where your sessions get replayed and scored.
+When a Loop starts, the Evalve backend starts a container from your agent image on Fargate, an AWS service that runs containers without a server for you to manage. This is where your sessions get replayed and scored.
 
 Two services share the work. The **Kitaru server** looks after sessions and Replays: it stores the recorded sessions, hands Replays to the workers that run them, and keeps the results. The **Evalve backend** looks after the Loop: it holds the state and rules, starts and stops the container, and uses Kitaru's results to check whether each change really improves the agent.
 
