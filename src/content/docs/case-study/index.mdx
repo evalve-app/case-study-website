@@ -23,7 +23,7 @@ Evalve is a self-hosted tool that runs those checks for you. It tests one change
 
 Developers build AI agents, programs that answer customers, write code or carry out tasks on their own. Before people rely on an agent, its developers need to know where it makes mistakes.
 
-StudyBot is a demo chat assistant that we built to tutor students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](./proving-it-works/).
+StudyBot is a demo AI agent that we built to tutor students in JavaScript. We’ll follow one of its answers through this section. The examples are simplified, and the real results are in [Proving it Works](./proving-it-works/).
 
 ## Sessions
 
@@ -82,7 +82,7 @@ The simplest eval is a rule in code. It’s **deterministic**, so the same answe
   ]}
 />
 
-The second answer passes, but its reason is still wrong. We only know that because a person read it.
+The second answer passes the rule, even though its explanation is wrong. A person reading it would catch that; the rule can’t.
 
 That’s why **human review** comes first. Reading sessions yourself shows you the ways your agent fails, called its **failure modes**. Those tell you which evals to write.
 
@@ -165,7 +165,7 @@ Only the prompt differs between the two columns. The original prompt passed once
 
 ## Experiments
 
-A change that fixes one question can break another. An **Experiment** tests one change on a group of recorded sessions, usually several times each.
+An **Experiment** tests one change on a group of recorded sessions, usually several times each. That verifies whether the change helps reliably without making other answers worse.
 
 | | Replay eval | Experiment |
 | --- | --- | --- |
