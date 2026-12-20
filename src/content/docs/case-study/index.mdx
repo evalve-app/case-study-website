@@ -17,7 +17,7 @@ import PassGrid from '../../../components/background/PassGrid.astro';
 import HumanReview from '../../../components/background/HumanReview.astro';
 import OutputCompare from '../../../components/background/OutputCompare.astro';
 
-AI agents can be confidently wrong, and if you ask the same question again, the very same agent might get it right, which makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more consistently. You also have to check that it still handles the requests it was already good at answering.
+AI agents can be confidently wrong, and if you ask the same question again, the very same agent might get it right, which makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets that better answer reliably. You also have to check that the change didn't make its answers to other questions worse.
 
 Evalve is a self-hosted tool that runs those checks for you. It tests one change at a time, to see whether the agent gets better across a range of recorded interactions.
 
