@@ -19,7 +19,7 @@ The current workflow for iterating through Experiments is a very manual process 
 
 ### Today's replay-based eval workflow
 
-Here’s what an engineer does each time they want to test a change *by hand*.
+Each time an engineer tests a change *by hand*, they do four things.
 
 <DetailList>
 
@@ -32,7 +32,7 @@ Here’s what an engineer does each time they want to test a change *by hand*.
 
 <ManualWorkflow />
 
-After each round, the engineer has to look through the results and decide whether to keep the change, revise it, or try something else. Every new idea for a change means crafting a new experiment *yourself*, replaying the same sessions, grading the answers, and *manually* reviewing the results again. The work adds up with each round, and it can take a while to find a fix you trust.
+After each round, the engineer has to look through the results and decide whether to keep the change, revise it, or try something else. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
 
 <RoundLog />
 
@@ -40,20 +40,18 @@ For our StudyBot, an engineer collects the recorded sessions where the answer wa
 
 They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need.
 
-They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate. 
-
-They do this check again, because a pass on one replay might just be luck.
+They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate.
 
 ### The problem with manual Experiments
 
-Even after all that manual work, the engineer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the engineer has to replay every session several times. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
+Even after all that manual work, the engineer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the engineer has to replay every session several times.
 
 So teams pay for it in two ways:
 
 <DetailList>
 
-- **Fewer attempts:** Teams get fewer tries at improving an agent.
-- **Settling early:** Many give up early, or ship an agent that only looks good enough.
+- Teams get fewer tries at improving an agent.
+- Many give up early, or ship an agent that only looks good enough.
 
 </DetailList>
 

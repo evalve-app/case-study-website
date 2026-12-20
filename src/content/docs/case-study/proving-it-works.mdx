@@ -9,7 +9,7 @@ import NewSessionResults from '../../../components/results/NewSessionResults.ast
 import JudgeGrid from '../../../components/results/JudgeGrid.astro';
 import DetailList from '../../../components/DetailList.astro';
 
-We tested it on StudyBot. StudyBot is a demo, so we wrote 60 questions on four tricky JavaScript topics: promises, closures, `this`, and copying objects. We asked StudyBot each one and recorded the sessions.
+We tested Evalve on StudyBot, our JavaScript tutor. StudyBot is a demo, so we wrote 60 questions on four tricky topics: promises, closures, `this`, and copying objects. We asked StudyBot each one and recorded the sessions.
 
 We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
@@ -27,7 +27,7 @@ Opus and Neon both reached 100%. Luna finished next at 96.7%, followed by Astra 
 
 ## Confirming the winner
 
-One great score could still be luck. Experiment 5 had to qualify across three Runs, then confirm the result across three more. Each Run replayed all 30 Loop sessions.
+Experiment 5 had to qualify across three Runs, then confirm the result across three more. Each Run replayed all 30 Loop sessions.
 
 <RunsGrid />
 
@@ -47,7 +47,7 @@ We replayed the 30 new sessions with the original StudyBot and the version with 
 
 On the new sessions, the winning version passed 87 of its 90 answers (96.7%), with 28, 30 and 29 passes across the three Runs. Its Reliability Score was 94.4% because it counts pairs of tries where *both* passed, and that happened in 85 of 90 pairs.
 
-Nobody on our team wrote the winning changes. Opus proposed them over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
+Opus proposed every winning change over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
 
 Each Experiment tests one change, and each one builds on an earlier Experiment. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
 

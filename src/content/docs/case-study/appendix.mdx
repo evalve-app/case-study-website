@@ -11,7 +11,7 @@ import ReliabilityExample from '../../../components/appendix/ReliabilityExample.
 
 An agent can pass a session once and fail it the next time. The Reliability Score, also written pass<sup>k</sup>, only gives credit for passes that repeat.
 
-Here is one StudyBot session, replayed in three Runs. It passed twice, so its pass rate is 67%. The Reliability Score looks at the Runs two at a time, and a pair counts only if both Runs passed.
+The example below is one StudyBot session, replayed in three Runs. It passed twice, so its pass rate is 67%. The Reliability Score looks at the Runs two at a time, and a pair counts only if both Runs passed.
 
 <ReliabilityExample runs={[true, false, true]} />
 
@@ -23,7 +23,7 @@ The "two" in "two at a time" is the *k* in pass<sup>k</sup>. In a Loop, the [Rig
 
 ## Detailed Architecture Diagram
 
-Here it is: the three [Architecture](../architecture/) diagrams in one picture, plus the details they leave out, like logs, secrets and everything outside AWS.
+This diagram puts the three [Architecture](../architecture/) diagrams in one picture and adds the details they leave out, like logs, secrets and everything outside AWS.
 
 <ArchDiagram name="full-map" label="Every component of Evalve. The developer's laptop has a browser, a coding agent with the Evalve MCP, git and Docker or Podman. The sys admin's laptop has the Evalve CLI. The team's AWS account has an EC2 instance with Caddy, the dashboard files, the Kitaru server and the Evalve backend, plus Fargate containers, two databases in Amazon RDS, Secrets Manager, ECR, CloudWatch Logs and S3. Outside AWS are the release downloads, the LLM price catalog, the model providers and GitHub. The list below describes how they connect." />
 
@@ -77,13 +77,13 @@ Evalve is *not* for you if:
 
 <DetailList>
 
-- **Single-session debugging:** you need to debug why one session failed.
+- you need to debug why one session failed.
 
-- **No trusted evals:** you don't have evals you trust yet.
+- you don't have evals you trust yet.
 
-- **Production scale or compliance:** you need a deployment built for production scale or compliance.
+- you need a deployment built for production scale or compliance.
 
-- **No AWS account or operator:** you can't get an AWS account and someone to run the deployment.
+- you can't get an AWS account and someone to run the deployment.
 
 </DetailList>
 

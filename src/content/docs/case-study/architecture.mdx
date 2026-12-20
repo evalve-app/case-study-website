@@ -14,7 +14,7 @@ Evalve is built on [Kitaru](../../glossary/#kitaru), an open-source engine that 
 
 Two terms before we go on. **Your app** is the [AI product you're improving](../../glossary/#agent), like StudyBot. The **coding agent** is the developer's AI coding tool, such as Claude Code or Cursor.
 
-Evalve turns Kitaru into something a team can deploy and leave running. Here's what it adds:
+Evalve turns Kitaru into something a team can deploy and leave running. The graphic below shows what it adds.
 
 <EvalveAdds />
 
@@ -63,7 +63,7 @@ We'll take it one piece at a time: the deployment, your agent's image, then a ru
 
 ## Deploying Evalve
 
-It starts with one command. Your AWS or sys admin runs `evalve up`, which shows the AWS account, region and resources it's about to create and asks for confirmation. Then the Evalve CLI builds everything you see inside the AWS account below.
+Your sys admin runs `evalve up` from their laptop. It shows the AWS account, region and resources it's about to create and asks for confirmation. Then the Evalve CLI builds everything you see inside the AWS account below.
 
 <ArchDiagram name="deployment" label="The sys admin's Evalve CLI creates the deployment in the team's AWS account. On the developer's laptop, the coding agent and the browser showing the dashboard connect to Caddy on one EC2 instance, which routes to the Kitaru server and the Evalve backend. Each has its own database in Amazon RDS. The backend starts and stops Fargate containers, which pull agent images from Amazon ECR." />
 
@@ -228,6 +228,6 @@ Your agent has to reach its model provider over the internet. Doing that from a 
 {/* The recording is public/demo/loop-demo.mp4. The poster, public/demo/loop-demo.jpg, is its frame at 60 seconds. */}
 ## See it run
 
-Here's all of it working together: one Loop on StudyBot, from the Control to the winner, sped up to fit in a minute and a half.
+This recording shows all of it working together: one Loop on StudyBot, from the Control to the winner, sped up to fit in a minute and a half.
 
 <DemoVideo src="/demo/loop-demo.mp4" poster="/demo/loop-demo.jpg" width={1440} height={900} label="A screen recording of one Loop on StudyBot in the Evalve dashboard. Experiments run one after another, at 6x speed. The Reliability Score climbs from 24% for the Control to 100% for Experiment 9, which is confirmed as the winner. The developer then compares the winner with the Control and reads the change to the system prompt." caption="One Loop on StudyBot. The Experiments play at 6x speed." />

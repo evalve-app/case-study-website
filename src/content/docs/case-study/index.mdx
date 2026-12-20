@@ -17,9 +17,9 @@ import PassGrid from '../../../components/background/PassGrid.astro';
 import HumanReview from '../../../components/background/HumanReview.astro';
 import OutputCompare from '../../../components/background/OutputCompare.astro';
 
-AI agents can be confidently wrong, and if you ask the same question again, the very same agent might get it right. That’s what makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more often. You also have to check that it still handles the requests it was already good at.
+AI agents can be confidently wrong, and if you ask the same question again, the very same agent might get it right, which makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets it right more consistently. You also have to check that it still handles the requests it was already good at answering.
 
-Evalve is a self-hosted tool that runs those tests for you. It checks one change at a time, to see whether the agent gets better across a range of recorded interactions.
+Evalve is a self-hosted tool that runs those checks for you. It tests one change at a time, to see whether the agent gets better across a range of recorded interactions.
 
 Developers build AI agents, programs that answer customers, write code or carry out tasks on their own. Before people rely on an agent, its developers need to know where it makes mistakes.
 
@@ -50,7 +50,7 @@ A **recorded session** captures an interaction, including what the user asked an
   </Fragment>
 </ChatSession>
 
-StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. Here’s that session as a diagram, which we’ll add to as we go.
+StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. The diagram below shows that session, and we’ll add to it as we go.
 
 <FlowStrip
   frame="Recorded session"
@@ -71,7 +71,7 @@ An **eval** is a test you write to check whether an agent’s response meets you
   { icon: 'verdict', name: 'Pass or fail', isNew: true },
 ]} />
 
-The simplest eval is a rule in code. It’s **deterministic**, so the same answer always gets the same verdict. This one looks for the right output.
+The simplest eval is a rule in code. It’s **deterministic**, so the same answer always gets the same verdict. This one checks that the answer contains `[0, 1, 2]`.
 
 <EvalCheck
   name="Code rule"
@@ -110,7 +110,7 @@ A person can’t read every answer, though. An **LLM-as-judge** is another large
   ]}
 />
 
-Judges are **non-deterministic**. They can give the same answer a different verdict the next time. Here’s how each type of eval grades that second answer.
+Judges are **non-deterministic**. They can give the same answer a different verdict the next time. The figure below shows how each type of eval grades that second answer.
 
 <EvalTypes
   answer="It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>."
@@ -180,7 +180,7 @@ A change that fixes one question can break another. An **Experiment** tests one 
   { icon: 'grid', name: 'Grid of results', isNew: true },
 ]} />
 
-Here’s the same grid with three more sessions.
+The grid below adds three more sessions.
 
 <PassGrid rows={[
   { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
