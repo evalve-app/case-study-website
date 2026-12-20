@@ -10,18 +10,21 @@ interface Props {
   src: string;
   /** Path of the image shown before the video plays. */
   poster?: string;
+  /** Size of the recording in pixels. The browser uses it to keep the space before the file loads. */
+  width?: number;
+  height?: number;
   /** What the video shows, for screen readers. */
   label: string;
   /** Text under the video. */
   caption?: string;
 }
-const { src, poster, label, caption } = Astro.props;
+const { src, poster, width, height, label, caption } = Astro.props;
 // Checked when the site is built, which always runs from the repo root.
 const ready = existsSync(join(process.cwd(), 'public', src));
 ---
 <figure class="chart demo-video">
   {ready ? (
-    <video controls muted playsinline preload="metadata" poster={poster} aria-label={label}>
+    <video controls muted playsinline preload="metadata" poster={poster} width={width} height={height} aria-label={label}>
       <source src={src} type="video/mp4" />
     </video>
   ) : (
