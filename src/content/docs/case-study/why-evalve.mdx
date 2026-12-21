@@ -17,20 +17,20 @@ Every new idea for an agent change means another Experiment to test that change.
 
 ### Today’s replay-based eval workflow
 
-Each time an engineer tests a change *by hand*, they do four things.
+Each time you test a change *by hand*, you do four things.
 
 <DetailList>
 
-1. **Create an Experiment:** An Experiment tests one change, like an edit to the system prompt. The engineer first measures the agent as it is today, so there’s a baseline to compare against.
-2. **Replay:** They feed the recorded inputs from each session back to the agent with the change in place, and collect its new responses.
-3. **Evaluate:** They run the evals on the new responses to see which sessions passed and which failed.
-4. **Diagnose:** They work out why the agent failed, then decide what to change next.
+1. **Create an Experiment:** An Experiment tests one change, like an edit to the system prompt. You first measure the agent as it is today, so there’s a baseline to compare against.
+2. **Replay:** You feed the recorded inputs from each session back to the agent with the change in place, and collect its new responses.
+3. **Evaluate:** You run the evals on the new responses to see which sessions passed and which failed.
+4. **Diagnose:** You work out why the agent failed, then decide what to change next.
 
 </DetailList>
 
 <ManualWorkflow />
 
-After each round, the engineer has to look through the results and decide whether to keep the change, revise it, or try something else. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
+After each round, you have to look through the results and decide whether to keep the change, revise it, or try something else. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
 
 <RoundLog />
 

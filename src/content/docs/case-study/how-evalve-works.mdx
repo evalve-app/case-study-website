@@ -40,13 +40,13 @@ Once the Control is done and the evals have scored all the Replays, we use those
 
 With the Control in place, Evalve can set the target for how much the agent should improve. The target is the score that an Experiment has to reach to count as a winner.
 
-Developers decide how high that target is by choosing a **Rigor**: Low, Medium or High. Rigor reflects how much evidence developers want before they trust a change. A higher Rigor sets a higher target and replays the cohort more times. We call each Replay of the whole cohort a **Run**.
+You decide how high that target is by choosing a **Rigor**: Low, Medium or High. Rigor reflects how much evidence you want before you trust a change. A higher Rigor sets a higher target and replays the cohort more times. We call each Replay of the whole cohort a **Run**.
 
 <SetTarget />
 
 ## Test one change at a time
 
-The developer’s coding agent studies StudyBot’s failed sessions and proposes one change to the prompt or model per Experiment. We stick to one change so that if the score moves, we know why. For example, the coding agent might notice that StudyBot answers before tracing the code, and decide to add a line to the prompt telling it to walk through the code first.
+The coding agent studies StudyBot’s failed sessions and proposes one change to the prompt or model per Experiment. We stick to one change so that if the score moves, we know why. For example, the coding agent might notice that StudyBot answers before tracing the code, and decide to add a line to the prompt telling it to walk through the code first.
 
 <ProposeChange />
 
@@ -60,7 +60,7 @@ Evalve then replays the whole cohort with that change, runs the same evals on th
 
 If the new score is below the target, the coding agent uses the results to decide what to try next, and a new Experiment begins. This repeats until an Experiment hits the target or the Loop reaches one of its limits.
 
-These limits are safeguards developers set before the Loop starts, so it can’t keep running forever. They decide how many Experiments can run and how much the Loop can spend. If the Loop reaches a limit before hitting the target, developers can still see the highest-scoring Experiment and every change that was tried.
+These limits are safeguards you set before the Loop starts, so it can’t keep running forever. You decide how many Experiments can run and how much the Loop can spend. If the Loop reaches a limit before hitting the target, you can still see the highest-scoring Experiment and every change that was tried.
 
 ## Confirm the winner
 
@@ -70,9 +70,9 @@ One good score could be luck. So when an Experiment hits the target, Evalve repl
 
 ## Review the change
 
-Once there’s a winner, the next decision belongs to the developers. The Loop only tests changes in Replays, so the original agent hasn’t changed at all.
+Once there’s a winner, the next decision is yours. The Loop only tests changes in Replays, so the original agent hasn’t changed at all.
 
-If draft PRs are turned on, the coding agent automatically opens one with the winning system prompt. Developers can see exactly what would change, then decide whether to merge it. A draft PR only changes the prompt, so if the winner uses a new model, developers can make that change manually.
+If draft PRs are turned on, the coding agent automatically opens one with the winning system prompt. You can see exactly what would change, then decide whether to merge it. A draft PR only changes the prompt, so if the winner uses a new model, you can make that change manually.
 
 <DraftPR />
 
