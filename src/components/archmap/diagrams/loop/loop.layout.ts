@@ -9,7 +9,7 @@ export default {
   box: [832, 712], minw: 640,
   z: [
     { x: 276, y: 12, w: 544, h: 688, t: 'AWS infra', v: 'i', st: '' },
-    { x: 12, y: 48, w: 248, h: 636, t: 'Coding agent, on your laptop', v: 's', st: '12345' },
+    { x: 12, y: 48, w: 248, h: 636, t: 'Coding agent, on a laptop', v: 's', st: '12345' },
     { x: 292, y: 48, w: 248, h: 636, t: 'Evalve backend', v: 'e', st: '12345' },
     { x: 556, y: 48, w: 248, h: 636, t: 'Kitaru', v: 'r', st: '13' },
   ],

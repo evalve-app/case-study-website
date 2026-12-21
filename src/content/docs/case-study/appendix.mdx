@@ -1,6 +1,6 @@
 ---
 title: Appendix
-description: How the Reliability Score is worked out, every component of Evalve in one diagram, and how to tell if Evalve is for you.
+description: How the Reliability Score is worked out, every component of Evalve in one diagram, and who Evalve is for.
 ---
 
 import ArchDiagram from '../../../components/archmap/ArchDiagram.astro';
@@ -29,9 +29,9 @@ This diagram puts the three [Architecture](../architecture/) diagrams in one pic
 
 <DetailList>
 
-1. **The developer’s laptop** is where you start Loops, follow along and build your agent image.
+1. **The developer’s laptop** is where the developer starts Loops, follows along and builds the agent image.
 
-   When a Loop passes, your coding agent can open a draft PR *(if you opted in)*, using your own GitHub login.
+   When a Loop passes, the coding agent can open a draft PR *(if draft PRs are turned on)*, using the developer’s own GitHub login.
 
 2. **The sys admin’s laptop** runs the Evalve CLI.
 
@@ -43,7 +43,7 @@ This diagram puts the three [Architecture](../architecture/) diagrams in one pic
 
 4. **Fargate containers** do the replaying.
 
-   They claim Replays, run your agent and the evaluators, and send their logs to CloudWatch.
+   They claim Replays, run the agent and the evaluators, and send their logs to CloudWatch.
 
 5. **The other AWS services** hold everything that has to outlive a container or the EC2 instance.
 
@@ -55,34 +55,34 @@ This diagram puts the three [Architecture](../architecture/) diagrams in one pic
 
 </DetailList>
 
-## Is Evalve for you?
+## Who Evalve is for
 
 ### Trade-offs
 
-Each row is a benefit Evalve gives you and the cost that comes with it.
+Each row is a benefit of Evalve and the cost that comes with it.
 
 | Benefit | Cost |
 | --- | --- |
-| **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
-| **Moves a whole cohort in the right direction.** Evalve improves the score across a whole cohort, not one session at a time. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
-| **Automation after your team’s taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
-| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and a sys admin, and the sys admin owns the deployment. |
+| **More attempts with no developer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
+| **Works on a whole cohort.** Evalve raises the score across every session in the cohort together. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
+| **Automation once the evals are good.** The Loop can then run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
+| **Self-hosted in the team’s AWS account.** The Kitaru server, database and secrets stay in that account, and `evalve up` provisions it with Terraform. | **The team runs the infrastructure.** It needs an AWS account and a sys admin, and the sys admin owns the deployment. |
 | **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
 
-### Is this you?
+### When Evalve fits
 
-Evalve is *not* for you if:
+Evalve is *not* a fit for a team that:
 
 <DetailList>
 
-- you need to debug why one session failed.
+- needs to debug why one session failed.
 
-- you don’t have evals you trust yet.
+- doesn’t have evals it trusts yet.
 
-- you need a deployment built for production scale or compliance.
+- needs a deployment built for production scale or compliance.
 
-- you can’t get an AWS account and a sys admin to run the deployment.
+- can’t get an AWS account and a sys admin to run the deployment.
 
 </DetailList>
 
-Evalve is a good fit if your agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or you could solve it by hand in one round, the costs probably outweigh the benefit.
+Evalve is a good fit when an agent keeps making the same kind of mistake, and a configuration change could fix it. If the fix needs more than that, or a developer could solve it by hand in one round, the costs probably outweigh the benefit.

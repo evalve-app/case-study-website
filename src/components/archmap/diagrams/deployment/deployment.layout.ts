@@ -7,7 +7,7 @@ export default {
   z: [
     { x: 12, y: 12, w: 200, h: 132, t: "Sys admin’s laptop", v: 's', st: '' },
     { x: 12, y: 168, w: 200, h: 226, t: "Developer’s laptop", v: 's', st: '' },
-    { x: 300, y: 12, w: 596, h: 480, t: 'Your AWS account', v: 'a', st: '' },
+    { x: 300, y: 12, w: 596, h: 480, t: 'The team’s AWS account', v: 'a', st: '' },
     { x: 320, y: 48, w: 330, h: 236, t: 'EC2 instance', v: 'e', st: '' },
     { x: 690, y: 48, w: 190, h: 236, t: 'Amazon RDS', v: 'r', st: '' },
     { x: 320, y: 316, w: 330, h: 98, t: 'ECS Fargate', v: 'f', st: '' },

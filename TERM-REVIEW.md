@@ -17,7 +17,7 @@ Nothing has been changed yet. To see the same marks on the real pages, run `npm 
 
 | Page | ID prefix | Replace | Decide |
 |---|---|---|---|
-| Overview | OV | 12 | 0 |
+| Overview | OV | 11 | 0 |
 | Why Evalve | WHY | 6 | 1 |
 | How Evalve Works | HOW | 9 | 0 |
 | Proving it Works | PRV | 3 | 0 |
@@ -25,7 +25,7 @@ Nothing has been changed yet. To see the same marks on the real pages, run `npm 
 | Going Further | FUR | 1 | 0 |
 | Appendix | APP | 4 | 7 |
 | Glossary | GLO | 6 | 1 |
-| Home page | HOME | 6 | 0 |
+| Home page | HOME | 7 | 0 |
 | Quick Start | QS | 21 | 6 |
 | Deploy Evalve | DEP | 2 | 3 |
 | Run and maintain Evalve | RUN | 2 | 3 |
@@ -44,14 +44,13 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 | Term today | Literal swap | Uses | Pages | Keep, swap, or other wording? | Comment |
 |---|---|---|---|---|---|
-| agent image | agentic application image | 28 | ARC, APP, DEP, RUN, GET, MCP, IMG, EVA, LOOP | | |
+| agent image | agentic application image | 29 | ARC, APP, DEP, RUN, GET, MCP, IMG, EVA, LOOP | | |
 | agent version | agentic application version | 27 | ARC, QS, CON, IMG, LOOP, RES | | |
 | agent repository | agentic application repository | 11 | ARC, IMG, LOOP | | |
 | agent session | agentic application session | 5 | ARC, APP, GLO, DEP | | |
 | agent ID | agentic application ID | 4 | QS, CON | | |
 | agent name | agentic application name | 3 | QS, IMG | | |
 | agent change | agentic application change | 1 | WHY | | |
-| Your app | Your agentic application | 1 | ARC | | |
 | agent code | agentic application code | 1 | ARC | | |
 | agent repo | agentic application repo | 1 | APP | | |
 | OpenAI agent | OpenAI agentic application | 1 | IMG | | |
@@ -62,22 +61,21 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 ### Overview (OV)
 
-`/case-study/` · 12 to replace, 0 to decide
+`/case-study/` · 11 to replace, 0 to decide
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| OV-01 | Overview | Text | ~~AI agents~~ **Agentic applications** can be confidently wrong, and if you ask the same question again, the… | Replace | | |
-| OV-02 | Overview | Text | …confidently wrong, and if you ask the same question again, the very same ~~agent~~ **agentic application** might get it right. That’s what makes them hard to improve. When you… | Replace | | |
-| OV-03 | Overview | Text | …change something and get a better answer, you still have to see if the ~~agent~~ **agentic application** gets it right more often. You also have to check that it still handles… | Replace | | |
-| OV-04 | Overview | Text | …those tests for you. It checks one change at a time, to see whether the ~~agent~~ **agentic application** gets better across a range of recorded interactions. | Replace | | |
-| OV-05 | Overview | Text | Developers build ~~AI agents~~ **agentic applications**, programs that answer customers, write code or carry out tasks on their… | Replace | | |
-| OV-06 | Overview | Text | …write code or carry out tasks on their own. Before people rely on an ~~agent~~ **agentic application**, its developers need to know where it makes mistakes. | Replace | | |
-| OV-07 | Sessions | Text | …captures an interaction, including what the user asked and how the ~~agent~~ **agentic application** responded. In this one, a student asks StudyBot about a loop. | Replace | | |
-| OV-08 | Evals | Text | An eval is a test you write to check whether an ~~agent~~ **agentic application**’s response meets your criteria. | Replace | | |
-| OV-09 | Evals | Text | …review comes first. Reading sessions yourself shows you the ways your ~~agent~~ **agentic application** fails, called its failure modes. Those tell you which evals to write. | Replace | | |
-| OV-10 | Replay evals | Text | …to fix that answer. To replay a session, we ask a changed version of the ~~agent~~ **agentic application** the same question. A replay eval grades the new answer. | Replace | | |
-| OV-11 | Replay evals | Text | It passes, but an ~~agent~~ **agentic application** can answer differently each time. So we replay the session three times… | Replace | | |
-| OV-12 | Experiments | Table | Is the ~~agent~~ **agentic application** better overall? | Replace | | |
+| OV-01 | Overview | Text | ~~AI agents~~ **Agentic applications** can answer customers, write code or carry out tasks on their own. They… | Replace | | |
+| OV-02 | Overview | Text | …be confidently wrong, and asked the same question again, the very same ~~agent~~ **agentic application** might get it right, which makes them hard to improve. When a developer… | Replace | | |
+| OV-03 | Overview | Text | …changes something and gets a better answer, they still have to see if the ~~agent~~ **agentic application** gets that better answer reliably, and check that the change didn’t make… | Replace | | |
+| OV-04 | Overview | Text | …that runs those checks. It tests one change at a time, to see whether the ~~agent~~ **agentic application** gets better across a range of recorded interactions. | Replace | | |
+| OV-05 | Overview | Text | Before users can rely on an ~~agent~~ **agentic application**, its developers need to know where it makes mistakes. | Replace | | |
+| OV-06 | Overview | Text | StudyBot is a demo ~~AI agent~~ **agentic application** that we built to tutor students in JavaScript. We’ll follow one of its… | Replace | | |
+| OV-07 | Evals | Text | An eval is a test that checks whether an ~~agent~~ **agentic application**’s response meets the criteria its developers set. | Replace | | |
+| OV-08 | Evals | Text | …comes first. Developers who read sessions themselves see the ways their ~~agent~~ **agentic application** fails, called its failure modes. Those show which evals to write. | Replace | | |
+| OV-09 | Replay evals | Text | …the same question. To replay a session, we ask a changed version of the ~~agent~~ **agentic application** that question again. The same eval then grades the new answer, and that… | Replace | | |
+| OV-10 | Replay evals | Text | It passes, but an ~~agent~~ **agentic application** can answer differently each time. So we replay the session three times… | Replace | | |
+| OV-11 | Experiments | Table | Is the ~~agent~~ **agentic application** better overall? | Replace | | |
 
 ### Why Evalve (WHY)
 
@@ -85,13 +83,13 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| WHY-01 | The Problem | Text | Every new idea for an ~~agent change~~ **agentic application change** means another Experiment to test that change. | Decide | | |
-| WHY-02 | Today’s replay-based eval workflow | Text | …like an edit to the system prompt. The engineer first measures the ~~agent~~ **agentic application** as it is today, so there’s a baseline to compare against. | Replace | | |
+| WHY-01 | The problem | Text | Every new idea for an ~~agent change~~ **agentic application change** means another Experiment to test that change. | Decide | | |
+| WHY-02 | Today’s replay-based eval workflow | Text | …like an edit to the system prompt. The developer first measures the ~~agent~~ **agentic application** as it is today, so there’s a baseline to compare against. | Replace | | |
 | WHY-03 | Today’s replay-based eval workflow | Text | Replay: They feed the recorded inputs from each session back to the ~~agent~~ **agentic application** with the change in place, and collect its new responses. | Replace | | |
 | WHY-04 | Today’s replay-based eval workflow | Text | Diagnose: They work out why the ~~agent~~ **agentic application** failed, then decide what to change next. | Replace | | |
 | WHY-05 | The problem with manual Experiments | Text | …that works. Each trip around this cycle takes their time and focus. An ~~agent~~ **agentic application** can answer the same question differently each time, so one pass could be… | Replace | | |
-| WHY-06 | The problem with manual Experiments | Text | Fewer attempts: Teams get fewer tries at improving an ~~agent~~ **agentic application**. | Replace | | |
-| WHY-07 | The problem with manual Experiments | Text | Settling early: Many give up early, or ship an ~~agent~~ **agentic application** that only looks good enough. | Replace | | |
+| WHY-06 | The problem with manual Experiments | Text | …session several times. That leaves them with fewer tries at improving the ~~agent~~ **agentic application**, and a reason to give up early or ship an agent that only looks good… | Replace | | |
+| WHY-07 | The problem with manual Experiments | Text | …tries at improving the agent, and a reason to give up early or ship an ~~agent~~ **agentic application** that only looks good enough. | Replace | | |
 
 ### How Evalve Works (HOW)
 
@@ -100,14 +98,14 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
 | HOW-01 | How Evalve Works | Text | Evalve automates iterative Experiments to improve an ~~AI agent~~ **agentic application**. In each one, a coding agent, such as Claude Code or Cursor, proposes a… | Replace | | |
-| HOW-02 | How Evalve Works | Text | …we follow StudyBot, the JavaScript tutor from the Overview. Like most ~~agents~~ **agentic applications**, it gets some questions wrong, and its developers want a change that… | Replace | | |
+| HOW-02 | How Evalve Works | Text | …we follow StudyBot, the JavaScript tutor from the Overview. Like most ~~agents~~ **agentic applications**, it gets some questions wrong, and we want a change that fixes those… | Replace | | |
 | HOW-03 | Start with the agent as it is today | Heading | Start with the ~~agent~~ **agentic application** as it is today | Replace | | |
-| HOW-04 | Start with the agent as it is today | Text | …point to compare every change against. Evalve replays the cohort with the ~~agent~~ **agentic application**’s current prompt and model several times to find consistent failures,… | Replace | | |
-| HOW-05 | Start with the agent as it is today | Text | …evals have scored all the replays, we use those results to calculate the ~~agent~~ **agentic application**’s starting Reliability Score, which measures how consistently the agent… | Replace | | |
-| HOW-06 | Start with the agent as it is today | Text | …agent’s starting Reliability Score, which measures how consistently the ~~agent~~ **agentic application** passes the same sessions. To calculate this score, we use pass^k, a… | Replace | | |
-| HOW-07 | Start with the agent as it is today | Text | …we use pass^k, a metric introduced by τ-bench, a well-known benchmark for ~~AI agents~~ **agentic applications**. | Replace | | |
+| HOW-04 | Start with the agent as it is today | Text | …that every change is compared against. Evalve replays the cohort with the ~~agent~~ **agentic application**’s current prompt and model several times to find consistent failures,… | Replace | | |
+| HOW-05 | Start with the agent as it is today | Text | …have scored all the Replays, Evalve uses those results to calculate the ~~agent~~ **agentic application**’s starting Reliability Score, which measures how consistently the agent… | Replace | | |
+| HOW-06 | Start with the agent as it is today | Text | …agent’s starting Reliability Score, which measures how consistently the ~~agent~~ **agentic application** passes the same sessions. The score is based on pass^k, a metric… | Replace | | |
+| HOW-07 | Start with the agent as it is today | Text | …based on pass^k, a metric introduced by τ-bench, a benchmark that tests ~~AI agents~~ **agentic applications** on customer-service tasks. | Replace | | |
 | HOW-08 | Set the target | Text | With the Control in place, Evalve can set the target for how much the ~~agent~~ **agentic application** should improve. The target is the score that an Experiment has to reach… | Replace | | |
-| HOW-09 | Review the change | Text | …the developers. The Loop only tests changes in replays, so the original ~~agent~~ **agentic application** hasn’t changed at all. | Replace | | |
+| HOW-09 | Review the change | Text | …to the developer. The Loop only tests changes in Replays, so the original ~~agent~~ **agentic application** hasn’t changed at all. | Replace | | |
 
 ### Proving it Works (PRV)
 
@@ -115,7 +113,7 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| PRV-01 | How we checked | Text | Blind: We shuffled the 120 answers and hid which ~~agent~~ **agentic application** wrote each one. That way no one could favor either agent. | Replace | | |
+| PRV-01 | How we checked | Text | We shuffled the 120 answers and hid which ~~agent~~ **agentic application** wrote each one. That way no one could favor either agent. | Replace | | |
 | PRV-02 | How we checked | Text | …and hid which agent wrote each one. That way no one could favor either ~~agent~~ **agentic application**. | Replace | | |
 | PRV-03 | What we found | Text | This is one ~~agent~~ **agentic application**, one benchmark and 60 sessions. On new sessions, we only tested the model… | Replace | | |
 
@@ -125,49 +123,49 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| ARC-01 | Architecture | Text | …on Kitaru, an open-source engine that records, replays and evaluates ~~agent sessions~~ **agentic application sessions**. On its own, Kitaru runs one Experiment when you ask for it, on workers… | Decide | | |
-| ARC-02 | Architecture | Text | Two terms before we go on. ~~Your app~~ **Your agentic application** is the AI product you’re improving, like StudyBot. The coding agent is… | Decide | | |
+| ARC-01 | Architecture | Text | …on Kitaru, an open-source engine that records, replays and evaluates ~~agent sessions~~ **agentic application sessions**. On its own, Kitaru runs one Experiment when a developer asks for it, on… | Decide | | |
+| ARC-02 | Architecture | Text | Two terms on this page are easy to mix up. The ~~agent~~ **agentic application** is the AI product being improved, like StudyBot. The coding agent is the… | Replace | | |
 | ARC-03 | Architecture | Figure | + ~~Agent images~~ **Agentic application images** Built from one commit | Decide | | |
-| ARC-04 | Architecture | Figure | Kitaru · Records, replays and evaluates ~~agent sessions~~ **agentic application sessions** | Decide | | |
+| ARC-04 | Architecture | Figure | Kitaru Records, replays and evaluates ~~agent sessions~~ **agentic application sessions** | Decide | | |
 | ARC-05 | Architecture | Collapsed table | ~~Agent versions~~ **Agentic application versions** | Decide | | |
-| ARC-06 | Architecture | Collapsed table | A command that runs your ~~agent~~ **agentic application** | Replace | | |
+| ARC-06 | Architecture | Collapsed table | A command that runs the ~~agent~~ **agentic application** | Replace | | |
 | ARC-07 | Architecture | Text | RDS holds the databases, and ECR holds the ~~agent images~~ **agentic application images**. | Decide | | |
-| ARC-08 | Architecture | Text | We’ll take it one piece at a time: the deployment, your ~~agent~~ **agentic application**’s image, then a running Loop. Want to see everything at once? The… | Replace | | |
+| ARC-08 | Architecture | Text | This page takes it one piece at a time: the deployment, the ~~agent image~~ **agentic application image**, then a running Loop. The detailed architecture diagram in the appendix… | Decide | | |
 | ARC-09 | Deploying Evalve | Diagram | ~~agent images~~ **agentic application images** | Decide | | |
-| ARC-10 | Deploying Evalve | Text | It’s built from your ~~agent image~~ **agentic application image** in ECR (more on that image next). | Decide | | |
+| ARC-10 | Deploying Evalve | Text | It’s built from the ~~agent image~~ **agentic application image** in ECR (more on that image next). | Decide | | |
 | ARC-11 | Agent image | Heading | ~~Agent image~~ **Agentic application image** | Decide | | |
-| ARC-12 | Agent image | Text | Replaying a session means actually running your ~~agent~~ **agentic application** again (StudyBot, in our case), this time in AWS. To get it there, your… | Replace | | |
-| ARC-13 | Agent image | Text | …again (StudyBot, in our case), this time in AWS. To get it there, your ~~agent~~ **agentic application** is packed into a container image: its code and everything it needs to… | Replace | | |
-| ARC-14 | Agent image | Text | That image is built from your ~~agent repository~~ **agentic application repository**, the Git repo that holds your agent’s code. | Decide | | |
-| ARC-15 | Agent image | Text | …image is built from your agent repository, the Git repo that holds your ~~agent~~ **agentic application**’s code. | Replace | | |
+| ARC-12 | Agent image | Text | Replaying a session means actually running the ~~agent~~ **agentic application** again (StudyBot, in our case), this time in AWS. To get it there, the… | Replace | | |
+| ARC-13 | Agent image | Text | …again (StudyBot, in our case), this time in AWS. To get it there, the ~~agent~~ **agentic application** is packed into a container image: its code and everything it needs to… | Replace | | |
+| ARC-14 | Agent image | Text | That image is built from the ~~agent repository~~ **agentic application repository**, the Git repo that holds the agent’s code. | Decide | | |
+| ARC-15 | Agent image | Text | That image is built from the agent repository, the Git repo that holds the ~~agent~~ **agentic application**’s code. | Replace | | |
 | ARC-16 | Agent image | Diagram | ~~Agent repository~~ **Agentic application repository** | Decide | | |
 | ARC-17 | Agent image | Diagram | ~~Agent image~~ **Agentic application image** | Decide | | |
 | ARC-18 | Agent image | Diagram | ~~Agent code~~ **Agentic application code** | Decide | | |
 | ARC-19 | Agent image | Diagram | records the ~~agent version~~ **agentic application version**: image digest + Git commit | Decide | | |
 | ARC-20 | Agent image | Diagram | stores the ~~agent image~~ **agentic application image** | Decide | | |
 | ARC-21 | Agent image | Text | The ~~agent repository~~ **agentic application repository** holds everything the image is built from. | Decide | | |
-| ARC-22 | Agent image | Text | That’s your ~~agent~~ **agentic application**’s code, the Dockerfile and the locked dependencies. | Replace | | |
+| ARC-22 | Agent image | Text | That’s the ~~agent~~ **agentic application**’s code, the Dockerfile and the locked dependencies. | Replace | | |
 | ARC-23 | Agent image | Text | The MCP registers a new ~~agent version~~ **agentic application version** in Kitaru. | Decide | | |
 | ARC-24 | Agent image | Collapsed, title | Why tie each ~~agent version~~ **agentic application version** to one exact image? | Decide | | |
-| ARC-25 | Agent image | Collapsed text | Downloading and installing the ~~agent~~ **agentic application**'s source code each time a container starts. | Replace | | |
-| ARC-26 | Agent image | Collapsed text | Change your ~~agent~~ **agentic application**'s code and you need a new build. Same goes for upgrading the Kitaru… | Replace | | |
-| ARC-27 | Runtime | Text | When a Loop starts, the Evalve backend starts a container from your ~~agent image~~ **agentic application image** on Fargate, an AWS service that runs containers without a server for you… | Decide | | |
+| ARC-25 | Agent image | Collapsed text | Downloading and installing the ~~agent~~ **agentic application**’s source code each time a container starts. | Replace | | |
+| ARC-26 | Agent image | Collapsed text | Any change to the ~~agent~~ **agentic application**’s code needs a new build. So does an upgrade of the Kitaru server. | Replace | | |
+| ARC-27 | Runtime | Text | When a Loop starts, the Evalve backend starts a container from the ~~agent image~~ **agentic application image** on Fargate, an AWS service that runs containers without a server to… | Decide | | |
 | ARC-28 | Runtime | Text | …uses Kitaru’s results to check whether each change really improves the ~~agent~~ **agentic application**. | Replace | | |
 | ARC-29 | Runtime | Diagram | holds the ~~agent image~~ **agentic application image** | Decide | | |
 | ARC-30 | Runtime | Diagram | ~~Agent image~~ **Agentic application image** | Decide | | |
-| ARC-31 | Runtime | Diagram | your ~~agent~~ **agentic application**, its dependencies, the worker | Replace | | |
-| ARC-32 | Runtime | Diagram | through your ~~agent~~ **agentic application** | Replace | | |
+| ARC-31 | Runtime | Diagram | the ~~agent~~ **agentic application**, its dependencies, the worker | Replace | | |
+| ARC-32 | Runtime | Diagram | through the ~~agent~~ **agentic application** | Replace | | |
 | ARC-33 | Runtime | Diagram | called by the ~~agent~~ **agentic application** | Replace | | |
 | ARC-34 | Runtime | Diagram | runs the ~~agent~~ **agentic application** | Replace | | |
-| ARC-35 | Runtime | Text | The container pulls your ~~agent image~~ **agentic application image** from ECR. | Decide | | |
-| ARC-36 | Runtime | Text | Each worker replays one saved session through your ~~agent~~ **agentic application**. | Replace | | |
-| ARC-37 | Runtime | Text | The Kitaru adapter, a wrapper around your ~~agent~~ **agentic application**’s code, lets the worker apply the Experiment’s prompt or model change… | Replace | | |
-| ARC-38 | Runtime | Text | …the worker apply the Experiment’s prompt or model change first. Then your ~~agent~~ **agentic application** calls its model provider, just like it would in production. The same… | Replace | | |
-| ARC-39 | Runtime | Text | …provider, just like it would in production. The same adapter records your ~~agent~~ **agentic application**’s live sessions, and Connect your agent shows how to add one, like we did… | Replace | | |
-| ARC-40 | Runtime | Text | …The same adapter records your agent’s live sessions, and Connect your ~~agent~~ **agentic application** shows how to add one, like we did for StudyBot. | Replace | | |
-| ARC-41 | Runtime | Collapsed text | It also keeps your ~~agent~~ **agentic application**’s code off the EC2 instance, which can read the deployment’s secrets. | Replace | | |
-| ARC-42 | Runtime | Collapsed text | Running replays on the EC2 instance, or installing the ~~agent~~ **agentic application** from source in AWS CodeBuild. | Replace | | |
-| ARC-43 | Runtime | Collapsed text | Your ~~agent~~ **agentic application** has to reach its model provider over the internet. Doing that from a… | Replace | | |
+| ARC-35 | Runtime | Text | The container pulls the ~~agent image~~ **agentic application image** from ECR. | Decide | | |
+| ARC-36 | Runtime | Text | Each worker replays one saved session through the ~~agent~~ **agentic application**. | Replace | | |
+| ARC-37 | Runtime | Text | The Kitaru adapter, a wrapper around the ~~agent~~ **agentic application**’s code, lets the worker apply the Experiment’s prompt or model change… | Replace | | |
+| ARC-38 | Runtime | Text | …the worker apply the Experiment’s prompt or model change first. Then the ~~agent~~ **agentic application** calls its model provider, just like it would in production. The same… | Replace | | |
+| ARC-39 | Runtime | Text | …provider, just like it would in production. The same adapter records the ~~agent~~ **agentic application**’s live sessions, and Connect your agent shows how to add one, like we did… | Replace | | |
+| ARC-40 | Runtime | Text | …The same adapter records the agent’s live sessions, and Connect your ~~agent~~ **agentic application** shows how to add one, like we did for StudyBot. | Replace | | |
+| ARC-41 | Runtime | Collapsed text | It also keeps the ~~agent~~ **agentic application**’s code off the EC2 instance, which can read the deployment’s secrets. | Replace | | |
+| ARC-42 | Runtime | Collapsed text | Running Replays on the EC2 instance, or installing the ~~agent~~ **agentic application** from source in AWS CodeBuild. | Replace | | |
+| ARC-43 | Runtime | Collapsed text | The ~~agent~~ **agentic application** has to reach its model provider over the internet. Doing that from a… | Replace | | |
 
 ### Going Further (FUR)
 
@@ -175,7 +173,7 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| FUR-01 | LLM Price Catalog | Text | …knows what’s being spent. A Loop’s spend counts the model calls your ~~agent~~ **agentic application** makes during each replay, plus the calls an LLM-as-judge makes if your… | Replace | | |
+| FUR-01 | LLM price catalog | Text | …knows what’s being spent. A Loop’s spend counts the model calls the ~~agent~~ **agentic application** makes during each Replay, plus the calls an LLM-as-judge makes if an eval… | Replace | | |
 
 ### Appendix (APP)
 
@@ -184,16 +182,16 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
 | APP-01 | How the Reliability Score works | Text | An ~~agent~~ **agentic application** can pass a session once and fail it the next time. The Reliability Score,… | Replace | | |
-| APP-02 | Detailed Architecture Diagram | Diagram | builds the ~~agent image~~ **agentic application image** | Decide | | |
-| APP-03 | Detailed Architecture Diagram | Diagram | ~~agent images~~ **agentic application images** | Decide | | |
-| APP-04 | Detailed Architecture Diagram | Diagram | ~~agent~~ **agentic application** and judge calls | Replace | | |
-| APP-05 | Detailed Architecture Diagram | Diagram | ~~agent repo~~ **agentic application repo**, draft PR | Decide | | |
-| APP-06 | Detailed Architecture Diagram | Diagram | pushes the ~~agent image~~ **agentic application image** | Decide | | |
-| APP-07 | Detailed Architecture Diagram | Text | …developer’s laptop is where you start Loops, follow along and build your ~~agent image~~ **agentic application image**. | Decide | | |
-| APP-08 | Detailed Architecture Diagram | Text | They claim Replays, run your ~~agent~~ **agentic application** and the evaluators, and send their logs to CloudWatch. | Replace | | |
-| APP-09 | Detailed Architecture Diagram | Text | That means databases and their snapshots in RDS, ~~agent images~~ **agentic application images** in ECR, keys and passwords in Secrets Manager, logs in CloudWatch, and… | Decide | | |
-| APP-10 | Trade offs | Table | …sessions. Evalve is not for root-cause analysis or inspecting a single ~~agent session~~ **agentic application session**. | Decide | | |
-| APP-11 | Is this you? | Text | Evalve is a good fit if your ~~agent~~ **agentic application** keeps making the same kind of mistake, and a configuration change could… | Replace | | |
+| APP-02 | Detailed architecture diagram | Diagram | builds the ~~agent image~~ **agentic application image** | Decide | | |
+| APP-03 | Detailed architecture diagram | Diagram | ~~agent images~~ **agentic application images** | Decide | | |
+| APP-04 | Detailed architecture diagram | Diagram | ~~agent~~ **agentic application** and judge calls | Replace | | |
+| APP-05 | Detailed architecture diagram | Diagram | ~~agent repo~~ **agentic application repo**, draft PR | Decide | | |
+| APP-06 | Detailed architecture diagram | Diagram | pushes the ~~agent image~~ **agentic application image** | Decide | | |
+| APP-07 | Detailed architecture diagram | Text | …laptop is where the developer starts Loops, follows along and builds the ~~agent image~~ **agentic application image**. | Decide | | |
+| APP-08 | Detailed architecture diagram | Text | They claim Replays, run the ~~agent~~ **agentic application** and the evaluators, and send their logs to CloudWatch. | Replace | | |
+| APP-09 | Detailed architecture diagram | Text | That means databases and their snapshots in RDS, ~~agent images~~ **agentic application images** in ECR, keys and passwords in Secrets Manager, logs in CloudWatch, and… | Decide | | |
+| APP-10 | Trade-offs | Table | …sessions. Evalve is not for root-cause analysis or inspecting a single ~~agent session~~ **agentic application session**. | Decide | | |
+| APP-11 | When Evalve fits | Text | Evalve is a good fit when an ~~agent~~ **agentic application** keeps making the same kind of mistake, and a configuration change could… | Replace | | |
 
 ## Glossary and home page
 
@@ -214,16 +212,17 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 
 ### Home page (HOME)
 
-`/` · 6 to replace, 0 to decide
+`/` · 7 to replace, 0 to decide
 
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
-| HOME-01 | evalve | Text | Find the changes that make your ~~AI agent~~ **agentic application** more reliable. | Replace | | |
-| HOME-02 | Evalve improves your agent, one tested change at a time. | Heading | Evalve improves your ~~agent~~ **agentic application**, one tested change at a time. | Replace | | |
-| HOME-03 | Evalve improves your agent, one tested change at a time. | Text | An ~~AI agent~~ **agentic application** can get a request wrong, then right the next time you ask, so every… | Replace | | |
-| HOME-04 | Evalve improves your agent, one tested change at a time. | Text | …Evalve automates that cycle, trying change after change until your ~~agent~~ **agentic application** is measurably better. | Replace | | |
-| HOME-05 | Use real conversations | Text | Evalve starts from real requests your users sent your ~~agent~~ **agentic application**, plus tests you write for what a good answer looks like. | Replace | | |
-| HOME-06 | Measure where it stands | Text | Evalve sends your ~~agent~~ **agentic application** the same user requests again, several times each, to see how often it… | Replace | | |
+| HOME-01 | evalve | Text | Evalve finds the changes that make an ~~AI agent~~ **agentic application** more reliable. | Replace | | |
+| HOME-02 | Evalve improves an AI agent, one tested change at a time. | Heading | Evalve improves an ~~AI agent~~ **agentic application**, one tested change at a time. | Replace | | |
+| HOME-03 | Evalve improves an AI agent, one tested change at a time. | Text | An ~~AI agent~~ **agentic application** can get a request wrong, then right the next time it is asked, so every… | Replace | | |
+| HOME-04 | Evalve improves an AI agent, one tested change at a time. | Text | …worked. Evalve automates that cycle, trying change after change until the ~~agent~~ **agentic application** is measurably better. | Replace | | |
+| HOME-05 | Use real conversations | Text | Evalve starts from real requests that users sent the ~~agent~~ **agentic application**, plus tests its developers write for what a good answer looks like. | Replace | | |
+| HOME-06 | Measure where it stands | Text | Evalve sends the ~~agent~~ **agentic application** the same user requests again, several times each, to see how often it… | Replace | | |
+| HOME-07 | Tested on StudyBot, a demo AI agent built for JavaScript tutoring. | Heading | Tested on StudyBot, a demo ~~AI agent~~ **agentic application** built for JavaScript tutoring. | Replace | | |
 
 ## Guides
 
@@ -470,13 +469,13 @@ These do not show in the review view, but they say "agent" too. Decide whether t
 
 | Where | Kind | Text | OK? | Comment |
 |---|---|---|---|---|
-| `src/content/docs/case-study/architecture.mdx:68` | Diagram description for screen readers | …The backend starts and stops Fargate containers, which pull **agent** images from Amazon ECR." />… | | |
-| `src/content/docs/case-study/architecture.mdx:124` | Diagram description for screen readers | …label="On the developer's laptop, the Evalve MCP builds an **agent** image from the agent repository. It gets a push c… | | |
-| `src/content/docs/case-study/architecture.mdx:124` | Diagram description for screen readers | …per's laptop, the Evalve MCP builds an agent image from the **agent** repository. It gets a push credential from the Ev… | | |
-| `src/content/docs/case-study/architecture.mdx:124` | Diagram description for screen readers | …mage to Amazon ECR, and registers the image digest as a new **agent** version in the Kitaru server." />… | | |
-| `src/content/docs/case-study/architecture.mdx:174` | Diagram description for screen readers | …bel="The Evalve backend starts a Fargate container from the **agent** image in Amazon ECR. Inside it, a Supervisor star… | | |
-| `src/content/docs/case-study/architecture.mdx:174` | Diagram description for screen readers | …play. Workers claim Replays from the Kitaru server, run the **agent** on a saved session, score the result with evaluat… | | |
-| `src/content/docs/case-study/architecture.mdx:174` | Diagram description for screen readers | …sion, score the result with evaluators and report back. The **agent** and any LLM-as-Judge call model providers outside… | | |
+| `src/content/docs/case-study/architecture.mdx:67` | Diagram description for screen readers | …The backend starts and stops Fargate containers, which pull **agent** images from Amazon ECR." />… | | |
+| `src/content/docs/case-study/architecture.mdx:123` | Diagram description for screen readers | …label="On the developer’s laptop, the Evalve MCP builds an **agent** image from the agent repository. It gets a push c… | | |
+| `src/content/docs/case-study/architecture.mdx:123` | Diagram description for screen readers | …per’s laptop, the Evalve MCP builds an agent image from the **agent** repository. It gets a push credential from the Ev… | | |
+| `src/content/docs/case-study/architecture.mdx:123` | Diagram description for screen readers | …mage to Amazon ECR, and registers the image digest as a new **agent** version in the Kitaru server." />… | | |
+| `src/content/docs/case-study/architecture.mdx:173` | Diagram description for screen readers | …bel="The Evalve backend starts a Fargate container from the **agent** image in Amazon ECR. Inside it, a Supervisor star… | | |
+| `src/content/docs/case-study/architecture.mdx:173` | Diagram description for screen readers | …play. Workers claim Replays from the Kitaru server, run the **agent** on a saved session, score the result with evaluat… | | |
+| `src/content/docs/case-study/architecture.mdx:173` | Diagram description for screen readers | …sion, score the result with evaluators and report back. The **agent** and any LLM-as-judge call model providers outside… | | |
 | `src/content/docs/case-study/how-evalve-works.mdx:3` | Page description | …description: How Evalve automates testing **agent** changes, and the principles behind it.… | | |
 | `src/content/docs/case-study/index.mdx:3` | Page description | …description: How Evalve takes an **AI agent** from failing to passing by running the improvemen… | | |
 | `src/content/docs/case-study/why-evalve.mdx:3` | Page description | …description: Why testing **agent** changes by hand is slow.… | | |

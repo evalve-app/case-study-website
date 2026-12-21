@@ -17,39 +17,32 @@ Every new idea for an agent change means another Experiment to test that change.
 
 ### Today’s replay-based eval workflow
 
-Each time you test a change *by hand*, you do four things.
+Each time a developer tests a change *by hand*, they do four things.
 
 <DetailList>
 
-1. **Create an Experiment:** An Experiment tests one change, like an edit to the system prompt. You first measure the agent as it is today, so there’s a baseline to compare against.
-2. **Replay:** You feed the recorded inputs from each session back to the agent with the change in place, and collect its new responses.
-3. **Evaluate:** You run the evals on the new responses to see which sessions passed and which failed.
-4. **Diagnose:** You work out why the agent failed, then decide what to change next.
+1. **Create an Experiment:** An Experiment tests one change, like an edit to the system prompt. The developer first measures the agent as it is today, so there’s a baseline to compare against.
+2. **Replay:** They feed the recorded inputs from each session back to the agent with the change in place, and collect its new responses.
+3. **Evaluate:** They run the evals on the new responses to see which sessions passed and which failed.
+4. **Diagnose:** They work out why the agent failed, then decide what to change next.
 
 </DetailList>
 
 <ManualWorkflow />
 
-After each round, you have to look through the results and decide whether to keep the change, revise it, or try something else. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
+After each round, the developer has to look through the results and decide whether to keep the change, revise it, or try something else. With 30 sessions and three tries each, that’s 90 answers to grade for every idea.
 
 <RoundLog />
 
-For our StudyBot, a developer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need. The developer guesses the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate.
+With StudyBot, a developer collects the recorded sessions where the answer was wrong, like the closures question, and replays them with a system prompt that now says to walk through the code before answering. They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need. The developer guesses the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate.
 
 ### The problem with manual Experiments
 
-Even after all that manual work, the developer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the developer has to replay every session several times. This has two drawbacks:
-
-<DetailList>
-
-- Teams get fewer tries at improving an agent.
-- Many give up early, or ship an agent that only looks good enough.
-
-</DetailList>
+Even after all that manual work, the developer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the developer has to replay every session several times. That leaves them with fewer tries at improving the agent, and a reason to give up early or ship an agent that only looks good enough.
 
 ## The Evalve solution
 
-Evalve turns that slow cycle into rapid prototyping for agentic applications. It runs the Experiments in a **Loop**: a coding agent proposes each change, and Evalve replays the sessions and scores the results. A developer can try an idea, see whether it holds up, and move on to the next one in minutes.
+Evalve runs the Experiments in a **Loop**: a coding agent proposes each change, and Evalve replays the sessions and scores the results. A developer can try an idea, see whether it holds up, and move on to the next one in minutes.
 
 We timed both ways on StudyBot. Six Experiments by hand took us about 45 minutes, with each session replayed once. The same six Experiments in a Loop took about 8 minutes, and the Loop replayed each session three times.
 

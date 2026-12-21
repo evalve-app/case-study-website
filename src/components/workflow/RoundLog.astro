@@ -17,7 +17,7 @@ const rounds = [
   { pick: 'Keep it', unsure: true },
 ];
 ---
-<figure class="log not-content" aria-label="Four rounds of the same manual work. In every round the engineer makes an Experiment, checks the results and diagnoses the failures, then decides whether to keep the change, revise it, or try something else. Round 1: revise it. Round 2: try something else. Round 3: revise it. Round 4: keep it, but is it a fix you can trust?">
+<figure class="log not-content" aria-label="Four rounds of the same manual work. In every round the developer makes an Experiment, checks the results and diagnoses the failures, then decides whether to keep the change, revise it, or try something else. Round 1: revise it. Round 2: try something else. Round 3: revise it. Round 4: keep it, but can the fix be trusted?">
   <div class="cols" aria-hidden="true"><span>The same work, every round</span><span>Then decide</span></div>
   <ol aria-hidden="true">
     {rounds.map(({ pick, unsure }, i) => (
@@ -36,7 +36,7 @@ const rounds = [
       </li>
     ))}
   </ol>
-  <p class="foot">Is this a fix you trust, or one more round?</p>
+  <p class="foot">Is this a fix to trust, or one more round?</p>
 </figure>
 
 <style>

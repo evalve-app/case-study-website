@@ -11,7 +11,7 @@ import DetailList from '../../../components/DetailList.astro';
 
 We tested Evalve on StudyBot, our JavaScript tutor. StudyBot is a demo, so we wrote 60 questions on four tricky topics: promises, closures, `this`, and copying objects. We asked StudyBot each one and recorded the sessions.
 
-We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
+We gave the Loop 30 of them to work on. These are the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
 Every score on this page is a Reliability Score, also written pass<sup>2</sup>. A session only scores well if StudyBot gets it right in Run after Run. The [Appendix](../appendix/#how-the-reliability-score-works) explains how we calculate it.
 
@@ -38,7 +38,7 @@ Both sets of Runs scored 100%. The Control scored 37.8%, so that’s a gain of 6
 Opus’s Experiment 5 produced the winning version, which scored 100% on the Loop sessions. We then tested that version on the new sessions.
 
 :::note[Why keep half the sessions aside?]
-If you only test on the Loop sessions, a change can look great just because it targeted those exact cases. Testing against new sessions verifies that the fix works across a broad range of sessions, not just the ones the Loop worked on.
+If a change is only tested on the Loop sessions, it can look great just because it targeted those exact cases. Testing against new sessions verifies that the fix works across a broad range of sessions, not just the ones the Loop worked on.
 :::
 
 We replayed the 30 new sessions with the original StudyBot and the version with Opus’s changes. Each version got three tries per session.
@@ -57,19 +57,19 @@ The original StudyBot passed every try on 11 of 30 sessions, and on 14 it passed
 
 ## Can we trust the judge?
 
-Every score in this case study comes from an automated LLM-as-judge that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against human grading by our team.
+Every score in this case study comes from an automated LLM-as-judge that reads each answer and decides whether it passes. If the judge is wrong, every score built on it is wrong too, so we checked it against our own grading.
 
 ### How we checked
 
 <DetailList>
 
-1. **Answer:** The original StudyBot and the winning version each answered the original 60 questions again.
+1. The original StudyBot and the winning version each answered the original 60 questions again.
 
-2. **Blind:** We shuffled the 120 answers and hid which agent wrote each one. That way no one could favor either agent.
+2. We shuffled the 120 answers and hid which agent wrote each one. That way no one could favor either agent.
 
-3. **Grade:** The team graded all 120 answers by hand.
+3. We graded all 120 answers by hand.
 
-4. **Verdict:** Each question got one verdict. A question fails if either of its two answers failed.
+4. Each question got one verdict. A question fails if either of its two answers failed.
 
 </DetailList>
 

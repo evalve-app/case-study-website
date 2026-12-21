@@ -31,7 +31,7 @@ const place = (deg: number) => {
   return `left: ${(x / W) * 100}%; top: ${(y / H) * 100}%;`;
 };
 ---
-<figure class="flow" aria-label="The manual replay-based eval loop, a cycle of four steps: create an Experiment by hand, replay and wait for the results, evaluate which sessions failed, then diagnose and decide what to change. Failed evals send you round again. When the evals pass, you implement the fix yourself and ship it.">
+<figure class="flow" aria-label="The manual replay-based eval loop, a cycle of four steps: create an Experiment by hand, replay and wait for the results, evaluate which sessions failed, then diagnose and decide what to change. Failed evals send the developer round again. When the evals pass, the developer implements the fix and ships it.">
   <div class="ring">
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <defs>
@@ -54,7 +54,7 @@ const place = (deg: number) => {
 
     <div class="hub">
       <Icon name="user" />
-      <b>You run every step</b>
+      <b>Every step by hand</b>
       <small>the human-in-the-loop</small>
     </div>
 
@@ -63,7 +63,7 @@ const place = (deg: number) => {
 
   <div class="ship">
     <span class="ok"><Icon name="verdict" />Evals pass?</span>
-    <div class="step done"><Icon name="rocket" /><b>Implement the fix yourself and ship it</b></div>
+    <div class="step done"><Icon name="rocket" /><b>Implement the fix by hand and ship it</b></div>
   </div>
 </figure>
 

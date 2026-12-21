@@ -22,7 +22,7 @@ const described = points.map((p) => `${p.label} ${fmt(p.score)}`).join(', ');
 ---
 <figure
   class="score-loop"
-  aria-label={`StudyBot's Reliability Score across one Loop, against a 99% target: ${described}. Experiments 2 and 3 both score ${fmt(scores[2])}. Experiment ${n - 1} reaches ${fmt(win.score)} and your coding agent opens a draft GitHub PR with the system prompt edit.`}
+  aria-label={`StudyBot's Reliability Score across one Loop, against a 99% target: ${described}. Experiments 2 and 3 both score ${fmt(scores[2])}. Experiment ${n - 1} reaches ${fmt(win.score)} and the coding agent opens a draft GitHub PR with the system prompt edit.`}
 >
   <p class="title">StudyBot's Reliability Score</p>
 

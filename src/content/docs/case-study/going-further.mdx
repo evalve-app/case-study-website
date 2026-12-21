@@ -12,7 +12,7 @@ Two features don’t appear in the Loop steps: a price catalog that keeps the sp
 
 ### LLM price catalog
 
-Loops have cost limits, but a limit is only useful if Evalve knows what’s being spent. A Loop’s spend counts the model calls your agent makes during each Replay, plus the calls an LLM-as-judge makes if your eval uses one. It doesn’t include the coding agent that drives the Loop.
+Loops have cost limits, but a limit is only useful if Evalve knows what’s being spent. A Loop’s spend counts the model calls the agent makes during each Replay, plus the calls an LLM-as-judge makes if an eval uses one. It doesn’t include the coding agent that drives the Loop.
 
 Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call’s token counts and a catalog of LLM model prices, which it refreshes every 24 hours, so the spend number stays close to the real bill.
 
@@ -30,4 +30,4 @@ The roadmap below shows where we’re headed next.
 
 ## Try Evalve
 
-The [Quick Start](../../guides/quick-start/) guide walks you through running Evalve.
+The [Quick Start](../../guides/quick-start/) guide covers how to run Evalve.

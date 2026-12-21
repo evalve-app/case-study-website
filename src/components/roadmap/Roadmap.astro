@@ -1,11 +1,11 @@
 ---
-// "Future work" drawn as a little treasure map: a road winds from "You are here"
+// "Future work" drawn as a little treasure map: a road winds from "Evalve today"
 // past one map pin per idea, and ends at an X.
 const stops = [
-  { icon: '🔔', title: 'Loop alerts', text: 'Get Loop alerts in Slack and Discord.' },
-  { icon: '🖥️', title: 'Start Loops from the dashboard', text: 'A driving agent that lives on AWS, so you can start a Loop from the dashboard instead of your own coding agent.' },
+  { icon: '🔔', title: 'Loop alerts', text: 'Loop alerts in Slack and Discord.' },
+  { icon: '🖥️', title: 'Start Loops from the dashboard', text: 'A driving agent that lives on AWS, so a Loop can start from the dashboard without the developer’s own coding agent.' },
   { icon: '📦', title: 'Task sizing for larger cohorts', text: 'Extend dynamic compute past the 21 sessions we tested.' },
-  { icon: '🔀', title: 'GitHub app integration', text: 'Let Evalve open draft PRs itself. Today, your coding agent opens them with the GitHub CLI, so you have to be logged in.' },
+  { icon: '🔀', title: 'GitHub app integration', text: 'Let Evalve open draft PRs itself. Today, the coding agent opens them with the GitHub CLI, so the developer has to be logged in.' },
   { icon: '🎬', title: 'Evalve SDK', text: 'Record and replay sessions with our own SDK, replacing the Kitaru SDK.' },
 ];
 // The road is one smooth wave: it crosses the middle at each pin and swings out halfway
@@ -24,7 +24,7 @@ const endRoad = `M${32 + swing(stops.length)} 0 C ${32 + swing(stops.length)} 20
     <li class="stop start">
       <div class="path"><svg viewBox="0 0 64 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d={startRoad} /><path class="surface" d={startRoad} /><path class="lane" d={startRoad} /></svg></div>
       <span class="pin here" aria-hidden="true"><span>📍</span></span>
-      <div class="card"><b>You are here</b><span>Evalve today: Loops, Experiments and draft PRs.</span></div>
+      <div class="card"><b>Evalve today</b><span>Loops, Experiments and draft PRs.</span></div>
     </li>
     {stops.map((s, i) => (
       <li class={`stop ${i % 2 ? 'left' : 'right'}`}>

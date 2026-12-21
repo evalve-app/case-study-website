@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: How Evalve takes an AI agent from failing to passing by running the improvement loop for you.
+description: How Evalve takes an AI agent from failing to passing by running the improvement loop for its developers.
 head:
   # Sends old links like /case-study/#runtime to the page that section is on now.
   - tag: script
@@ -17,9 +17,9 @@ import PassGrid from '../../../components/background/PassGrid.astro';
 import HumanReview from '../../../components/background/HumanReview.astro';
 import OutputCompare from '../../../components/background/OutputCompare.astro';
 
-AI agents can answer customers, write code or carry out tasks on their own. They can also be confidently wrong, and if you ask the same question again, the very same agent might get it right, which makes them hard to improve. When you change something and get a better answer, you still have to see if the agent gets that better answer reliably. You also have to check that the change didn’t make its answers to other questions worse.
+AI agents can answer customers, write code or carry out tasks on their own. They can also be confidently wrong, and asked the same question again, the very same agent might get it right, which makes them hard to improve. When a developer changes something and gets a better answer, they still have to see if the agent gets that better answer reliably, and check that the change didn’t make its answers to other questions worse.
 
-Evalve is a self-hosted tool that runs those checks for you. It tests one change at a time, to see whether the agent gets better across a range of recorded interactions.
+Evalve is a self-hosted tool that runs those checks. It tests one change at a time, to see whether the agent gets better across a range of recorded interactions.
 
 Before users can rely on an agent, its developers need to know where it makes mistakes.
 
@@ -27,7 +27,7 @@ StudyBot is a demo AI agent that we built to tutor students in JavaScript. We’
 
 ## Sessions
 
-A **recorded session** captures an interaction, including what the user asked and how the agent responded. In this one, a student asks StudyBot about a loop.
+A student asks StudyBot about a loop.
 
 <ChatSession title="Example StudyBot session">
   <Fragment slot="student">
@@ -50,7 +50,7 @@ A **recorded session** captures an interaction, including what the user asked an
   </Fragment>
 </ChatSession>
 
-StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. The diagram below shows that session, and we’ll add to it as we go.
+StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code logs `[0, 1, 2]`. That exchange, the student’s question and StudyBot’s answer, is a **recorded session**. The diagram below shows it, and we’ll add to it as we go.
 
 <FlowStrip
   frame="Recorded session"
@@ -63,7 +63,7 @@ StudyBot got it wrong. Each trip through the loop gets its own `i`, so the code 
 
 ## Evals
 
-An **eval** is a test you write to check whether an agent’s response meets your criteria.
+An **eval** is a test that checks whether an agent’s response meets the criteria its developers set.
 
 <FlowStrip steps={[
   { icon: 'record', name: 'Recorded session', note: 'question and answer' },
@@ -84,7 +84,7 @@ The simplest eval is a rule in code. It’s **deterministic**, so the same answe
 
 The second answer passes the rule, even though its explanation is wrong. A person reading it would catch that; the rule can’t.
 
-That’s why **human review** comes first. Reading sessions yourself shows you the ways your agent fails, called its **failure modes**. Those tell you which evals to write.
+That’s why **human review** comes first. Developers who read sessions themselves see the ways their agent fails, called its **failure modes**. Those show which evals to write.
 
 <HumanReview rows={[
   { answer: 'It logs <code>[3, 3, 3]</code>, because all three functions share one <code>i</code>.', failure: 'The output is wrong', evalName: 'Code rule', check: 'The answer must contain <code>[0, 1, 2]</code>' },
@@ -92,7 +92,7 @@ That’s why **human review** comes first. Reading sessions yourself shows you t
   { answer: 'Before we get to your loop, let’s go over what an array is…', failure: 'It explains things the student didn’t ask about', evalName: 'LLM-as-judge', check: 'The answer must stick to the question' },
 ]} />
 
-A person can’t read every answer, though. An **LLM-as-judge** is another large language model that grades answers against the criteria you give it. This one checks the reason too.
+A person can’t read every answer, though. An **LLM-as-judge** is another large language model that grades answers against the criteria it is given. This one checks the reason too.
 
 <EvalCheck
   name="LLM-as-judge"
@@ -110,7 +110,7 @@ A person can’t read every answer, though. An **LLM-as-judge** is another large
   ]}
 />
 
-In summary, these three types of evals serve different purposes.
+Below, a code rule, an LLM-as-judge and a human judge each grade the same answer.
 
 <EvalTypes
   answer="It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>."
@@ -133,11 +133,11 @@ In summary, these three types of evals serve different purposes.
   ]}
 />
 
-Evals only catch the failures you thought to test for, so keep reading sessions to find new ones. People also check the judge itself, as [we did with StudyBot’s](./proving-it-works/#can-we-trust-the-judge).
+Evals only catch the failures someone thought to test for, so reading sessions is still how new ones are found. The judge needs checking too, as [we did with StudyBot’s](./proving-it-works/#can-we-trust-the-judge).
 
 ## Replay evals
 
-Now we want to fix that answer. We can’t know a change fixes it until we try it on the same question. To **replay** a session, we ask a changed version of the agent that question again. The same eval then grades the new answer, and we call that a **replay eval**.
+Now we want to fix that answer. We can’t know a change fixes it until we try it on the same question. To **replay** a session, we ask a changed version of the agent that question again. The same eval then grades the new answer, and that is a **replay eval**.
 
 <FlowStrip steps={[
   { icon: 'user', name: 'Same question', note: 'from the session' },
@@ -165,7 +165,7 @@ Only the prompt differs between the two columns. The original prompt passed once
 
 ## Experiments
 
-An **Experiment** tests one change on a group of recorded sessions, usually several times each. That verifies whether the change helps reliably without making other answers worse.
+One fixed session doesn’t show whether StudyBot got better overall. For that we run an **Experiment**: one change tested on a group of recorded sessions, usually several times each. It shows whether the change helps reliably without making other answers worse.
 
 | | Replay eval | Experiment |
 | --- | --- | --- |

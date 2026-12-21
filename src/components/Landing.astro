@@ -8,16 +8,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Plain words for a first-time visitor: the case study introduces sessions, evals, Experiments and Loops,
 // so this section describes the idea without them.
 const steps = [
-  { title: 'Use real conversations', text: 'Evalve starts from real requests your users sent your agent, plus tests you write for what a good answer looks like.' },
-  { title: 'Measure where it stands', text: 'Evalve sends your agent the same user requests again, several times each, to see how often it passes your tests.' },
-  { title: 'Try one fix at a time', text: 'Your coding agent suggests a fix, like a new system prompt. Evalve sends the same requests with the fix and compares the scores.' },
-  { title: 'Keep what works', text: 'Evalve repeats until a fix clears the bar you set. Then your coding agent opens a draft pull request for you to review.' },
+  { title: 'Use real conversations', text: 'Evalve starts from real requests that users sent the agent, plus tests its developers write for what a good answer looks like.' },
+  { title: 'Measure where it stands', text: 'Evalve sends the agent the same user requests again, several times each, to see how often it passes those tests.' },
+  { title: 'Try one fix at a time', text: 'A coding agent suggests a fix, like a new system prompt. Evalve sends the same requests with the fix and compares the scores.' },
+  { title: 'Keep what works', text: 'Evalve repeats until a fix clears the bar the developers set. Then the coding agent opens a draft pull request for them to review.' },
 ];
 ---
 <div class="landing not-content">
   <section class="hero">
     <div class="wordmark" aria-hidden="true">evalve</div>
-    <p class="lede hero-rise d3">Find the changes that make your AI agent <span class="accent-underline">more reliable</span>.</p>
+    <p class="lede hero-rise d3">Evalve finds the changes that make an AI agent <span class="accent-underline">more reliable</span>.</p>
     <div class="status hero-rise d3">
       <span class="tag">BUILT_ON: <b>KITARU</b></span>
       <span class="tag">SELF_HOSTED: <b>TRUE</b></span>
@@ -35,11 +35,11 @@ const steps = [
 
   <section class="block" id="how-it-works">
     <p class="label"><b>//</b> How it works</p>
-    <h2>Evalve improves your agent, one tested change at a time.</h2>
+    <h2>Evalve improves an AI agent, one tested change at a time.</h2>
     <p class="intro">
-      An AI agent can get a request wrong, then right the next time you ask, so every change has to be tested many times
+      An AI agent can get a request wrong, then right the next time it is asked, so every change has to be tested many times
       to prove it helps without breaking what already worked. Evalve automates that cycle, trying change after change
-      until your agent is measurably better.
+      until the agent is measurably better.
     </p>
     <ol class="steps">
       {steps.map((s, i) => (
@@ -53,8 +53,8 @@ const steps = [
     </ol>
     <!-- From Why Evalve: the manual workflow it replaces. -->
     <p class="outro">
-      Without Evalve, an engineer does every round by hand: re-sending the requests, reviewing the results and coming up
-      with the next fix. Once you've set the tests and the bar, Evalve does it for you.
+      Without Evalve, a developer does every round by hand: re-sending the requests, reviewing the results and coming up
+      with the next fix. Once the tests and the bar are set, Evalve does it for them.
     </p>
     <a class="more" href={`${base}/case-study/`}>See how it works in detail →</a>
   </section>
