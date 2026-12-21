@@ -9,6 +9,7 @@ import ExperimentRuns from '../../../components/workflow/ExperimentRuns.astro';
 import SetTarget from '../../../components/workflow/SetTarget.astro';
 import ProposeChange from '../../../components/workflow/ProposeChange.astro';
 import DetailList from '../../../components/DetailList.astro';
+import DemoVideo from '../../../components/DemoVideo.astro';
 
 Evalve automates iterative Experiments to improve an AI agent. In each one, a coding agent, such as Claude Code or Cursor, proposes a change and Evalve tests it on a group of recorded sessions. The results decide what to try next. We call this a Loop.
 
@@ -31,7 +32,7 @@ Once those are in place, the Loop can take over the repetitive work of trying ch
 
 The Loop starts by testing StudyBot exactly as it is today. We call this the **Control** Experiment, and it gives us a starting point to compare every change against. Evalve replays the cohort with the agent’s current prompt and model several times to find consistent failures, rather than one-off ones.
 
-Once the Control is done and the evals have scored all the replays, we use those results to calculate the agent’s starting [**Reliability Score**](../appendix/#how-the-reliability-score-works), which measures how consistently the agent passes the same sessions. To calculate this score, we use pass^k, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a well-known benchmark for AI agents.
+Once the Control is done and the evals have scored all the Replays, we use those results to calculate the agent’s starting [**Reliability Score**](../appendix/#how-the-reliability-score-works), which measures how consistently the agent passes the same sessions. To calculate this score, we use pass<sup>k</sup>, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a well-known benchmark for AI agents.
 
 <ExperimentRuns />
 
@@ -39,7 +40,7 @@ Once the Control is done and the evals have scored all the replays, we use those
 
 With the Control in place, Evalve can set the target for how much the agent should improve. The target is the score that an Experiment has to reach to count as a winner.
 
-Developers decide how high that target is by choosing a **Rigor**: Low, Medium or High. Rigor reflects how much evidence developers want before they trust a change. A higher Rigor sets a higher target and replays the cohort more times. We call each replay of the whole cohort a **Run**.
+Developers decide how high that target is by choosing a **Rigor**: Low, Medium or High. Rigor reflects how much evidence developers want before they trust a change. A higher Rigor sets a higher target and replays the cohort more times. We call each Replay of the whole cohort a **Run**.
 
 <SetTarget />
 
@@ -49,7 +50,7 @@ The developer’s coding agent studies StudyBot’s failed sessions and proposes
 
 <ProposeChange />
 
-The coding agent sends that change to Evalve. Evalve applies it only during replays, so StudyBot’s own code stays the same.
+The coding agent sends that change to Evalve. Evalve applies it only during Replays, so StudyBot’s own code stays the same.
 
 Evalve then replays the whole cohort with that change, runs the same evals on the new answers, and calculates a new Reliability Score. We replay every session, not just the failed ones, because fixing one can break another.
 
@@ -69,11 +70,19 @@ One good score could be luck. So when an Experiment hits the target, Evalve repl
 
 ## Review the change
 
-Once there’s a winner, the next decision belongs to the developers. The Loop only tests changes in replays, so the original agent hasn’t changed at all.
+Once there’s a winner, the next decision belongs to the developers. The Loop only tests changes in Replays, so the original agent hasn’t changed at all.
 
 If draft PRs are turned on, the coding agent automatically opens one with the winning system prompt. Developers can see exactly what would change, then decide whether to merge it. A draft PR only changes the prompt, so if the winner uses a new model, developers can make that change manually.
 
 <DraftPR />
+
+{/* The recording is public/demo/loop-demo.mp4. The poster, public/demo/loop-demo.jpg, is its frame at 60 seconds. */}
+{/* The clock: the recording plays at normal speed until 7.4 seconds, where the "6x speed" badge appears. Experiment 9 is confirmed at 56.5 seconds, and the dashboard then says the Loop ran for 24 minutes (1440 seconds). */}
+## See it run
+
+This recording shows all of it working together: one Loop on StudyBot, from the Control to the winner, sped up to fit in a minute and a half.
+
+<DemoVideo src="/demo/loop-demo.mp4" poster="/demo/loop-demo.jpg" width={1440} height={900} label="A screen recording of one Loop on StudyBot in the Evalve dashboard. Experiments run one after another, at 6x speed. The Reliability Score climbs from 24% for the Control to 100% for Experiment 9, which is confirmed as the winner. The developer then compares the winner with the Control and reads the change to the system prompt. A clock in the top right corner shows the real time of the Loop, which ran for 24 minutes." clock={[[0, 0], [7.4, 7.4], [56.5, 1440]]} caption="One Loop on StudyBot. The Experiments play at 6x speed." />
 
 That’s how a Loop works. Next, we’ll walk through a real one we ran on StudyBot.
 

@@ -17,16 +17,27 @@ interface Props {
   label: string;
   /** Text under the video. */
   caption?: string;
+  /**
+   * Turns on a clock in the top right corner, for a recording that is sped up. It shows the real time of the recorded work.
+   * Each pair is [seconds of video, seconds of real time]. Between two pairs the clock moves at a steady rate, and after the last pair it stops.
+   */
+  clock?: [number, number][];
+  /** Text in front of the clock's time. */
+  clockLabel?: string;
 }
-const { src, poster, width, height, label, caption } = Astro.props;
+const { src, poster, width, height, label, caption, clock, clockLabel = 'Loop time' } = Astro.props;
 // Checked when the site is built, which always runs from the repo root.
 const ready = existsSync(join(process.cwd(), 'public', src));
 ---
 <figure class="chart demo-video">
   {ready ? (
-    <video controls muted playsinline preload="metadata" poster={poster} width={width} height={height} aria-label={label}>
-      <source src={src} type="video/mp4" />
-    </video>
+    <div class="frame" data-clock={clock && JSON.stringify(clock)}>
+      <video controls muted playsinline preload="metadata" poster={poster} width={width} height={height} aria-label={label}>
+        <source src={src} type="video/mp4" />
+      </video>
+      {/* Hidden from screen readers, because it changes many times a second. The label of the video says what it shows. */}
+      {clock && <p class="clock" aria-hidden="true">{clockLabel} <b>00:00</b></p>}
+    </div>
   ) : (
     <div class="soon" role="img" aria-label="Placeholder: the video walkthrough is coming soon.">
       <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><path d="M20 15.5v17l13-8.5z" /></svg>
@@ -36,7 +47,48 @@ const ready = existsSync(join(process.cwd(), 'public', src));
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
+<script>
+  // Keeps the clock in step with the video, also when the reader pauses or jumps to another moment.
+  for (const frame of document.querySelectorAll<HTMLElement>('.demo-video .frame[data-clock]')) {
+    const video = frame.querySelector('video');
+    const time = frame.querySelector('.clock b');
+    if (!video || !time) continue;
+    const keys: [number, number][] = JSON.parse(frame.dataset.clock!);
+    const realSeconds = (t: number) => {
+      if (t <= keys[0][0]) return keys[0][1];
+      for (let i = 1; i < keys.length; i++) {
+        const [t0, r0] = keys[i - 1];
+        const [t1, r1] = keys[i];
+        if (t <= t1) return r0 + ((t - t0) / (t1 - t0)) * (r1 - r0);
+      }
+      return keys[keys.length - 1][1];
+    };
+    const two = (n: number) => String(n).padStart(2, '0');
+    const show = () => {
+      const s = Math.floor(realSeconds(video.currentTime));
+      time.textContent = `${two(Math.floor(s / 60))}:${two(s % 60)}`;
+    };
+    // While the video plays, the clock is drawn again for each frame of the screen. The video's own "timeupdate" event comes only a few times a second.
+    let frameId = 0;
+    const tick = () => { show(); frameId = requestAnimationFrame(tick); };
+    const stop = () => { cancelAnimationFrame(frameId); show(); };
+    // The clock stays hidden until the reader starts the video, because the poster is not the first frame.
+    const start = () => frame.classList.add('started');
+    video.addEventListener('play', () => { start(); cancelAnimationFrame(frameId); tick(); });
+    video.addEventListener('pause', stop);
+    video.addEventListener('ended', stop);
+    video.addEventListener('seeking', () => { start(); show(); });
+    video.addEventListener('seeked', show);
+  }
+</script>
+
 <style>
+  /* The frame is a size container, so the clock can grow and shrink with the video. */
+  .frame { position: relative; container-type: inline-size; }
+  /* Looks like the "6x speed" badge in the recording, which is in the opposite corner: the same grey, and the same size next to the video. */
+  .clock { display: none; position: absolute; top: 1.4cqi; right: 1.4cqi; margin: 0; padding: 0.45cqi 1.1cqi; background: rgb(72 72 72 / 0.88); color: #fff; font-family: var(--font-mono); font-size: max(0.7rem, 1.5cqi); font-weight: 600; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+  .clock b { font-weight: 700; font-variant-numeric: tabular-nums; color: inherit; }
+  .frame.started .clock { display: block; }
   .demo-video video { display: block; width: 100%; height: auto; border-radius: var(--radius-md); background: var(--surface-muted); }
   /* The placeholder keeps the shape of the recording, so the page doesn't jump when the video arrives. */
   .soon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; aspect-ratio: 16 / 9; border: 1.5px dashed var(--border-input); border-radius: var(--radius-md); background: var(--surface-muted); color: var(--text-secondary-foreground); }
