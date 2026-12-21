@@ -68,7 +68,7 @@ Each row is a benefit Evalve gives you and the cost that comes with it.
 | **More attempts with no engineer running them.** The Loop runs Experiments on its own. | **Compute spend.** Every Experiment replays every session in the cohort, more than once. Loops have limits on Experiments, cost and time so spend cannot run away. |
 | **Moves a whole cohort in the right direction.** Evalve steers the herd, not the individual session. | **No debugging of single sessions.** Evalve is not for root-cause analysis or inspecting a single agent session. |
 | **Automation after your team’s taste is in the evals.** Once the evals are good, the Loop can run without a human at every step. | **The evals have to be good first.** Evalve optimizes toward whatever the evals reward, so weak evals produce a winner that is only good at passing them. |
-| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and an operator, and the operator owns the deployment. |
+| **Self-hosted on your AWS account.** The Kitaru server, database and secrets stay in your account, and `evalve up` provisions it with Terraform. | **You run the infrastructure.** It needs an AWS account and a sys admin, and the sys admin owns the deployment. |
 | **Modest deployment.** One shared server is quick to stand up. | **Not built for production scale or compliance.** The current setup is a single server and a single-AZ database for a small team. |
 
 ### Is this you?
