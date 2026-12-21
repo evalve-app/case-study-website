@@ -10,13 +10,13 @@ next:
 These are the terms used throughout the case study. Links in the case study point back here.
 
 ## Agent:
-The AI product your team builds and wants to improve (StudyBot, in this case study). Not to be confused with the coding agent, the developer's AI coding tool that starts a Loop.
+The AI product a team builds and wants to improve (StudyBot, in this case study). Not to be confused with the coding agent, the developer's AI coding tool that starts a Loop.
 
 ## Eval / Evaluation:
-A test you write to check whether an agent's response meets your criteria. An eval can be a rule in code, an LLM-as-judge or a person.
+A test that checks whether an agent's response meets the criteria its developers set. An eval can be a rule in code, an LLM-as-judge or a person.
 
 ## LLM-as-judge:
-An eval that asks another LLM to grade an answer against the criteria you give it. In the case study, the judge grades whether StudyBot's answers are correct.
+An eval that asks another LLM to grade an answer against the criteria it is given. In the case study, the judge grades whether StudyBot's answers are correct.
 
 ## Session:
 A recording of the steps an agent took from getting an input to giving a final output (a collection of traces).
@@ -42,7 +42,7 @@ A reliability score for one session across repeated Runs: the chance that *k* Ru
 Evalve judges an Experiment by its mean pass<sup>k</sup>: the average over every session in the cohort. The [Appendix](../case-study/appendix/#how-the-reliability-score-works) has a worked example.
 
 ## Loop:
-A series of experiments with session Replays where each is an attempt to improve your agent.
+A series of experiments with session Replays where each is an attempt to improve the agent.
 
 ## Control:
 The first Experiment of a Loop: the agent as it is today, replayed and scored. Every later Experiment is compared against it.

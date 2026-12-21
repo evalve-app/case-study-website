@@ -203,10 +203,10 @@ One decision per term covers every **Decide** row that uses it. Note that Kitaru
 | ID | Section | Where | Change, in context | Type | OK? | Comment |
 |---|---|---|---|---|---|---|
 | GLO-01 | Agent: | Heading | ~~Agent~~ **Agentic application**: | Replace | | |
-| GLO-02 | Eval / Evaluation: | Text | A grading system used to measure an ~~AI Agent~~ **agentic application** on a metric, like accuracy, safety, performance and etc. | Replace | | |
+| GLO-02 | Eval / Evaluation: | Text | A test that checks whether an ~~agent~~ **agentic application**’s response meets the criteria its developers set. An eval can be a rule… | Replace | | |
 | GLO-03 | Session: | Text | A recording of the steps an ~~agent~~ **agentic application** took from getting an input to giving a final output (a collection of… | Replace | | |
-| GLO-04 | Reliability Score (pass^k): | Text | …picked at random from all of its Runs are passes. It punishes a flaky ~~agent~~ **agentic application** much harder than a plain pass rate does. For example, with 5 Runs and k =… | Replace | | |
-| GLO-05 | Loop: | Text | …experiments with session replays where each is an attempt to improve your ~~agent~~ **agentic application**. | Replace | | |
+| GLO-04 | Reliability Score (pass^k): | Text | …picked at random from all of its Runs are passes. It punishes a flaky ~~agent~~ **agentic application** much harder than a plain pass rate does. For example, with 3 Runs and k =… | Replace | | |
+| GLO-05 | Loop: | Text | …experiments with session Replays where each is an attempt to improve the ~~agent~~ **agentic application**. | Replace | | |
 | GLO-06 | Control: | Text | The first Experiment of a Loop: the ~~agent~~ **agentic application** as it is today, replayed and scored. Every later Experiment is compared… | Replace | | |
 | GLO-07 | Kitaru: | Text | The replay-based eval engine Evalve is built on. It records ~~agent sessions~~ **agentic application sessions**, replays them with changes and runs the evals on the results. Evalve… | Decide | | |
 
