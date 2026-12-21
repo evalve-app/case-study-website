@@ -110,7 +110,7 @@ A person can’t read every answer, though. An **LLM-as-judge** is another large
   ]}
 />
 
-Judges are **non-deterministic**. They can give the same answer a different verdict the next time. The figure below shows how each type of eval grades that second answer.
+In summary, these three types of evals serve different purposes.
 
 <EvalTypes
   answer="It logs <code>[0, 1, 2]</code>, because all three functions share one <code>i</code>."
@@ -137,7 +137,7 @@ Evals only catch the failures you thought to test for, so keep reading sessions 
 
 ## Replay evals
 
-Now we want to fix that answer. To **replay** a session, we ask a changed version of the agent the same question. A **replay eval** grades the new answer.
+Now we want to fix that answer. We can’t know a change fixes it until we try it on the same question. To **replay** a session, we ask a changed version of the agent that question again. The same eval then grades the new answer, and we call that a **replay eval**.
 
 <FlowStrip steps={[
   { icon: 'user', name: 'Same question', note: 'from the session' },
@@ -180,7 +180,7 @@ An **Experiment** tests one change on a group of recorded sessions, usually seve
   { icon: 'grid', name: 'Grid of results', isNew: true },
 ]} />
 
-The grid below adds three more sessions.
+The grid below adds three more recorded sessions, one each on `this`, copying objects and promises. Each row is one session, named after the topic of its question.
 
 <PassGrid rows={[
   { session: 'Closures', original: [false, true, false], changed: [true, true, true], note: 'Fixed' },
@@ -189,7 +189,7 @@ The grid below adds three more sessions.
   { session: 'Promises', original: [false, false, false], changed: [false, false, false], note: 'Still failing' },
 ]} />
 
-The closures session is fixed, and the `this` session is unchanged. Copying objects slipped from three passes to two, and promises still fail every time. Overall, StudyBot went from 7 of 12 passes to 8, so the change helped, but the work isn’t finished.
+The closures session is fixed and the `this` session is unchanged. The copying-objects session slipped from three passes to two, and the promises session still fails every time. Overall, StudyBot went from 7 of 12 passes to 8, so the change helped, but the work isn’t finished.
 
 To **diagnose** why promises fail, we open a failed answer and look for the mistake.
 
