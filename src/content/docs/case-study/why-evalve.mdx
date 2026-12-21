@@ -13,8 +13,6 @@ import DetailList from '../../../components/DetailList.astro';
 
 Every new idea for an agent change means another Experiment to test that change. 
 
-The current workflow for iterating through Experiments is a very manual process that can cost a lot of time and effort for teams.
-
 <ExperimentPile />
 
 ### Today’s replay-based eval workflow
@@ -36,17 +34,11 @@ After each round, the engineer has to look through the results and decide whethe
 
 <RoundLog />
 
-For our StudyBot, an engineer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. 
-
-They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need.
-
-They guess the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate.
+For our StudyBot, a developer collects the recorded sessions where the answer was wrong, like our closures question, and replays them with a system prompt that now says to walk through the code before answering. They read through the results. Most sessions pass now, but a few closure answers are still wrong, and some simple questions got long walkthroughs the student didn’t need. The developer guesses the new wording is too blunt, so they rewrite the prompt, replay everything again and evaluate.
 
 ### The problem with manual Experiments
 
-Even after all that manual work, the engineer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the engineer has to replay every session several times.
-
-So teams pay for it in two ways:
+Even after all that manual work, the developer may still not find a change that works. Each trip around this cycle takes their time and focus. An agent can answer the same question differently each time, so one pass could be luck. To trust a result, the developer has to replay every session several times. This has two drawbacks:
 
 <DetailList>
 

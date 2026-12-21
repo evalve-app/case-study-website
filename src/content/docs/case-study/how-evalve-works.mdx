@@ -32,7 +32,7 @@ Once those are in place, the Loop can take over the repetitive work of trying ch
 
 The Loop starts by testing StudyBot exactly as it is today. We call this the **Control** Experiment, and it gives us a starting point to compare every change against. Evalve replays the cohort with the agent’s current prompt and model several times to find consistent failures, rather than one-off ones.
 
-Once the Control is done and the evals have scored all the Replays, we use those results to calculate the agent’s starting [**Reliability Score**](../appendix/#how-the-reliability-score-works), which measures how consistently the agent passes the same sessions. To calculate this score, we use pass<sup>k</sup>, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a well-known benchmark for AI agents.
+Once the Control is done and the evals have scored all the Replays, we use those results to calculate the agent’s starting [**Reliability Score**](../appendix/#how-the-reliability-score-works), which measures how consistently the agent passes the same sessions. To calculate this score, we use pass<sup>k</sup>, a metric introduced by <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener noreferrer">τ-bench</a>, a benchmark that tests AI agents on customer-service tasks.
 
 <ExperimentRuns />
 
@@ -84,7 +84,7 @@ This recording shows all of it working together: one Loop on StudyBot, from the 
 
 <DemoVideo src="/demo/loop-demo.mp4" poster="/demo/loop-demo.jpg" width={1440} height={900} label="A screen recording of one Loop on StudyBot in the Evalve dashboard. Experiments run one after another, at 6x speed. The Reliability Score climbs from 24% for the Control to 100% for Experiment 9, which is confirmed as the winner. The developer then compares the winner with the Control and reads the change to the system prompt. A clock in the top right corner shows the real time of the Loop, which ran for 24 minutes." clock={[[0, 0], [7.4, 7.4], [56.5, 1440]]} caption="One Loop on StudyBot. The Experiments play at 6x speed." />
 
-That’s how a Loop works. Next, we’ll walk through a real one we ran on StudyBot.
+Next, we’ll walk through a real Loop we ran on StudyBot.
 
 {/* Hidden for now: "How a Loop runs" subsection.
 ### How a Loop runs

@@ -58,7 +58,7 @@ A Loop always needs a coding agent, because it’s the one that studies the fail
 
 Your recorded sessions are stored in Kitaru’s database on Amazon RDS, in that same account. Their content still goes to your model providers when a session is replayed or judged, and to your coding agent when it studies what failed.
 
-We’ll take it one piece at a time: the deployment, your agent’s image, then a running Loop. Want to see everything at once? The [detailed architecture diagram](../appendix/#detailed-architecture-diagram) is in the appendix.
+We’ll take it one piece at a time: the deployment, your agent’s image, then a running Loop. The [detailed architecture diagram](../appendix/#detailed-architecture-diagram) in the appendix shows everything at once.
 
 ## Deploying Evalve
 
@@ -70,7 +70,7 @@ Your sys admin runs `evalve up` from their laptop. It shows the AWS account, reg
 
 1. **The Evalve CLI** runs on the sys admin’s laptop.
 
-   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. Need to pause it, tear it down or bring it back? Same CLI, and [Run and maintain Evalve](../../guides/admins/run-and-maintain/) has the commands.
+   It uses Terraform to create the network, permissions, server and database, then installs pinned versions of Kitaru and Evalve. The same CLI pauses it, tears it down and brings it back, and [Run and maintain Evalve](../../guides/admins/run-and-maintain/) has the commands.
 
 2. **The two clients** connect over HTTPS.
 
@@ -160,7 +160,7 @@ It’s the least to set up. Developers only need their Kitaru API key, not an AW
 
 If the code shifts between Replays, you can’t tell whether your change helped or the code did. So every Replay in a Loop runs the same image.
 
-An Experiment only changes the system prompt or the model, and Evalve swaps that in when the Replay runs. No rebuild needed.
+An Experiment only changes the system prompt or the model, and Evalve swaps that in when the Replay runs, so the image is not rebuilt.
 
 </Decision>
 
@@ -207,10 +207,10 @@ It also keeps your agent’s code off the EC2 instance, which can read the deplo
 <Decision
   question="Why one container per Loop?"
   instead="Starting a new container for every Experiment."
-  cost="You pay for up to 15 minutes of idle time while the container waits for the next Experiment. Replays also share the container. They’re kept apart so they don’t mess with each other’s results, but that isn’t a security boundary."
+  cost="You pay for up to 15 minutes of idle time while the container waits for the next Experiment. Replays also share the container. They’re kept apart so one Replay can’t change another’s results, but that isn’t a security boundary."
 >
 
-Every Experiment in a Loop uses the same image, so why wait for a new container each time? One container can handle them all, and you only sit through the startup once. If it waits too long for the next Experiment, it shuts down, and the Loop starts a new one when it needs it.
+Every Experiment in a Loop uses the same image, so one container can handle them all, and you only sit through the startup once. If it waits too long for the next Experiment, it shuts down, and the Loop starts a new one when it needs it.
 
 </Decision>
 

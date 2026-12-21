@@ -8,15 +8,13 @@ import Roadmap from '../../../components/roadmap/Roadmap.astro';
 
 ## Bonus features
 
-The cherry-on-top features that aren’t illustrated in the Loop steps, but are major parts of the Evalve experience.
+Two features don’t appear in the Loop steps: a price catalog that keeps the spend number accurate, and compute that is sized to the cohort.
 
 ### LLM price catalog
 
 Loops have cost limits, but a limit is only useful if Evalve knows what’s being spent. A Loop’s spend counts the model calls your agent makes during each Replay, plus the calls an LLM-as-judge makes if your eval uses one. It doesn’t include the coding agent that drives the Loop.
 
-Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call’s token counts and a catalog of LLM model prices, which it refreshes every 24 hours.
-
-The result is a spend number close to the real bill.
+Sometimes a model call comes back with no price attached. Evalve fills in the gap, taking the call’s token counts and a catalog of LLM model prices, which it refreshes every 24 hours, so the spend number stays close to the real bill.
 
 ### Dynamic compute
 
@@ -26,7 +24,7 @@ When a Loop starts, Evalve counts the sessions in the cohort and uses that numbe
 
 ## Future work
 
-Evalve is just getting started. The roadmap below shows where we’re headed next.
+The roadmap below shows where we’re headed next.
 
 <Roadmap />
 

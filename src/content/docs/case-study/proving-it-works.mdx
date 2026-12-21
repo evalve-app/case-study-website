@@ -35,10 +35,10 @@ Both sets of Runs scored 100%. The Control scored 37.8%, so that’s a gain of 6
 
 ## Testing on new sessions
 
-Experiment 5 was Opus’s fifth attempt to improve StudyBot. It produced the winning version, which scored 100% on the sessions the Loop used to find it. We then tested that version on the sessions held out from the Loop.
+Opus’s Experiment 5 produced the winning version, which scored 100% on the Loop sessions. We then tested that version on the new sessions.
 
 :::note[Why keep half the sessions aside?]
-If you only test on the sessions the Loop worked on, a change can look great just because it targeted those exact cases. The new sessions check that the fix works across a broad range of sessions, not just the ones the Loop worked on.
+If you only test on the Loop sessions, a change can look great just because it targeted those exact cases. Testing against new sessions verifies that the fix works across a broad range of sessions, not just the ones the Loop worked on.
 :::
 
 We replayed the 30 new sessions with the original StudyBot and the version with Opus’s changes. Each version got three tries per session.
@@ -51,9 +51,9 @@ Opus proposed every winning change over five Experiments, and Evalve counted $4.
 
 Each Experiment tests one change, and each one builds on an earlier Experiment. By the fifth Experiment, the winning version differed from the original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
 
-Together, those changes more than doubled StudyBot’s reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
+Together, those changes more than doubled StudyBot’s reliability on sessions it had never seen, from 41.1% to 94.4%.
 
-The original StudyBot was a coin flip on a lot of sessions. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
+The original StudyBot passed every try on 11 of 30 sessions, and on 14 it passed some tries and failed others. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
 
 ## Can we trust the judge?
 
