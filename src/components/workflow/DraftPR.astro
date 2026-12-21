@@ -18,7 +18,7 @@ const lines = [
 const added = lines.filter((l) => l.added);
 const context = lines.length - added.length;
 ---
-<figure class="draft-pr not-content" role="img" aria-label={`A draft pull request on GitHub, named ${title}. ${result} It adds ${added.length} lines to StudyBot's system prompt in prompts.py: ${added.map((l) => l.text).filter(Boolean).join(' ')}`}>
+<figure class="draft-pr not-content" role="img" aria-label={`A draft pull request on GitHub, named ${title}. ${result} It adds ${added.length} lines to StudyBot’s system prompt in prompts.py: ${added.map((l) => l.text).filter(Boolean).join(' ')}`}>
   <p class="title">{title} <span>#10</span></p>
   <p class="meta">
     <span class="badge"><Icon name="pr" />Draft</span>

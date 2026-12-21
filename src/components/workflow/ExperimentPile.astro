@@ -11,7 +11,7 @@ const experiments = [
   { idea: 'Add a worked example that uses Promises.', results: [true, false, true, true], note: 'Fixed one, broke one' },
 ];
 ---
-<figure class="pile not-content" aria-label="Three ideas for changing StudyBot's system prompt, each tested in its own Experiment. None of them passes every session, and a fourth idea is waiting. Underneath, an arrow shows time and effort growing with every Experiment.">
+<figure class="pile not-content" aria-label="Three ideas for changing StudyBot’s system prompt, each tested in its own Experiment. None of them passes every session, and a fourth idea is waiting. Underneath, an arrow shows time and effort growing with every Experiment.">
   <ol class="exps" aria-hidden="true">
     {experiments.map(({ idea, results, note }, i) => (
       <li class="exp">

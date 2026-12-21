@@ -13,7 +13,7 @@ We tested Evalve on StudyBot, our JavaScript tutor. StudyBot is a demo, so we wr
 
 We gave the Loop 30 of them to work on. We call these the **Loop sessions**. We kept the other 30 aside as **new sessions**, so we could check the winner on sessions it had never seen.
 
-Every score on this page is a Reliability Score, also written pass². A session only scores well if StudyBot gets it right in Run after Run. The [Appendix](../appendix/#how-the-reliability-score-works) explains how we calculate it.
+Every score on this page is a Reliability Score, also written pass<sup>2</sup>. A session only scores well if StudyBot gets it right in Run after Run. The [Appendix](../appendix/#how-the-reliability-score-works) explains how we calculate it.
 
 ## Which coding agent drives best?
 
@@ -49,11 +49,11 @@ On the new sessions, the winning version passed 87 of its 90 answers (96.7%), wi
 
 Opus proposed every winning change over five Experiments, and Evalve counted $4.64 against the Loop’s budget.
 
-Each Experiment tests one change, and each one builds on an earlier Experiment. By the fifth Experiment, the winning version differed from original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
+Each Experiment tests one change, and each one builds on an earlier Experiment. By the fifth Experiment, the winning version differed from the original StudyBot in two ways. It switched from `gpt-4o-mini` to `gpt-5.4` and expanded StudyBot’s instructions to walk through the code before answering, even on simple yes-or-no questions.
 
-Together, those changes more than doubled StudyBot's reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
+Together, those changes more than doubled StudyBot’s reliability on sessions it had never seen, from 41.1% to 94.4%. This number measures both differences together.
 
-Original StudyBot was a coin flip on a lot of sessions. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
+The original StudyBot was a coin flip on a lot of sessions. The winning version passed every try on 28 of 30. Comparing session by session, 19 got better, 9 stayed the same and 2 got worse.
 
 ## Can we trust the judge?
 
@@ -79,6 +79,6 @@ The judge matched our grading on **119 of 120 answers (99.2%)**. The one disagre
 
 <JudgeGrid />
 
-:::note[What these results don't show]
-This is one agent, one benchmark and 60 sessions. On new sessions, we only tested the model change and the prompt change together, so we can't say how much each one helped. And the judge check used new answers to questions we already knew, so it doesn't show how the judge does on brand-new questions.
+:::note[What these results don’t show]
+This is one agent, one benchmark and 60 sessions. On new sessions, we only tested the model change and the prompt change together, so we can’t say how much each one helped. And the judge check used new answers to questions we already knew, so it doesn’t show how the judge does on brand-new questions.
 :::

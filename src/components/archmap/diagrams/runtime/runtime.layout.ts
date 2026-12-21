@@ -19,7 +19,7 @@ export default {
     { k: 'grp', x: 230, y: 330, w: 422, h: 176, t: 'Worker, one for each Replay', by: 'ki', st: '' },
     { x: 250, y: 354, w: 180, h: 112, t: 'Replay', L: ['re-runs one saved session', 'through your agent', '(your AI product)'], by: 'ki', st: '', b: 3 },
     { x: 456, y: 354, w: 180, h: 112, t: 'Evaluators', L: ['score the result'], by: 'ki', st: '', b: 4 },
-    { x: 732, y: 354, w: 152, h: 112, t: 'Model providers', L: ['called by the agent', 'and by evals that use', 'an LLM-as-Judge'], st: '' },
+    { x: 732, y: 354, w: 152, h: 112, t: 'Model providers', L: ['called by the agent', 'and by evals that use', 'an LLM-as-judge'], st: '' },
   ],
   e: [
     { d: 'M180,148V382', st: '', l: [188, 194, 'starts and stops', 's'] },

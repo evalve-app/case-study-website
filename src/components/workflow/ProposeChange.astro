@@ -7,7 +7,7 @@ const current = [
 ];
 const added = 'Trace the code before giving your answer.';
 ---
-<figure class="prompt-diff" aria-label={`StudyBot's system prompt: ${current.join(' ')} The proposed change adds one line: ${added}`}>
+<figure class="prompt-diff" aria-label={`StudyBot’s system prompt: ${current.join(' ')} The proposed change adds one line: ${added}`}>
   <div class="diff" aria-hidden="true">
     <p class="file">Example: StudyBot’s system prompt</p>
     {current.map((line) => <p class="line"><span class="sign"></span>{line}</p>)}

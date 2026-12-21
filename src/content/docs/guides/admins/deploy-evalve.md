@@ -78,7 +78,7 @@ By the end of this guide you'll have Evalve running in your AWS account, with th
    The Bundled dashboard is Kitaru's own dashboard. It is where you invite people. The Evalve dashboard is where developers work.
 
 :::note[What is Kitaru?]
-[Kitaru](../../../glossary/#kitaru) is the session-replay engine that Evalve is built on top of. It takes agent sessions, replays them with or without experiments and can apply evaluators to the outputs of those replays.
+[Kitaru](../../../glossary/#kitaru) is the session-replay engine that Evalve is built on top of. It takes agent sessions, replays them with or without experiments and can apply evaluators to the outputs of those Replays.
 :::
 
 :::note[What `evalve up` creates]

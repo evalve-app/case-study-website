@@ -9,7 +9,7 @@ import RoundLog from '../../../components/workflow/RoundLog.astro';
 import HandVsLoop from '../../../components/workflow/HandVsLoop.astro';
 import DetailList from '../../../components/DetailList.astro';
 
-## The Problem
+## The problem
 
 Every new idea for an agent change means another Experiment to test that change. 
 
@@ -17,7 +17,7 @@ The current workflow for iterating through Experiments is a very manual process 
 
 <ExperimentPile />
 
-### Today's replay-based eval workflow
+### Today’s replay-based eval workflow
 
 Each time an engineer tests a change *by hand*, they do four things.
 
@@ -55,7 +55,7 @@ So teams pay for it in two ways:
 
 </DetailList>
 
-## The Evalve Solution
+## The Evalve solution
 
 Evalve turns that slow cycle into rapid prototyping for agentic applications. It runs the Experiments in a **Loop**: a coding agent proposes each change, and Evalve replays the sessions and scores the results. A developer can try an idea, see whether it holds up, and move on to the next one in minutes.
 
@@ -63,6 +63,6 @@ We timed both ways on StudyBot. Six Experiments by hand took us about 45 minutes
 
 <HandVsLoop />
 
-It also happens in a controlled environment. Every Experiment replays the same recorded sessions and runs the same evals, so the only thing that changes is the idea being tested. Evalve applies a change only during replays, so the application itself stays as it is until its developers decide to ship one.
+It also happens in a controlled environment. Every Experiment replays the same recorded sessions and runs the same evals, so the only thing that changes is the idea being tested. Evalve applies a change only during Replays, so the application itself stays as it is until its developers decide to ship one.
 
 [How Evalve Works](../how-evalve-works/) follows one Loop step by step.

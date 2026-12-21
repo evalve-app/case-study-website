@@ -10,7 +10,7 @@ A [Loop](../../../glossary/#loop) replays your recorded sessions against your ag
 ## Before you start
 
 * Your agent is registered in Kitaru, which [Connect your agent](../connect-your-agent/) covers. A build that pushes checks that the agent exists before it builds anything.
-* Your agent's code is wrapped with a Kitaru adapter. The image runs that code in each replay, and without the adapter a Loop cannot apply its changes. See [Add a Kitaru adapter](../connect-your-agent/#add-a-kitaru-adapter).
+* Your agent's code is wrapped with a Kitaru adapter. The image runs that code in each Replay, and without the adapter a Loop cannot apply its changes. See [Add a Kitaru adapter](../connect-your-agent/#add-a-kitaru-adapter).
 * Python 3.11.4 or newer, Git, uv, and Docker with its daemon running, or Podman.
 * The agent repository, with every change committed. The image holds the current commit, so commit first.
 
@@ -102,7 +102,7 @@ Do this first to catch Dockerfile problems before anything leaves your computer.
    | Flag | What it does |
    | --- | --- |
    | `--agent` | The name of your agent in Kitaru. |
-   | `--command` | The command Kitaru runs for each replay, inside the image. It must run your agent with its Kitaru adapter. |
+   | `--command` | The command Kitaru runs for each Replay, inside the image. It must run your agent with its Kitaru adapter. |
    | `--timeout-seconds` | The time limit for one run of your agent, in seconds. |
    | `--tool` | The name of a tool your agent can call. Repeat it for each tool. |
    | `--secret` | The name of a Kitaru secret your agent needs, such as your model provider's API key. Repeat it for each one. |

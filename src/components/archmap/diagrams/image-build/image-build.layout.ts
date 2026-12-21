@@ -6,7 +6,7 @@ export default {
   box: [860, 550], minw: 640,
   z: [
     { x: 317, y: 12, w: 531, h: 526, t: 'Your AWS account', v: 'a', st: '' },
-    { x: 12, y: 12, w: 206, h: 526, t: "Developer's laptop", v: 's', st: '' },
+    { x: 12, y: 12, w: 206, h: 526, t: "Developer’s laptop", v: 's', st: '' },
     { x: 337, y: 90, w: 491, h: 232, t: 'EC2 instance', v: 'e', st: '' },
   ],
   n: [

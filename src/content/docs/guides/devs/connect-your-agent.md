@@ -80,7 +80,7 @@ A new deployment has no agents. Register yours from the repository it lives in. 
 
 ## Add a Kitaru adapter
 
-Loops need a Kitaru adapter in your agent's code, even if you import your sessions. For a replay, a Kitaru worker runs the `--command` you registered and feeds it the recorded inputs. The adapter applies the changes a Loop tries, such as a new system prompt or model, and answers tool calls from the recording. Without an adapter, a Loop's replays cannot apply those changes. Kitaru cannot check this from the command you registered, so it is up to you.
+Loops need a Kitaru adapter in your agent's code, even if you import your sessions. For a Replay, a Kitaru worker runs the `--command` you registered and feeds it the recorded inputs. The adapter applies the changes a Loop tries, such as a new system prompt or model, and answers tool calls from the recording. Without an adapter, a Loop's Replays cannot apply those changes. Kitaru cannot check this from the command you registered, so it is up to you.
 
 1. Wrap your agent with the Kitaru adapter for your framework. Kitaru has adapters for PydanticAI, LangGraph and the OpenAI Agents SDK in Python, and for Mastra and the Vercel AI SDK in TypeScript. See Kitaru's [recording guide](https://docs.zenml.io/kitaru/adapters/record-in-production). For another framework, build your own adapter with Kitaru's [custom adapter page](https://docs.zenml.io/kitaru/adapters/custom.md).
 

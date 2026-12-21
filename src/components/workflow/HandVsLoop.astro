@@ -29,7 +29,7 @@ const label = ways.map((w) => `${w.name}: about ${w.minutes} minutes, each of ${
         </div>
 
         <div class="stat"><b>{w.answers}</b><span>answers checked</span></div>
-        <small class="sum">{EXPERIMENTS} Experiments × {SESSIONS} sessions × {w.replays === 1 ? '1 replay' : `${w.replays} replays`}</small>
+        <small class="sum">{EXPERIMENTS} Experiments × {SESSIONS} sessions × {w.replays === 1 ? '1 Replay' : `${w.replays} Replays`}</small>
 
         <div class="field">
           {Array.from({ length: EXPERIMENTS }, (_, e) => (
