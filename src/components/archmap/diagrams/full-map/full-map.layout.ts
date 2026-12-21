@@ -6,7 +6,7 @@ export default {
   box: [1192, 824], minw: 960,
   z: [
     { x: 12, y: 12, w: 216, h: 488, t: "Developer’s laptop", v: 's', st: '' },
-    { x: 12, y: 640, w: 216, h: 130, t: "AWS/sys admin’s laptop", v: 's', st: '' },
+    { x: 12, y: 640, w: 216, h: 130, t: "Sys admin’s laptop", v: 's', st: '' },
     { x: 300, y: 12, w: 640, h: 758, t: 'Your AWS account', v: 'a', st: '' },
     { x: 316, y: 48, w: 370, h: 320, t: 'EC2 instance', v: 'e', st: '' },
     { x: 744, y: 140, w: 180, h: 228, t: 'Amazon RDS', v: 'r', st: '' },
